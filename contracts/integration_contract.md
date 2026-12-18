@@ -1,0 +1,169 @@
+# Integration Contract
+
+## Contract ownership
+
+Member 1 owns the simulator and sensor/reference payload producers. Member 2 owns preprocessing and prediction payloads. Member 3 owns transport, storage, APIs, and dashboard consumption. One named contract coordinator, preferably Member 3, records shared contract decisions, but changes require all members' agreement.
+
+## Data flow
+
+```text
+Member 1 simulator
+  -> Sensor JSON per sensor_data.schema.json
+  -> unique reading_id
+  -> MQTT per mqtt_contract.md
+  -> AWS IoT Core
+
+Member 3 ingestion
+  -> validated sensor record to S3
+  -> latest sensor record to DynamoDB
+  -> ML input window to Member 2 interface
+
+Member 2
+  -> ML input window without reference_glucose_mg_dl
+  -> 60-reading time-series window
+  -> hybrid estimate per ml_output.schema.json
+  -> prediction result to Member 3 storage/API
+
+Member 3 backend/dashboard
+  -> API payload per api_contract.md
+  -> explicit synthetic data indicators
+```
+
+## Example sensor payload
+
+```json
+{
+  "reading_id": "READING-SIM-DEVICE-001-20261218T103000Z-000001",
+  "device_id": "SIM-DEVICE-001",
+  "timestamp": "2026-12-18T10:30:00Z",
+  "nir_intensity": 0.72,
+  "ppg_red": 0.68,
+  "ppg_ir": 0.74,
+  "temperature_c": 33.2,
+  "motion_x": 0.02,
+  "motion_y": -0.01,
+  "motion_z": 1.01,
+  "contact_pressure": 0.83,
+  "signal_quality": 92
+}
+```
+
+## Example prediction payload
+
+```json
+{
+  "prediction_id": "pred-20261218-103000",
+  "timestamp": "2026-12-18T10:30:00Z",
+  "window_id": "WINDOW-SIM-DEVICE-001-20261218T103000Z",
+  "reading_ids": [
+    "READING-SIM-DEVICE-001-20261218T103000Z-000001",
+    "READING-SIM-DEVICE-001-20261218T103005Z-000002",
+    "READING-SIM-DEVICE-001-20261218T103010Z-000003",
+    "READING-SIM-DEVICE-001-20261218T103015Z-000004",
+    "READING-SIM-DEVICE-001-20261218T103020Z-000005",
+    "READING-SIM-DEVICE-001-20261218T103025Z-000006",
+    "READING-SIM-DEVICE-001-20261218T103030Z-000007",
+    "READING-SIM-DEVICE-001-20261218T103035Z-000008",
+    "READING-SIM-DEVICE-001-20261218T103040Z-000009",
+    "READING-SIM-DEVICE-001-20261218T103045Z-000010",
+    "READING-SIM-DEVICE-001-20261218T103050Z-000011",
+    "READING-SIM-DEVICE-001-20261218T103055Z-000012",
+    "READING-SIM-DEVICE-001-20261218T103100Z-000013",
+    "READING-SIM-DEVICE-001-20261218T103105Z-000014",
+    "READING-SIM-DEVICE-001-20261218T103110Z-000015",
+    "READING-SIM-DEVICE-001-20261218T103115Z-000016",
+    "READING-SIM-DEVICE-001-20261218T103120Z-000017",
+    "READING-SIM-DEVICE-001-20261218T103125Z-000018",
+    "READING-SIM-DEVICE-001-20261218T103130Z-000019",
+    "READING-SIM-DEVICE-001-20261218T103135Z-000020",
+    "READING-SIM-DEVICE-001-20261218T103140Z-000021",
+    "READING-SIM-DEVICE-001-20261218T103145Z-000022",
+    "READING-SIM-DEVICE-001-20261218T103150Z-000023",
+    "READING-SIM-DEVICE-001-20261218T103155Z-000024",
+    "READING-SIM-DEVICE-001-20261218T103200Z-000025",
+    "READING-SIM-DEVICE-001-20261218T103205Z-000026",
+    "READING-SIM-DEVICE-001-20261218T103210Z-000027",
+    "READING-SIM-DEVICE-001-20261218T103215Z-000028",
+    "READING-SIM-DEVICE-001-20261218T103220Z-000029",
+    "READING-SIM-DEVICE-001-20261218T103225Z-000030",
+    "READING-SIM-DEVICE-001-20261218T103230Z-000031",
+    "READING-SIM-DEVICE-001-20261218T103235Z-000032",
+    "READING-SIM-DEVICE-001-20261218T103240Z-000033",
+    "READING-SIM-DEVICE-001-20261218T103245Z-000034",
+    "READING-SIM-DEVICE-001-20261218T103250Z-000035",
+    "READING-SIM-DEVICE-001-20261218T103255Z-000036",
+    "READING-SIM-DEVICE-001-20261218T103300Z-000037",
+    "READING-SIM-DEVICE-001-20261218T103305Z-000038",
+    "READING-SIM-DEVICE-001-20261218T103310Z-000039",
+    "READING-SIM-DEVICE-001-20261218T103315Z-000040",
+    "READING-SIM-DEVICE-001-20261218T103320Z-000041",
+    "READING-SIM-DEVICE-001-20261218T103325Z-000042",
+    "READING-SIM-DEVICE-001-20261218T103330Z-000043",
+    "READING-SIM-DEVICE-001-20261218T103335Z-000044",
+    "READING-SIM-DEVICE-001-20261218T103340Z-000045",
+    "READING-SIM-DEVICE-001-20261218T103345Z-000046",
+    "READING-SIM-DEVICE-001-20261218T103350Z-000047",
+    "READING-SIM-DEVICE-001-20261218T103355Z-000048",
+    "READING-SIM-DEVICE-001-20261218T103400Z-000049",
+    "READING-SIM-DEVICE-001-20261218T103405Z-000050",
+    "READING-SIM-DEVICE-001-20261218T103410Z-000051",
+    "READING-SIM-DEVICE-001-20261218T103415Z-000052",
+    "READING-SIM-DEVICE-001-20261218T103420Z-000053",
+    "READING-SIM-DEVICE-001-20261218T103425Z-000054",
+    "READING-SIM-DEVICE-001-20261218T103430Z-000055",
+    "READING-SIM-DEVICE-001-20261218T103435Z-000056",
+    "READING-SIM-DEVICE-001-20261218T103440Z-000057",
+    "READING-SIM-DEVICE-001-20261218T103445Z-000058",
+    "READING-SIM-DEVICE-001-20261218T103450Z-000059",
+    "READING-SIM-DEVICE-001-20261218T103455Z-000060"
+  "estimated_glucose_mg_dl": 118.4,
+  "model_version": "v0.1.0",
+  "input_quality": 92,
+  "prediction_status": "ok",
+  "synthetic_data_indicator": "SIMULATED_ESTIMATE"
+}
+```
+
+
+## Offline label mapping
+
+Member 1 supplies separate sensor and reference-label files. Member 2 joins them by exact `reading_id`:
+
+```text
+sensor_readings.reading_id = glucose_reference.reading_id
+```
+
+The join must be one-to-one and unique. It must reject missing or duplicate IDs. `reference_glucose_mg_dl` is added only to the offline training row as the target; it is never placed in the sensor MQTT payload or any ML predictor feature vector. Offline windows are assembled only after the sensor/reference join, and evaluation targets are aligned to each window's labeled endpoint.
+
+## Reading and inference workflow
+
+```text
+MQTT sensor reading
+  -> AWS IoT Core
+  -> Lambda schema and reading_id validation
+  -> S3 historical sensor record
+  -> DynamoDB READING entity
+  -> add reading to a per-device ordered buffer
+  -> create a 60-reading window at configured 5-second sampling
+  -> ML window validation and inference
+  -> synthetic glucose prediction
+  -> DynamoDB PREDICTION entity
+  -> backend/API
+  -> React dashboard
+```
+
+- Member 3 accumulates readings in a DynamoDB/S3-backed or deliberately bounded in-memory buffer per `device_id`.
+- The initial model contract uses 60 readings at a configured 5-second interval. The implementation may expose this as configuration, but 60 and 5 seconds are the Stage 1 defaults.
+- A window is incomplete until all 60 ordered records exist. It is withheld until complete; a model must not infer from a padded, silently truncated window.
+- Out-of-order readings are ordered by UTC `timestamp` after de-duplication. Duplicate `reading_id` values are replayed without a second write. Conflicting payloads for the same ID are logged and rejected.
+- Inference is triggered when a complete window first becomes available and at each subsequent configured 5-second step. Initial implementation may predict on every complete 5-second step; later scheduling remains cost-driven.
+- Member 2 owns an inference interface that accepts `ml_input.schema.json`, loads a versioned model, and returns `ml_output.schema.json`. Member 3 decides whether that interface is invoked locally, through Lambda, or through SageMaker.
+- Student-project recommendation: start with local/backend inference for simple deployment and use a packaged Lambda inference only if a small model and dependency footprint fit limits. SageMaker is deferred until local/Lambda experience demonstrates that it is needed.
+
+## Independence rules
+
+- Member 1 supplies sample CSV/JSON and a mock MQTT publisher.
+- Member 2 builds from sample files and never reads `reference_glucose_mg_dl` into features.
+- Member 3 serves local mock APIs before AWS and ML are connected.
+- Integration begins with contract validation, then payload replay, then service integration.
+

@@ -1,0 +1,8 @@
+# Planning baseline - component-specific requirements should be split before implementation.
+numpy
+scipy
+pandas
+paho-mqtt
+pytest
+jsonschema
+pyyaml

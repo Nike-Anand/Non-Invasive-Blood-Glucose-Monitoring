@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/ml_output.schema.json",
+  "title": "Synthetic Glucose Prediction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["prediction_id", "timestamp", "window_id", "reading_ids", "estimated_glucose_mg_dl", "model_version", "input_quality", "prediction_status", "synthetic_data_indicator"],
+  "properties": {
+    "prediction_id": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "window_id": {"type": "string", "minLength": 1},
+    "reading_ids": {
+      "type": "array",
+      "minItems": 60,
+      "maxItems": 60,
+      "items": {"type": "string", "pattern": "^READING-[A-Z0-9-]+$"}
+    },
+    "estimated_glucose_mg_dl": {"type": "number", "minimum": 40, "maximum": 400},
+    "model_version": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "input_quality": {"type": "integer", "minimum": 0, "maximum": 100},
+    "prediction_status": {"type": "string", "enum": ["ok", "low_quality", "error"]},
+    "synthetic_data_indicator": {"const": "SIMULATED_ESTIMATE"}
+  }
+}
+

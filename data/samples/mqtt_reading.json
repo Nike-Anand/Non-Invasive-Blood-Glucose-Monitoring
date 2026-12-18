@@ -1,0 +1,19 @@
+{
+  "topic": "glucose/simulator/SIM-DEVICE-001/readings",
+  "qos": 1,
+  "payload": {
+    "reading_id": "READING-SIM-DEVICE-001-20261218T103000Z-000001",
+    "device_id": "SIM-DEVICE-001",
+    "timestamp": "2026-12-18T10:30:00Z",
+    "nir_intensity": 0.72,
+    "ppg_red": 0.68,
+    "ppg_ir": 0.74,
+    "temperature_c": 33.2,
+    "motion_x": 0.02,
+    "motion_y": -0.01,
+    "motion_z": 1.01,
+    "contact_pressure": 0.83,
+    "signal_quality": 92
+  }
+}
+

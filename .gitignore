@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.local
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+ml/artifacts/*.pth
+ml/artifacts/*.pt
+ml/artifacts/*.joblib
+ml/artifacts/*.pkl
+

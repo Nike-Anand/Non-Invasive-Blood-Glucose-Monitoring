@@ -1,0 +1,4 @@
+reading_id,timestamp,device_id,nir_intensity,ppg_red,ppg_ir,temperature_c,motion_x,motion_y,motion_z,contact_pressure,signal_quality
+READING-SIM-DEVICE-001-20261218T103000Z-000001,2026-12-18T10:30:00Z,SIM-DEVICE-001,0.72,0.68,0.74,33.2,0.02,-0.01,1.01,0.83,92
+READING-SIM-DEVICE-001-20261218T103005Z-000002,2026-12-18T10:30:05Z,SIM-DEVICE-001,0.70,0.67,0.73,33.3,0.03,-0.02,1.00,0.81,89
+
