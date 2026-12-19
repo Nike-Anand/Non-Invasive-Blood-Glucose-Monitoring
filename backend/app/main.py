@@ -11,7 +11,9 @@ from app.api.routes import (
     predictions_router,
     readings_router,
 )
+from app.config import FRONTEND_ORIGIN
 from app.repositories.mock_repository import MockRepository
+from fastapi.middleware.cors import CORSMiddleware
 
 
 LOGGER = logging.getLogger("backend")
@@ -30,13 +32,26 @@ def error_response(status_code: int, code: str, message: str):
     )
 
 
-def create_app(repository: MockRepository | None = None) -> FastAPI:
+def create_app(
+    repository: MockRepository | None = None,
+    frontend_origin: str = FRONTEND_ORIGIN,
+) -> FastAPI:
+    if not frontend_origin or frontend_origin == "*":
+        raise ValueError("frontend_origin must be a specific origin, not a wildcard")
+
     app = FastAPI(
         title="Non-Invasive Blood Glucose Monitoring Mock API",
         version="0.1.0",
         description="Synthetic glucose prototype API. No real patient or clinical data.",
     )
     app.state.repository = repository or MockRepository()
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[frontend_origin.rstrip("/")],
+        allow_credentials=False,
+        allow_methods=["GET"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
 
     app.include_router(health_router)
     app.include_router(readings_router)

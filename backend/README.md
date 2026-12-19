@@ -39,6 +39,18 @@ python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 
 Base URL: `http://127.0.0.1:8000/api/v1`
 
+The local React origin defaults to `http://localhost:5173`. To use another
+frontend origin, set `FRONTEND_ORIGIN` before starting the server:
+
+```powershell
+$env:FRONTEND_ORIGIN = "http://localhost:3000"
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+The backend permits GET requests and the `Authorization` and `Content-Type`
+headers from that one configured origin. Credentialed cross-origin requests
+are disabled.
+
 ## Endpoints
 
 - `GET /health`
