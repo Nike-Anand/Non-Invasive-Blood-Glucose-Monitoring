@@ -1,0 +1,49 @@
+{
+  "preprocessing_version": "preprocessing-v1",
+  "feature_channels": [
+    "nir_intensity",
+    "ppg_red",
+    "ppg_ir",
+    "temperature_c",
+    "motion_x",
+    "motion_y",
+    "motion_z",
+    "contact_pressure",
+    "signal_quality"
+  ],
+  "window_size": 60,
+  "sampling_interval_seconds": 5,
+  "channel_mean": [
+    0.7181536779467166,
+    0.6759801068651945,
+    0.7382331392865623,
+    33.00949665175544,
+    -0.011014113651295461,
+    -0.009634304925971346,
+    0.9920025411565604,
+    0.7552915005735562,
+    65.46033886583679
+  ],
+  "channel_std": [
+    0.06313558519295683,
+    0.05246203396281765,
+    0.057442736596768434,
+    0.5632201702665808,
+    0.07451768062592917,
+    0.07953808675331601,
+    0.04784468101676599,
+    0.12986278272552557,
+    26.30261999153605
+  ],
+  "target_mean": 126.15439132964792,
+  "target_std": 40.03594969828119,
+  "fit_session_ids": [
+    "SESSION-DRIFT-01",
+    "SESSION-HIGH-01",
+    "SESSION-LOW-01",
+    "SESSION-MOTION_ARTIFACT-01",
+    "SESSION-NORMAL-01",
+    "SESSION-POOR_CONTACT-01"
+  ],
+  "fit_window_count": 1446
+}

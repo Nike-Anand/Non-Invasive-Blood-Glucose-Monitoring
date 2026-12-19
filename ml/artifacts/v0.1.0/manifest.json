@@ -1,0 +1,273 @@
+{
+  "model_version": "v0.1.0",
+  "created_at": "2026-12-19T14:32:36.286839+00:00",
+  "dataset_dir": "C:\\D\\New folder\\Non-Invasive-Blood-Glucose-Monitoring\\data\\multi_session_full",
+  "generator_version": "member1-simulator-v1",
+  "dataset_metadata": {
+    "dataset": "multi_session_full",
+    "generator_version": "member1-simulator-v1",
+    "base_seed": 20261219,
+    "base_start_timestamp": "2026-01-01T00:00:00Z",
+    "sampling_interval_seconds": 5,
+    "gaps_injected": false,
+    "session_count": 18,
+    "reading_count": 5400,
+    "scenarios": [
+      "normal",
+      "high",
+      "low",
+      "motion_artifact",
+      "poor_contact",
+      "drift"
+    ],
+    "sensor_schema": "contracts/sensor_data.schema.json",
+    "reference_schema": "contracts/glucose_reference.schema.json",
+    "sensor_payload_has_reference_glucose": false,
+    "synthetic_reference_disclaimer": "All reference glucose values are synthetic labels, not clinical measurements or real-world glucose estimates."
+  },
+  "preprocessing": {
+    "version": "preprocessing-v1",
+    "file": "preprocessing.json",
+    "feature_channels": [
+      "nir_intensity",
+      "ppg_red",
+      "ppg_ir",
+      "temperature_c",
+      "motion_x",
+      "motion_y",
+      "motion_z",
+      "contact_pressure",
+      "signal_quality"
+    ],
+    "window_size": 60,
+    "sampling_interval_seconds": 5,
+    "normalization": "per-channel z-score fit on training sessions only",
+    "fit_session_ids": [
+      "SESSION-DRIFT-01",
+      "SESSION-HIGH-01",
+      "SESSION-LOW-01",
+      "SESSION-MOTION_ARTIFACT-01",
+      "SESSION-NORMAL-01",
+      "SESSION-POOR_CONTACT-01"
+    ],
+    "fit_window_count": 1446,
+    "target_mean": 126.15439132964792,
+    "target_std": 40.03594969828119
+  },
+  "split": {
+    "train_session_ids": [
+      "SESSION-DRIFT-01",
+      "SESSION-HIGH-01",
+      "SESSION-LOW-01",
+      "SESSION-MOTION_ARTIFACT-01",
+      "SESSION-NORMAL-01",
+      "SESSION-POOR_CONTACT-01"
+    ],
+    "validation_session_ids": [
+      "SESSION-DRIFT-02",
+      "SESSION-HIGH-02",
+      "SESSION-LOW-02",
+      "SESSION-MOTION_ARTIFACT-02",
+      "SESSION-NORMAL-02",
+      "SESSION-POOR_CONTACT-02"
+    ],
+    "test_session_ids": [
+      "SESSION-DRIFT-03",
+      "SESSION-HIGH-03",
+      "SESSION-LOW-03",
+      "SESSION-MOTION_ARTIFACT-03",
+      "SESSION-NORMAL-03",
+      "SESSION-POOR_CONTACT-03"
+    ]
+  },
+  "window_config": {
+    "window_size": 60,
+    "train_stride": 1,
+    "eval_stride": 5,
+    "sampling_interval_seconds": 5,
+    "train_window_count": 1446,
+    "validation_window_count": 294,
+    "test_window_count": 294
+  },
+  "architectures": {
+    "cnn_regression": {
+      "type": "cnn_regression",
+      "input_channels": 9,
+      "input_window": 60,
+      "conv_channels": [
+        64,
+        128
+      ],
+      "kernel_size": 5,
+      "pooling": "global_average",
+      "dropout": 0.15
+    },
+    "cnn_attention_random_forest": {
+      "type": "cnn_attention_random_forest",
+      "input_channels": 9,
+      "input_window": 60,
+      "conv_channels": [
+        64,
+        128
+      ],
+      "kernel_size": 5,
+      "attention_hidden_dim": 64,
+      "attention_output_dim": 128,
+      "attention_pooling": "temporal_softmax_weighted_sum",
+      "dropout": 0.15
+    }
+  },
+  "random_forest": {
+    "baseline_feature_names": [
+      "nir_intensity_mean",
+      "nir_intensity_std",
+      "nir_intensity_min",
+      "nir_intensity_max",
+      "nir_intensity_first",
+      "nir_intensity_last",
+      "nir_intensity_delta",
+      "nir_intensity_slope",
+      "ppg_red_mean",
+      "ppg_red_std",
+      "ppg_red_min",
+      "ppg_red_max",
+      "ppg_red_first",
+      "ppg_red_last",
+      "ppg_red_delta",
+      "ppg_red_slope",
+      "ppg_ir_mean",
+      "ppg_ir_std",
+      "ppg_ir_min",
+      "ppg_ir_max",
+      "ppg_ir_first",
+      "ppg_ir_last",
+      "ppg_ir_delta",
+      "ppg_ir_slope",
+      "temperature_c_mean",
+      "temperature_c_std",
+      "temperature_c_min",
+      "temperature_c_max",
+      "temperature_c_first",
+      "temperature_c_last",
+      "temperature_c_delta",
+      "temperature_c_slope",
+      "motion_x_mean",
+      "motion_x_std",
+      "motion_x_min",
+      "motion_x_max",
+      "motion_x_first",
+      "motion_x_last",
+      "motion_x_delta",
+      "motion_x_slope",
+      "motion_y_mean",
+      "motion_y_std",
+      "motion_y_min",
+      "motion_y_max",
+      "motion_y_first",
+      "motion_y_last",
+      "motion_y_delta",
+      "motion_y_slope",
+      "motion_z_mean",
+      "motion_z_std",
+      "motion_z_min",
+      "motion_z_max",
+      "motion_z_first",
+      "motion_z_last",
+      "motion_z_delta",
+      "motion_z_slope",
+      "contact_pressure_mean",
+      "contact_pressure_std",
+      "contact_pressure_min",
+      "contact_pressure_max",
+      "contact_pressure_first",
+      "contact_pressure_last",
+      "contact_pressure_delta",
+      "contact_pressure_slope",
+      "signal_quality_mean",
+      "signal_quality_std",
+      "signal_quality_min",
+      "signal_quality_max",
+      "signal_quality_first",
+      "signal_quality_last",
+      "signal_quality_delta",
+      "signal_quality_slope"
+    ],
+    "baseline_feature_count": 72,
+    "baseline_parameters": {
+      "n_estimators": 300,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "min_samples_split": 2,
+      "min_samples_leaf": 2,
+      "max_features": 1.0,
+      "bootstrap": true,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "hybrid_input_dim": 128,
+    "hybrid_parameters": {
+      "n_estimators": 300,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "min_samples_split": 2,
+      "min_samples_leaf": 2,
+      "max_features": 1.0,
+      "bootstrap": true,
+      "random_state": 42,
+      "n_jobs": -1
+    }
+  },
+  "training_config": {
+    "epochs": 80,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 12,
+    "seed": 42
+  },
+  "artifacts": {
+    "preprocessing": "preprocessing.json",
+    "cnn_regression": "cnn_regression.pt",
+    "random_forest_baseline": "random_forest_baseline.joblib",
+    "hybrid_encoder": "hybrid_encoder.pt",
+    "hybrid_random_forest": "hybrid_random_forest.joblib",
+    "metrics": "metrics.json",
+    "predictions": "predictions.csv"
+  },
+  "evaluation": {
+    "metrics_file": "metrics.json",
+    "held_out_test_session_ids": [
+      "SESSION-DRIFT-03",
+      "SESSION-HIGH-03",
+      "SESSION-LOW-03",
+      "SESSION-MOTION_ARTIFACT-03",
+      "SESSION-NORMAL-03",
+      "SESSION-POOR_CONTACT-03"
+    ],
+    "test_metrics": {
+      "cnn_regression": {
+        "mae": 8.837843,
+        "rmse": 11.403009,
+        "mape": 6.775923,
+        "r2": 0.923465,
+        "sample_count": 294
+      },
+      "random_forest_baseline": {
+        "mae": 12.149037,
+        "rmse": 17.803396,
+        "mape": 8.892378,
+        "r2": 0.813436,
+        "sample_count": 294
+      },
+      "cnn_attention_random_forest": {
+        "mae": 8.86685,
+        "rmse": 11.832287,
+        "mape": 6.974935,
+        "r2": 0.917594,
+        "sample_count": 294
+      }
+    }
+  },
+  "synthetic_data_indicator": "SIMULATED_ESTIMATE",
+  "synthetic_data_disclaimer": "This model is trained on synthetic simulator data. Predictions are estimated values for a software prototype only and are not clinical measurements or real-world glucose estimates."
+}

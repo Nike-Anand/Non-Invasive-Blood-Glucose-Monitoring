@@ -2,34 +2,34 @@
 
 ## Member 1 - Simulation and MQTT
 
-- [ ] Add `simulator/generators/`
-- [ ] Add NIR, PPG, temperature, motion, pressure, and quality generation
-- [ ] Add normal, low, high, motion, poor-contact, and drift scenarios
-- [ ] Separate synthetic reference labels from sensor features
-- [ ] Generate unique `reading_id` values for every reading
-- [ ] Deduplicate MQTT replay by `reading_id`
-- [ ] Export validated CSV and JSON samples
-- [ ] Implement Paho MQTT publishing and reconnect
-- [ ] Add range, schema, scenario, and MQTT tests
+- [x] Add `simulator/generators/`
+- [x] Add NIR, PPG, temperature, motion, pressure, and quality generation
+- [x] Add normal, low, high, motion, poor-contact, and drift scenarios
+- [x] Separate synthetic reference labels from sensor features
+- [x] Generate unique `reading_id` values for every reading
+- [x] Deduplicate MQTT replay by `reading_id`
+- [x] Export validated CSV and JSON samples
+- [x] Implement Paho MQTT publishing and reconnect
+- [x] Add range, schema, scenario, and MQTT tests
 
 ## Member 2 - ML
 
-- [ ] Load and validate sample CSV/JSON
-- [ ] Implement preprocessing and window preparation
-- [ ] Confirm reference glucose is label-only
-- [ ] Join sensor and reference records by exact `reading_id`
-- [ ] Reject missing or duplicate reading IDs
-- [ ] Add leakage tests for label/reference fields
-- [ ] Split by complete simulation session and avoid window overlap
-- [ ] Fit normalization/preprocessing on training data only
-- [ ] Keep a separate held-out test session
-- [ ] Compare CNN, Random Forest baseline, and CNN + Attention + Random Forest
-- [ ] Implement baseline model(s)
-- [ ] Implement CNN and Attention
-- [ ] Implement Random Forest and hybrid integration
-- [ ] Calculate MAE, RMSE, MAPE, and R²
-- [ ] Save versioned artifacts and prediction interface
-- [ ] Add leakage, training, metric, and prediction tests
+- [x] Load and validate sample CSV/JSON
+- [x] Implement preprocessing and window preparation
+- [x] Confirm reference glucose is label-only
+- [x] Join sensor and reference records by exact `reading_id`
+- [x] Reject missing or duplicate reading IDs
+- [x] Add leakage tests for label/reference fields
+- [x] Split by complete simulation session and avoid window overlap
+- [x] Fit normalization/preprocessing on training data only
+- [x] Keep a separate held-out test session
+- [x] Compare CNN, Random Forest baseline, and CNN + Attention + Random Forest
+- [x] Implement baseline model(s)
+- [x] Implement CNN and Attention
+- [x] Implement Random Forest and hybrid integration
+- [x] Calculate MAE, RMSE, MAPE, and R²
+- [x] Save versioned artifacts and prediction interface
+- [x] Add leakage, training, metric, and prediction tests
 
 ## Member 3 - AWS, Backend, and Dashboard
 
