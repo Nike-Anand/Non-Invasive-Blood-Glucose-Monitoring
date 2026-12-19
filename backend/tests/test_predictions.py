@@ -23,6 +23,29 @@ def test_prediction_history(client):
     assert timestamps == sorted(timestamps, reverse=True)
 
 
+def test_prediction_history_accepts_equivalent_offset_instants(client):
+    positive = client.get(
+        "/api/v1/predictions/history",
+        params={
+            "device_id": "SIM-DEVICE-001",
+            "start": "2026-12-18T12:34:00+02:00",
+            "end": "2026-12-18T12:34:00+02:00",
+        },
+    )
+    utc = client.get(
+        "/api/v1/predictions/history",
+        params={
+            "device_id": "SIM-DEVICE-001",
+            "start": "2026-12-18T10:34:00Z",
+            "end": "2026-12-18T10:34:00Z",
+        },
+    )
+    assert positive.status_code == 200
+    assert utc.status_code == 200
+    assert positive.json() == utc.json()
+    assert len(positive.json()) >= 1
+
+
 def test_prediction_missing_device(client):
     response = client.get(
         "/api/v1/predictions/latest",

@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, Request
@@ -14,7 +15,10 @@ def repository(request: Request) -> RepositoryInterface:
     return request.app.state.repository
 
 
-def _validate_range(start: str | None, end: str | None) -> tuple[str | None, str | None]:
+def _validate_range(
+    start: str | None,
+    end: str | None,
+) -> tuple[datetime | None, datetime | None]:
     start = parse_timestamp(start, "start")
     end = parse_timestamp(end, "end")
     if start and end and start > end:

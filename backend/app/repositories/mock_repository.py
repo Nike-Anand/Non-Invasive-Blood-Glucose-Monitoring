@@ -106,24 +106,50 @@ class MockRepository:
         self.predictions = list(unique_predictions.values())
 
     @staticmethod
-    def _filter(records: list[dict[str, Any]], start: str | None, end: str | None, limit: int) -> list[dict[str, Any]]:
+    def _parse_timestamp(value: str) -> datetime:
+        normalized = value[:-1] + "+00:00" if value.endswith("Z") else value
+        parsed = datetime.fromisoformat(normalized)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.astimezone(timezone.utc)
+
+    @classmethod
+    def _filter(
+        cls,
+        records: list[dict[str, Any]],
+        start: datetime | None,
+        end: datetime | None,
+        limit: int,
+    ) -> list[dict[str, Any]]:
         filtered = []
         for record in records:
-            timestamp = record["timestamp"]
+            timestamp = cls._parse_timestamp(record["timestamp"])
             if start and timestamp < start:
                 continue
             if end and timestamp > end:
                 continue
             filtered.append(record)
-        return sorted(filtered, key=lambda item: item["timestamp"], reverse=True)[:limit]
+        return sorted(
+            filtered,
+            key=lambda item: cls._parse_timestamp(item["timestamp"]),
+            reverse=True,
+        )[:limit]
 
     def get_reading_latest(self, device_id: str):
         matches = [item for item in self.readings if item["device_id"] == device_id]
         if not matches:
             return None
-        reading = sorted(matches, key=lambda item: item["timestamp"], reverse=True)[0]
+        reading = sorted(
+            matches,
+            key=lambda item: self._parse_timestamp(item["timestamp"]),
+            reverse=True,
+        )[0]
         prediction = None
-        for item in sorted(self.predictions, key=lambda value: value["timestamp"], reverse=True):
+        for item in sorted(
+            self.predictions,
+            key=lambda value: self._parse_timestamp(value["timestamp"]),
+            reverse=True,
+        ):
             if reading["reading_id"] in item["reading_ids"]:
                 prediction = item
                 break
@@ -136,7 +162,13 @@ class MockRepository:
             "synthetic_data_indicator": SYNTHETIC_DATA_INDICATOR,
         }
 
-    def get_readings(self, device_id: str, start: str | None, end: str | None, limit: int):
+    def get_readings(
+        self,
+        device_id: str,
+        start: datetime | None,
+        end: datetime | None,
+        limit: int,
+    ):
         matches = [item for item in self.readings if item["device_id"] == device_id]
         return self._filter(matches, start, end, limit)
 
@@ -153,9 +185,19 @@ class MockRepository:
         ]
         if not matches:
             return None
-        return sorted(matches, key=lambda item: item["timestamp"], reverse=True)[0]
+        return sorted(
+            matches,
+            key=lambda item: self._parse_timestamp(item["timestamp"]),
+            reverse=True,
+        )[0]
 
-    def get_predictions(self, device_id: str, start: str | None, end: str | None, limit: int):
+    def get_predictions(
+        self,
+        device_id: str,
+        start: datetime | None,
+        end: datetime | None,
+        limit: int,
+    ):
         reading_ids = {
             item["reading_id"]
             for item in self.readings

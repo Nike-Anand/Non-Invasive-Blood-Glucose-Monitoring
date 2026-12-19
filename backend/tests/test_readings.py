@@ -27,6 +27,31 @@ def test_reading_history_order_limit_and_filter(client):
     assert len({item["reading_id"] for item in body}) == len(body)
 
 
+def test_reading_history_accepts_positive_and_negative_offsets(client):
+    positive = client.get(
+        "/api/v1/readings/history",
+        params={
+            "device_id": "SIM-DEVICE-001",
+            "start": "2026-12-18T12:30:00+02:00",
+            "end": "2026-12-18T12:30:00+02:00",
+        },
+    )
+    negative = client.get(
+        "/api/v1/readings/history",
+        params={
+            "device_id": "SIM-DEVICE-001",
+            "start": "2026-12-18T05:30:00-05:00",
+            "end": "2026-12-18T05:30:00-05:00",
+        },
+    )
+    assert positive.status_code == 200
+    assert negative.status_code == 200
+    assert len(positive.json()) == 1
+    assert len(negative.json()) == 1
+    assert positive.json()[0]["timestamp"] == "2026-12-18T10:30:00Z"
+    assert negative.json()[0]["timestamp"] == positive.json()[0]["timestamp"]
+
+
 def test_reading_history_empty_for_unknown_device(client):
     response = client.get(
         "/api/v1/readings/history",
