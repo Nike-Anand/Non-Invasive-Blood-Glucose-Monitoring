@@ -1,9 +1,11 @@
+from datetime import datetime
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from app.api.validation import parse_timestamp
 from app.repositories.interface import RepositoryInterface
+from app.schemas.prediction import Prediction
 from app.services.prediction_service import PredictionService
 
 
@@ -14,7 +16,10 @@ def repository(request: Request) -> RepositoryInterface:
     return request.app.state.repository
 
 
-def _validate_range(start: str | None, end: str | None) -> tuple[str | None, str | None]:
+def _validate_range(
+    start: str | None,
+    end: str | None,
+) -> tuple[datetime | None, datetime | None]:
     start = parse_timestamp(start, "start")
     end = parse_timestamp(end, "end")
     if start and end and start > end:
@@ -22,7 +27,7 @@ def _validate_range(start: str | None, end: str | None) -> tuple[str | None, str
     return start, end
 
 
-@router.get("/predictions/latest")
+@router.get("/predictions/latest", response_model=Prediction)
 def latest_prediction(
     request: Request,
     device_id: Annotated[str, Query(pattern=r"^SIM-[A-Z0-9-]+$")] = "SIM-DEVICE-001",
@@ -34,7 +39,7 @@ def latest_prediction(
     return result
 
 
-@router.get("/predictions/history")
+@router.get("/predictions/history", response_model=list[Prediction])
 def prediction_history(
     request: Request,
     device_id: Annotated[str, Query(pattern=r"^SIM-[A-Z0-9-]+$")] = "SIM-DEVICE-001",

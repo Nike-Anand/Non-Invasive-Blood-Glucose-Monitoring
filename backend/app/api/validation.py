@@ -1,8 +1,8 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from fastapi import HTTPException
 
 
-def parse_timestamp(value: str | None, name: str) -> str | None:
+def parse_timestamp(value: str | None, name: str) -> datetime | None:
     if value is None:
         return None
     try:
@@ -20,4 +20,4 @@ def parse_timestamp(value: str | None, name: str) -> str | None:
             status_code=422,
             detail=f"{name} must include a timezone",
         )
-    return value
+    return parsed.astimezone(timezone.utc)
