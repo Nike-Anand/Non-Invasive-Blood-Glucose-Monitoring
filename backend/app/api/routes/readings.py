@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 
 from app.api.validation import parse_timestamp
 from app.repositories.interface import RepositoryInterface
+from app.schemas.reading import LatestReading, Reading
 from app.services.reading_service import ReadingService
 
 
@@ -29,7 +30,7 @@ def _validate_range(
     return start, end
 
 
-@router.get("/readings/latest")
+@router.get("/readings/latest", response_model=LatestReading)
 def latest_reading(
     request: Request,
     device_id: Annotated[str, Query(pattern=r"^SIM-[A-Z0-9-]+$")] = "SIM-DEVICE-001",
@@ -41,7 +42,7 @@ def latest_reading(
     return result
 
 
-@router.get("/readings/history")
+@router.get("/readings/history", response_model=list[Reading])
 def reading_history(
     request: Request,
     device_id: Annotated[str, Query(pattern=r"^SIM-[A-Z0-9-]+$")] = "SIM-DEVICE-001",

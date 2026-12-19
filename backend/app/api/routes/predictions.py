@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 
 from app.api.validation import parse_timestamp
 from app.repositories.interface import RepositoryInterface
+from app.schemas.prediction import Prediction
 from app.services.prediction_service import PredictionService
 
 
@@ -26,7 +27,7 @@ def _validate_range(
     return start, end
 
 
-@router.get("/predictions/latest")
+@router.get("/predictions/latest", response_model=Prediction)
 def latest_prediction(
     request: Request,
     device_id: Annotated[str, Query(pattern=r"^SIM-[A-Z0-9-]+$")] = "SIM-DEVICE-001",
@@ -38,7 +39,7 @@ def latest_prediction(
     return result
 
 
-@router.get("/predictions/history")
+@router.get("/predictions/history", response_model=list[Prediction])
 def prediction_history(
     request: Request,
     device_id: Annotated[str, Query(pattern=r"^SIM-[A-Z0-9-]+$")] = "SIM-DEVICE-001",
