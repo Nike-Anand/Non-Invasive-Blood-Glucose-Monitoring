@@ -1,0 +1,355 @@
+{
+  "model_version": "v0.1.0",
+  "preprocessing_version": "preprocessing-v1",
+  "held_out_test_session_ids": [
+    "SESSION-DRIFT-03",
+    "SESSION-HIGH-03",
+    "SESSION-LOW-03",
+    "SESSION-MOTION_ARTIFACT-03",
+    "SESSION-NORMAL-03",
+    "SESSION-POOR_CONTACT-03"
+  ],
+  "validation_session_ids": [
+    "SESSION-DRIFT-02",
+    "SESSION-HIGH-02",
+    "SESSION-LOW-02",
+    "SESSION-MOTION_ARTIFACT-02",
+    "SESSION-NORMAL-02",
+    "SESSION-POOR_CONTACT-02"
+  ],
+  "train_session_ids": [
+    "SESSION-DRIFT-01",
+    "SESSION-HIGH-01",
+    "SESSION-LOW-01",
+    "SESSION-MOTION_ARTIFACT-01",
+    "SESSION-NORMAL-01",
+    "SESSION-POOR_CONTACT-01"
+  ],
+  "synthetic_data_disclaimer": "This model is trained on synthetic simulator data. Predictions are estimated values for a software prototype only and are not clinical measurements or real-world glucose estimates.",
+  "models": {
+    "cnn_regression": {
+      "validation": {
+        "mae": 7.242177,
+        "rmse": 9.337598,
+        "mape": 5.807092,
+        "r2": 0.94925,
+        "sample_count": 294
+      },
+      "test": {
+        "mae": 8.837843,
+        "rmse": 11.403009,
+        "mape": 6.775923,
+        "r2": 0.923465,
+        "sample_count": 294
+      },
+      "test_per_scenario": {
+        "drift": {
+          "mae": 5.160574,
+          "rmse": 5.916833,
+          "mape": 4.493187,
+          "r2": 0.091961,
+          "sample_count": 49
+        },
+        "high": {
+          "mae": 9.703433,
+          "rmse": 11.952731,
+          "mape": 4.81881,
+          "r2": 0.602384,
+          "sample_count": 49
+        },
+        "low": {
+          "mae": 3.476682,
+          "rmse": 4.373169,
+          "mape": 5.168793,
+          "r2": 0.63729,
+          "sample_count": 49
+        },
+        "motion_artifact": {
+          "mae": 11.425657,
+          "rmse": 13.139394,
+          "mape": 9.440836,
+          "r2": -0.677967,
+          "sample_count": 49
+        },
+        "normal": {
+          "mae": 7.57813,
+          "rmse": 9.292219,
+          "mape": 6.279886,
+          "r2": 0.462142,
+          "sample_count": 49
+        },
+        "poor_contact": {
+          "mae": 15.682581,
+          "rmse": 18.005039,
+          "mape": 10.454025,
+          "r2": 0.145829,
+          "sample_count": 49
+        }
+      },
+      "test_per_session": {
+        "SESSION-DRIFT-03": {
+          "mae": 5.160574,
+          "rmse": 5.916833,
+          "mape": 4.493187,
+          "r2": 0.091961,
+          "sample_count": 49
+        },
+        "SESSION-HIGH-03": {
+          "mae": 9.703433,
+          "rmse": 11.952731,
+          "mape": 4.81881,
+          "r2": 0.602384,
+          "sample_count": 49
+        },
+        "SESSION-LOW-03": {
+          "mae": 3.476682,
+          "rmse": 4.373169,
+          "mape": 5.168793,
+          "r2": 0.63729,
+          "sample_count": 49
+        },
+        "SESSION-MOTION_ARTIFACT-03": {
+          "mae": 11.425657,
+          "rmse": 13.139394,
+          "mape": 9.440836,
+          "r2": -0.677967,
+          "sample_count": 49
+        },
+        "SESSION-NORMAL-03": {
+          "mae": 7.57813,
+          "rmse": 9.292219,
+          "mape": 6.279886,
+          "r2": 0.462142,
+          "sample_count": 49
+        },
+        "SESSION-POOR_CONTACT-03": {
+          "mae": 15.682581,
+          "rmse": 18.005039,
+          "mape": 10.454025,
+          "r2": 0.145829,
+          "sample_count": 49
+        }
+      }
+    },
+    "random_forest_baseline": {
+      "validation": {
+        "mae": 8.171713,
+        "rmse": 10.570692,
+        "mape": 6.751456,
+        "r2": 0.934961,
+        "sample_count": 294
+      },
+      "test": {
+        "mae": 12.149037,
+        "rmse": 17.803396,
+        "mape": 8.892378,
+        "r2": 0.813436,
+        "sample_count": 294
+      },
+      "test_per_scenario": {
+        "drift": {
+          "mae": 5.467725,
+          "rmse": 5.906121,
+          "mape": 4.792002,
+          "r2": 0.095246,
+          "sample_count": 49
+        },
+        "high": {
+          "mae": 23.829352,
+          "rmse": 33.084062,
+          "mape": 12.236241,
+          "r2": -2.046259,
+          "sample_count": 49
+        },
+        "low": {
+          "mae": 3.03017,
+          "rmse": 3.717829,
+          "mape": 4.865948,
+          "r2": 0.737853,
+          "sample_count": 49
+        },
+        "motion_artifact": {
+          "mae": 9.745893,
+          "rmse": 11.004816,
+          "mape": 7.963877,
+          "r2": -0.177059,
+          "sample_count": 49
+        },
+        "normal": {
+          "mae": 11.827517,
+          "rmse": 13.073772,
+          "mape": 10.214425,
+          "r2": -0.064709,
+          "sample_count": 49
+        },
+        "poor_contact": {
+          "mae": 18.993565,
+          "rmse": 21.598061,
+          "mape": 13.281776,
+          "r2": -0.229098,
+          "sample_count": 49
+        }
+      },
+      "test_per_session": {
+        "SESSION-DRIFT-03": {
+          "mae": 5.467725,
+          "rmse": 5.906121,
+          "mape": 4.792002,
+          "r2": 0.095246,
+          "sample_count": 49
+        },
+        "SESSION-HIGH-03": {
+          "mae": 23.829352,
+          "rmse": 33.084062,
+          "mape": 12.236241,
+          "r2": -2.046259,
+          "sample_count": 49
+        },
+        "SESSION-LOW-03": {
+          "mae": 3.03017,
+          "rmse": 3.717829,
+          "mape": 4.865948,
+          "r2": 0.737853,
+          "sample_count": 49
+        },
+        "SESSION-MOTION_ARTIFACT-03": {
+          "mae": 9.745893,
+          "rmse": 11.004816,
+          "mape": 7.963877,
+          "r2": -0.177059,
+          "sample_count": 49
+        },
+        "SESSION-NORMAL-03": {
+          "mae": 11.827517,
+          "rmse": 13.073772,
+          "mape": 10.214425,
+          "r2": -0.064709,
+          "sample_count": 49
+        },
+        "SESSION-POOR_CONTACT-03": {
+          "mae": 18.993565,
+          "rmse": 21.598061,
+          "mape": 13.281776,
+          "r2": -0.229098,
+          "sample_count": 49
+        }
+      }
+    },
+    "cnn_attention_random_forest": {
+      "validation": {
+        "mae": 10.025658,
+        "rmse": 15.575877,
+        "mape": 7.58888,
+        "r2": 0.858788,
+        "sample_count": 294
+      },
+      "test": {
+        "mae": 8.86685,
+        "rmse": 11.832287,
+        "mape": 6.974935,
+        "r2": 0.917594,
+        "sample_count": 294
+      },
+      "test_per_scenario": {
+        "drift": {
+          "mae": 4.155254,
+          "rmse": 5.169482,
+          "mape": 3.665883,
+          "r2": 0.306862,
+          "sample_count": 49
+        },
+        "high": {
+          "mae": 15.13737,
+          "rmse": 19.22358,
+          "mape": 7.687973,
+          "r2": -0.028484,
+          "sample_count": 49
+        },
+        "low": {
+          "mae": 5.730192,
+          "rmse": 7.119839,
+          "mape": 8.717528,
+          "r2": 0.038593,
+          "sample_count": 49
+        },
+        "motion_artifact": {
+          "mae": 9.61161,
+          "rmse": 11.943941,
+          "mape": 8.289974,
+          "r2": -0.386526,
+          "sample_count": 49
+        },
+        "normal": {
+          "mae": 5.413209,
+          "rmse": 6.317531,
+          "mape": 4.581957,
+          "r2": 0.751387,
+          "sample_count": 49
+        },
+        "poor_contact": {
+          "mae": 13.153467,
+          "rmse": 14.508189,
+          "mape": 8.906293,
+          "r2": 0.445396,
+          "sample_count": 49
+        }
+      },
+      "test_per_session": {
+        "SESSION-DRIFT-03": {
+          "mae": 4.155254,
+          "rmse": 5.169482,
+          "mape": 3.665883,
+          "r2": 0.306862,
+          "sample_count": 49
+        },
+        "SESSION-HIGH-03": {
+          "mae": 15.13737,
+          "rmse": 19.22358,
+          "mape": 7.687973,
+          "r2": -0.028484,
+          "sample_count": 49
+        },
+        "SESSION-LOW-03": {
+          "mae": 5.730192,
+          "rmse": 7.119839,
+          "mape": 8.717528,
+          "r2": 0.038593,
+          "sample_count": 49
+        },
+        "SESSION-MOTION_ARTIFACT-03": {
+          "mae": 9.61161,
+          "rmse": 11.943941,
+          "mape": 8.289974,
+          "r2": -0.386526,
+          "sample_count": 49
+        },
+        "SESSION-NORMAL-03": {
+          "mae": 5.413209,
+          "rmse": 6.317531,
+          "mape": 4.581957,
+          "r2": 0.751387,
+          "sample_count": 49
+        },
+        "SESSION-POOR_CONTACT-03": {
+          "mae": 13.153467,
+          "rmse": 14.508189,
+          "mape": 8.906293,
+          "r2": 0.445396,
+          "sample_count": 49
+        }
+      }
+    }
+  },
+  "training": {
+    "cnn_regression": {
+      "best_epoch": 18,
+      "epochs_run": 30,
+      "best_val_mae_scaled": 0.180892
+    },
+    "cnn_attention_random_forest": {
+      "best_epoch": 7,
+      "epochs_run": 19,
+      "best_val_mae_scaled": 0.18625
+    }
+  }
+}

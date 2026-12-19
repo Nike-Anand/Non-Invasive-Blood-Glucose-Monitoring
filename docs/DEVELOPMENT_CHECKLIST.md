@@ -14,22 +14,22 @@
 
 ## Member 2 - ML
 
-- [ ] Load and validate sample CSV/JSON
-- [ ] Implement preprocessing and window preparation
-- [ ] Confirm reference glucose is label-only
-- [ ] Join sensor and reference records by exact `reading_id`
-- [ ] Reject missing or duplicate reading IDs
-- [ ] Add leakage tests for label/reference fields
-- [ ] Split by complete simulation session and avoid window overlap
-- [ ] Fit normalization/preprocessing on training data only
-- [ ] Keep a separate held-out test session
-- [ ] Compare CNN, Random Forest baseline, and CNN + Attention + Random Forest
-- [ ] Implement baseline model(s)
-- [ ] Implement CNN and Attention
-- [ ] Implement Random Forest and hybrid integration
-- [ ] Calculate MAE, RMSE, MAPE, and R²
-- [ ] Save versioned artifacts and prediction interface
-- [ ] Add leakage, training, metric, and prediction tests
+- [x] Load and validate sample CSV/JSON
+- [x] Implement preprocessing and window preparation
+- [x] Confirm reference glucose is label-only
+- [x] Join sensor and reference records by exact `reading_id`
+- [x] Reject missing or duplicate reading IDs
+- [x] Add leakage tests for label/reference fields
+- [x] Split by complete simulation session and avoid window overlap
+- [x] Fit normalization/preprocessing on training data only
+- [x] Keep a separate held-out test session
+- [x] Compare CNN, Random Forest baseline, and CNN + Attention + Random Forest
+- [x] Implement baseline model(s)
+- [x] Implement CNN and Attention
+- [x] Implement Random Forest and hybrid integration
+- [x] Calculate MAE, RMSE, MAPE, and R²
+- [x] Save versioned artifacts and prediction interface
+- [x] Add leakage, training, metric, and prediction tests
 
 ## Member 3 - AWS, Backend, and Dashboard
 
