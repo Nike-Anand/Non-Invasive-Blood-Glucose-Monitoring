@@ -1,0 +1,22 @@
+{
+  "dataset": "multi_session_full",
+  "generator_version": "member1-simulator-v1",
+  "base_seed": 20261219,
+  "base_start_timestamp": "2026-01-01T00:00:00Z",
+  "sampling_interval_seconds": 5,
+  "gaps_injected": false,
+  "session_count": 18,
+  "reading_count": 5400,
+  "scenarios": [
+    "normal",
+    "high",
+    "low",
+    "motion_artifact",
+    "poor_contact",
+    "drift"
+  ],
+  "sensor_schema": "contracts/sensor_data.schema.json",
+  "reference_schema": "contracts/glucose_reference.schema.json",
+  "sensor_payload_has_reference_glucose": false,
+  "synthetic_reference_disclaimer": "All reference glucose values are synthetic labels, not clinical measurements or real-world glucose estimates."
+}

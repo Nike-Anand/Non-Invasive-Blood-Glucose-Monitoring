@@ -2,15 +2,15 @@
 
 ## Member 1 - Simulation and MQTT
 
-- [ ] Add `simulator/generators/`
-- [ ] Add NIR, PPG, temperature, motion, pressure, and quality generation
-- [ ] Add normal, low, high, motion, poor-contact, and drift scenarios
-- [ ] Separate synthetic reference labels from sensor features
-- [ ] Generate unique `reading_id` values for every reading
-- [ ] Deduplicate MQTT replay by `reading_id`
-- [ ] Export validated CSV and JSON samples
-- [ ] Implement Paho MQTT publishing and reconnect
-- [ ] Add range, schema, scenario, and MQTT tests
+- [x] Add `simulator/generators/`
+- [x] Add NIR, PPG, temperature, motion, pressure, and quality generation
+- [x] Add normal, low, high, motion, poor-contact, and drift scenarios
+- [x] Separate synthetic reference labels from sensor features
+- [x] Generate unique `reading_id` values for every reading
+- [x] Deduplicate MQTT replay by `reading_id`
+- [x] Export validated CSV and JSON samples
+- [x] Implement Paho MQTT publishing and reconnect
+- [x] Add range, schema, scenario, and MQTT tests
 
 ## Member 2 - ML
 
