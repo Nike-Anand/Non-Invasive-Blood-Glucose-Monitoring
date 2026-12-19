@@ -1,0 +1,2102 @@
+[
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000001",
+    "timestamp": "2026-01-01T01:00:00Z",
+    "reference_glucose_mg_dl": 118.0,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000002",
+    "timestamp": "2026-01-01T01:00:05Z",
+    "reference_glucose_mg_dl": 117.98,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000003",
+    "timestamp": "2026-01-01T01:00:10Z",
+    "reference_glucose_mg_dl": 118.18,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000004",
+    "timestamp": "2026-01-01T01:00:15Z",
+    "reference_glucose_mg_dl": 118.17,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000005",
+    "timestamp": "2026-01-01T01:00:20Z",
+    "reference_glucose_mg_dl": 118.4,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000006",
+    "timestamp": "2026-01-01T01:00:25Z",
+    "reference_glucose_mg_dl": 118.76,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000007",
+    "timestamp": "2026-01-01T01:00:30Z",
+    "reference_glucose_mg_dl": 118.88,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000008",
+    "timestamp": "2026-01-01T01:00:35Z",
+    "reference_glucose_mg_dl": 119.29,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000009",
+    "timestamp": "2026-01-01T01:00:40Z",
+    "reference_glucose_mg_dl": 119.68,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000010",
+    "timestamp": "2026-01-01T01:00:45Z",
+    "reference_glucose_mg_dl": 120.11,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000011",
+    "timestamp": "2026-01-01T01:00:50Z",
+    "reference_glucose_mg_dl": 120.56,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000012",
+    "timestamp": "2026-01-01T01:00:55Z",
+    "reference_glucose_mg_dl": 121.0,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000013",
+    "timestamp": "2026-01-01T01:01:00Z",
+    "reference_glucose_mg_dl": 121.23,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000014",
+    "timestamp": "2026-01-01T01:01:05Z",
+    "reference_glucose_mg_dl": 121.22,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000015",
+    "timestamp": "2026-01-01T01:01:10Z",
+    "reference_glucose_mg_dl": 121.53,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000016",
+    "timestamp": "2026-01-01T01:01:15Z",
+    "reference_glucose_mg_dl": 121.81,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000017",
+    "timestamp": "2026-01-01T01:01:20Z",
+    "reference_glucose_mg_dl": 121.92,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000018",
+    "timestamp": "2026-01-01T01:01:25Z",
+    "reference_glucose_mg_dl": 121.97,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000019",
+    "timestamp": "2026-01-01T01:01:30Z",
+    "reference_glucose_mg_dl": 122.03,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000020",
+    "timestamp": "2026-01-01T01:01:35Z",
+    "reference_glucose_mg_dl": 122.04,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000021",
+    "timestamp": "2026-01-01T01:01:40Z",
+    "reference_glucose_mg_dl": 122.22,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000022",
+    "timestamp": "2026-01-01T01:01:45Z",
+    "reference_glucose_mg_dl": 122.35,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000023",
+    "timestamp": "2026-01-01T01:01:50Z",
+    "reference_glucose_mg_dl": 122.54,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000024",
+    "timestamp": "2026-01-01T01:01:55Z",
+    "reference_glucose_mg_dl": 122.83,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000025",
+    "timestamp": "2026-01-01T01:02:00Z",
+    "reference_glucose_mg_dl": 123.05,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000026",
+    "timestamp": "2026-01-01T01:02:05Z",
+    "reference_glucose_mg_dl": 123.47,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000027",
+    "timestamp": "2026-01-01T01:02:10Z",
+    "reference_glucose_mg_dl": 123.88,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000028",
+    "timestamp": "2026-01-01T01:02:15Z",
+    "reference_glucose_mg_dl": 124.46,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000029",
+    "timestamp": "2026-01-01T01:02:20Z",
+    "reference_glucose_mg_dl": 125.05,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000030",
+    "timestamp": "2026-01-01T01:02:25Z",
+    "reference_glucose_mg_dl": 125.64,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000031",
+    "timestamp": "2026-01-01T01:02:30Z",
+    "reference_glucose_mg_dl": 126.33,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000032",
+    "timestamp": "2026-01-01T01:02:35Z",
+    "reference_glucose_mg_dl": 126.82,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000033",
+    "timestamp": "2026-01-01T01:02:40Z",
+    "reference_glucose_mg_dl": 127.5,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000034",
+    "timestamp": "2026-01-01T01:02:45Z",
+    "reference_glucose_mg_dl": 128.29,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000035",
+    "timestamp": "2026-01-01T01:02:50Z",
+    "reference_glucose_mg_dl": 128.73,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000036",
+    "timestamp": "2026-01-01T01:02:55Z",
+    "reference_glucose_mg_dl": 129.4,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000037",
+    "timestamp": "2026-01-01T01:03:00Z",
+    "reference_glucose_mg_dl": 129.74,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000038",
+    "timestamp": "2026-01-01T01:03:05Z",
+    "reference_glucose_mg_dl": 129.93,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000039",
+    "timestamp": "2026-01-01T01:03:10Z",
+    "reference_glucose_mg_dl": 130.33,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000040",
+    "timestamp": "2026-01-01T01:03:15Z",
+    "reference_glucose_mg_dl": 130.42,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000041",
+    "timestamp": "2026-01-01T01:03:20Z",
+    "reference_glucose_mg_dl": 130.59,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000042",
+    "timestamp": "2026-01-01T01:03:25Z",
+    "reference_glucose_mg_dl": 131.01,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000043",
+    "timestamp": "2026-01-01T01:03:30Z",
+    "reference_glucose_mg_dl": 131.36,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000044",
+    "timestamp": "2026-01-01T01:03:35Z",
+    "reference_glucose_mg_dl": 131.45,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000045",
+    "timestamp": "2026-01-01T01:03:40Z",
+    "reference_glucose_mg_dl": 131.43,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000046",
+    "timestamp": "2026-01-01T01:03:45Z",
+    "reference_glucose_mg_dl": 131.63,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000047",
+    "timestamp": "2026-01-01T01:03:50Z",
+    "reference_glucose_mg_dl": 131.66,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000048",
+    "timestamp": "2026-01-01T01:03:55Z",
+    "reference_glucose_mg_dl": 131.87,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000049",
+    "timestamp": "2026-01-01T01:04:00Z",
+    "reference_glucose_mg_dl": 132.14,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000050",
+    "timestamp": "2026-01-01T01:04:05Z",
+    "reference_glucose_mg_dl": 132.66,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000051",
+    "timestamp": "2026-01-01T01:04:10Z",
+    "reference_glucose_mg_dl": 133.23,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000052",
+    "timestamp": "2026-01-01T01:04:15Z",
+    "reference_glucose_mg_dl": 133.77,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000053",
+    "timestamp": "2026-01-01T01:04:20Z",
+    "reference_glucose_mg_dl": 134.18,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000054",
+    "timestamp": "2026-01-01T01:04:25Z",
+    "reference_glucose_mg_dl": 134.68,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000055",
+    "timestamp": "2026-01-01T01:04:30Z",
+    "reference_glucose_mg_dl": 134.89,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000056",
+    "timestamp": "2026-01-01T01:04:35Z",
+    "reference_glucose_mg_dl": 134.81,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000057",
+    "timestamp": "2026-01-01T01:04:40Z",
+    "reference_glucose_mg_dl": 134.86,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000058",
+    "timestamp": "2026-01-01T01:04:45Z",
+    "reference_glucose_mg_dl": 135.03,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000059",
+    "timestamp": "2026-01-01T01:04:50Z",
+    "reference_glucose_mg_dl": 135.12,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000060",
+    "timestamp": "2026-01-01T01:04:55Z",
+    "reference_glucose_mg_dl": 135.15,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000061",
+    "timestamp": "2026-01-01T01:05:00Z",
+    "reference_glucose_mg_dl": 134.97,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000062",
+    "timestamp": "2026-01-01T01:05:05Z",
+    "reference_glucose_mg_dl": 134.64,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000063",
+    "timestamp": "2026-01-01T01:05:10Z",
+    "reference_glucose_mg_dl": 134.47,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000064",
+    "timestamp": "2026-01-01T01:05:15Z",
+    "reference_glucose_mg_dl": 134.26,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000065",
+    "timestamp": "2026-01-01T01:05:20Z",
+    "reference_glucose_mg_dl": 134.14,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000066",
+    "timestamp": "2026-01-01T01:05:25Z",
+    "reference_glucose_mg_dl": 134.26,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000067",
+    "timestamp": "2026-01-01T01:05:30Z",
+    "reference_glucose_mg_dl": 134.23,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000068",
+    "timestamp": "2026-01-01T01:05:35Z",
+    "reference_glucose_mg_dl": 134.45,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000069",
+    "timestamp": "2026-01-01T01:05:40Z",
+    "reference_glucose_mg_dl": 134.44,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000070",
+    "timestamp": "2026-01-01T01:05:45Z",
+    "reference_glucose_mg_dl": 134.27,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000071",
+    "timestamp": "2026-01-01T01:05:50Z",
+    "reference_glucose_mg_dl": 134.36,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000072",
+    "timestamp": "2026-01-01T01:05:55Z",
+    "reference_glucose_mg_dl": 134.36,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000073",
+    "timestamp": "2026-01-01T01:06:00Z",
+    "reference_glucose_mg_dl": 134.44,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000074",
+    "timestamp": "2026-01-01T01:06:05Z",
+    "reference_glucose_mg_dl": 134.26,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000075",
+    "timestamp": "2026-01-01T01:06:10Z",
+    "reference_glucose_mg_dl": 134.18,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000076",
+    "timestamp": "2026-01-01T01:06:15Z",
+    "reference_glucose_mg_dl": 134.19,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000077",
+    "timestamp": "2026-01-01T01:06:20Z",
+    "reference_glucose_mg_dl": 134.24,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000078",
+    "timestamp": "2026-01-01T01:06:25Z",
+    "reference_glucose_mg_dl": 134.49,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000079",
+    "timestamp": "2026-01-01T01:06:30Z",
+    "reference_glucose_mg_dl": 134.73,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000080",
+    "timestamp": "2026-01-01T01:06:35Z",
+    "reference_glucose_mg_dl": 135.09,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000081",
+    "timestamp": "2026-01-01T01:06:40Z",
+    "reference_glucose_mg_dl": 135.47,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000082",
+    "timestamp": "2026-01-01T01:06:45Z",
+    "reference_glucose_mg_dl": 135.58,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000083",
+    "timestamp": "2026-01-01T01:06:50Z",
+    "reference_glucose_mg_dl": 135.7,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000084",
+    "timestamp": "2026-01-01T01:06:55Z",
+    "reference_glucose_mg_dl": 135.53,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000085",
+    "timestamp": "2026-01-01T01:07:00Z",
+    "reference_glucose_mg_dl": 135.1,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000086",
+    "timestamp": "2026-01-01T01:07:05Z",
+    "reference_glucose_mg_dl": 134.45,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000087",
+    "timestamp": "2026-01-01T01:07:10Z",
+    "reference_glucose_mg_dl": 134.05,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000088",
+    "timestamp": "2026-01-01T01:07:15Z",
+    "reference_glucose_mg_dl": 133.65,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000089",
+    "timestamp": "2026-01-01T01:07:20Z",
+    "reference_glucose_mg_dl": 133.01,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000090",
+    "timestamp": "2026-01-01T01:07:25Z",
+    "reference_glucose_mg_dl": 132.28,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000091",
+    "timestamp": "2026-01-01T01:07:30Z",
+    "reference_glucose_mg_dl": 131.54,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000092",
+    "timestamp": "2026-01-01T01:07:35Z",
+    "reference_glucose_mg_dl": 130.79,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000093",
+    "timestamp": "2026-01-01T01:07:40Z",
+    "reference_glucose_mg_dl": 130.22,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000094",
+    "timestamp": "2026-01-01T01:07:45Z",
+    "reference_glucose_mg_dl": 129.47,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000095",
+    "timestamp": "2026-01-01T01:07:50Z",
+    "reference_glucose_mg_dl": 128.9,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000096",
+    "timestamp": "2026-01-01T01:07:55Z",
+    "reference_glucose_mg_dl": 128.51,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000097",
+    "timestamp": "2026-01-01T01:08:00Z",
+    "reference_glucose_mg_dl": 128.04,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000098",
+    "timestamp": "2026-01-01T01:08:05Z",
+    "reference_glucose_mg_dl": 127.36,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000099",
+    "timestamp": "2026-01-01T01:08:10Z",
+    "reference_glucose_mg_dl": 126.93,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000100",
+    "timestamp": "2026-01-01T01:08:15Z",
+    "reference_glucose_mg_dl": 126.71,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000101",
+    "timestamp": "2026-01-01T01:08:20Z",
+    "reference_glucose_mg_dl": 126.29,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000102",
+    "timestamp": "2026-01-01T01:08:25Z",
+    "reference_glucose_mg_dl": 126.09,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000103",
+    "timestamp": "2026-01-01T01:08:30Z",
+    "reference_glucose_mg_dl": 125.78,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000104",
+    "timestamp": "2026-01-01T01:08:35Z",
+    "reference_glucose_mg_dl": 125.39,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000105",
+    "timestamp": "2026-01-01T01:08:40Z",
+    "reference_glucose_mg_dl": 125.0,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000106",
+    "timestamp": "2026-01-01T01:08:45Z",
+    "reference_glucose_mg_dl": 124.8,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000107",
+    "timestamp": "2026-01-01T01:08:50Z",
+    "reference_glucose_mg_dl": 124.49,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000108",
+    "timestamp": "2026-01-01T01:08:55Z",
+    "reference_glucose_mg_dl": 124.34,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000109",
+    "timestamp": "2026-01-01T01:09:00Z",
+    "reference_glucose_mg_dl": 124.31,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000110",
+    "timestamp": "2026-01-01T01:09:05Z",
+    "reference_glucose_mg_dl": 124.22,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000111",
+    "timestamp": "2026-01-01T01:09:10Z",
+    "reference_glucose_mg_dl": 123.84,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000112",
+    "timestamp": "2026-01-01T01:09:15Z",
+    "reference_glucose_mg_dl": 123.35,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000113",
+    "timestamp": "2026-01-01T01:09:20Z",
+    "reference_glucose_mg_dl": 122.83,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000114",
+    "timestamp": "2026-01-01T01:09:25Z",
+    "reference_glucose_mg_dl": 122.39,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000115",
+    "timestamp": "2026-01-01T01:09:30Z",
+    "reference_glucose_mg_dl": 122.21,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000116",
+    "timestamp": "2026-01-01T01:09:35Z",
+    "reference_glucose_mg_dl": 121.86,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000117",
+    "timestamp": "2026-01-01T01:09:40Z",
+    "reference_glucose_mg_dl": 121.4,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000118",
+    "timestamp": "2026-01-01T01:09:45Z",
+    "reference_glucose_mg_dl": 120.71,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000119",
+    "timestamp": "2026-01-01T01:09:50Z",
+    "reference_glucose_mg_dl": 119.86,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000120",
+    "timestamp": "2026-01-01T01:09:55Z",
+    "reference_glucose_mg_dl": 119.32,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000121",
+    "timestamp": "2026-01-01T01:10:00Z",
+    "reference_glucose_mg_dl": 119.04,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000122",
+    "timestamp": "2026-01-01T01:10:05Z",
+    "reference_glucose_mg_dl": 118.68,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000123",
+    "timestamp": "2026-01-01T01:10:10Z",
+    "reference_glucose_mg_dl": 118.4,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000124",
+    "timestamp": "2026-01-01T01:10:15Z",
+    "reference_glucose_mg_dl": 118.34,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000125",
+    "timestamp": "2026-01-01T01:10:20Z",
+    "reference_glucose_mg_dl": 118.32,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000126",
+    "timestamp": "2026-01-01T01:10:25Z",
+    "reference_glucose_mg_dl": 118.21,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000127",
+    "timestamp": "2026-01-01T01:10:30Z",
+    "reference_glucose_mg_dl": 118.1,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000128",
+    "timestamp": "2026-01-01T01:10:35Z",
+    "reference_glucose_mg_dl": 117.84,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000129",
+    "timestamp": "2026-01-01T01:10:40Z",
+    "reference_glucose_mg_dl": 117.7,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000130",
+    "timestamp": "2026-01-01T01:10:45Z",
+    "reference_glucose_mg_dl": 117.69,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000131",
+    "timestamp": "2026-01-01T01:10:50Z",
+    "reference_glucose_mg_dl": 117.56,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000132",
+    "timestamp": "2026-01-01T01:10:55Z",
+    "reference_glucose_mg_dl": 117.38,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000133",
+    "timestamp": "2026-01-01T01:11:00Z",
+    "reference_glucose_mg_dl": 117.12,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000134",
+    "timestamp": "2026-01-01T01:11:05Z",
+    "reference_glucose_mg_dl": 116.72,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000135",
+    "timestamp": "2026-01-01T01:11:10Z",
+    "reference_glucose_mg_dl": 116.12,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000136",
+    "timestamp": "2026-01-01T01:11:15Z",
+    "reference_glucose_mg_dl": 115.63,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000137",
+    "timestamp": "2026-01-01T01:11:20Z",
+    "reference_glucose_mg_dl": 115.4,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000138",
+    "timestamp": "2026-01-01T01:11:25Z",
+    "reference_glucose_mg_dl": 114.92,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000139",
+    "timestamp": "2026-01-01T01:11:30Z",
+    "reference_glucose_mg_dl": 114.26,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000140",
+    "timestamp": "2026-01-01T01:11:35Z",
+    "reference_glucose_mg_dl": 113.51,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000141",
+    "timestamp": "2026-01-01T01:11:40Z",
+    "reference_glucose_mg_dl": 112.57,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000142",
+    "timestamp": "2026-01-01T01:11:45Z",
+    "reference_glucose_mg_dl": 111.91,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000143",
+    "timestamp": "2026-01-01T01:11:50Z",
+    "reference_glucose_mg_dl": 111.55,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000144",
+    "timestamp": "2026-01-01T01:11:55Z",
+    "reference_glucose_mg_dl": 111.07,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000145",
+    "timestamp": "2026-01-01T01:12:00Z",
+    "reference_glucose_mg_dl": 110.63,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000146",
+    "timestamp": "2026-01-01T01:12:05Z",
+    "reference_glucose_mg_dl": 110.05,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000147",
+    "timestamp": "2026-01-01T01:12:10Z",
+    "reference_glucose_mg_dl": 109.32,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000148",
+    "timestamp": "2026-01-01T01:12:15Z",
+    "reference_glucose_mg_dl": 108.4,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000149",
+    "timestamp": "2026-01-01T01:12:20Z",
+    "reference_glucose_mg_dl": 107.73,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000150",
+    "timestamp": "2026-01-01T01:12:25Z",
+    "reference_glucose_mg_dl": 107.11,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000151",
+    "timestamp": "2026-01-01T01:12:30Z",
+    "reference_glucose_mg_dl": 106.78,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000152",
+    "timestamp": "2026-01-01T01:12:35Z",
+    "reference_glucose_mg_dl": 106.43,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000153",
+    "timestamp": "2026-01-01T01:12:40Z",
+    "reference_glucose_mg_dl": 106.19,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000154",
+    "timestamp": "2026-01-01T01:12:45Z",
+    "reference_glucose_mg_dl": 105.77,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000155",
+    "timestamp": "2026-01-01T01:12:50Z",
+    "reference_glucose_mg_dl": 105.52,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000156",
+    "timestamp": "2026-01-01T01:12:55Z",
+    "reference_glucose_mg_dl": 105.37,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000157",
+    "timestamp": "2026-01-01T01:13:00Z",
+    "reference_glucose_mg_dl": 105.06,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000158",
+    "timestamp": "2026-01-01T01:13:05Z",
+    "reference_glucose_mg_dl": 104.64,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000159",
+    "timestamp": "2026-01-01T01:13:10Z",
+    "reference_glucose_mg_dl": 104.2,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000160",
+    "timestamp": "2026-01-01T01:13:15Z",
+    "reference_glucose_mg_dl": 104.07,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000161",
+    "timestamp": "2026-01-01T01:13:20Z",
+    "reference_glucose_mg_dl": 103.93,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000162",
+    "timestamp": "2026-01-01T01:13:25Z",
+    "reference_glucose_mg_dl": 103.92,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000163",
+    "timestamp": "2026-01-01T01:13:30Z",
+    "reference_glucose_mg_dl": 103.95,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000164",
+    "timestamp": "2026-01-01T01:13:35Z",
+    "reference_glucose_mg_dl": 103.76,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000165",
+    "timestamp": "2026-01-01T01:13:40Z",
+    "reference_glucose_mg_dl": 103.7,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000166",
+    "timestamp": "2026-01-01T01:13:45Z",
+    "reference_glucose_mg_dl": 103.52,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000167",
+    "timestamp": "2026-01-01T01:13:50Z",
+    "reference_glucose_mg_dl": 103.57,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000168",
+    "timestamp": "2026-01-01T01:13:55Z",
+    "reference_glucose_mg_dl": 103.82,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000169",
+    "timestamp": "2026-01-01T01:14:00Z",
+    "reference_glucose_mg_dl": 103.95,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000170",
+    "timestamp": "2026-01-01T01:14:05Z",
+    "reference_glucose_mg_dl": 103.94,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000171",
+    "timestamp": "2026-01-01T01:14:10Z",
+    "reference_glucose_mg_dl": 103.97,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000172",
+    "timestamp": "2026-01-01T01:14:15Z",
+    "reference_glucose_mg_dl": 103.88,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000173",
+    "timestamp": "2026-01-01T01:14:20Z",
+    "reference_glucose_mg_dl": 103.69,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000174",
+    "timestamp": "2026-01-01T01:14:25Z",
+    "reference_glucose_mg_dl": 103.38,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000175",
+    "timestamp": "2026-01-01T01:14:30Z",
+    "reference_glucose_mg_dl": 103.1,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000176",
+    "timestamp": "2026-01-01T01:14:35Z",
+    "reference_glucose_mg_dl": 102.62,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000177",
+    "timestamp": "2026-01-01T01:14:40Z",
+    "reference_glucose_mg_dl": 102.14,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000178",
+    "timestamp": "2026-01-01T01:14:45Z",
+    "reference_glucose_mg_dl": 101.47,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000179",
+    "timestamp": "2026-01-01T01:14:50Z",
+    "reference_glucose_mg_dl": 100.91,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000180",
+    "timestamp": "2026-01-01T01:14:55Z",
+    "reference_glucose_mg_dl": 100.51,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000181",
+    "timestamp": "2026-01-01T01:15:00Z",
+    "reference_glucose_mg_dl": 100.17,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000182",
+    "timestamp": "2026-01-01T01:15:05Z",
+    "reference_glucose_mg_dl": 100.02,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000183",
+    "timestamp": "2026-01-01T01:15:10Z",
+    "reference_glucose_mg_dl": 99.71,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000184",
+    "timestamp": "2026-01-01T01:15:15Z",
+    "reference_glucose_mg_dl": 99.3,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000185",
+    "timestamp": "2026-01-01T01:15:20Z",
+    "reference_glucose_mg_dl": 98.75,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000186",
+    "timestamp": "2026-01-01T01:15:25Z",
+    "reference_glucose_mg_dl": 98.32,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000187",
+    "timestamp": "2026-01-01T01:15:30Z",
+    "reference_glucose_mg_dl": 98.26,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000188",
+    "timestamp": "2026-01-01T01:15:35Z",
+    "reference_glucose_mg_dl": 98.07,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000189",
+    "timestamp": "2026-01-01T01:15:40Z",
+    "reference_glucose_mg_dl": 97.92,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000190",
+    "timestamp": "2026-01-01T01:15:45Z",
+    "reference_glucose_mg_dl": 98.02,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000191",
+    "timestamp": "2026-01-01T01:15:50Z",
+    "reference_glucose_mg_dl": 98.16,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000192",
+    "timestamp": "2026-01-01T01:15:55Z",
+    "reference_glucose_mg_dl": 98.15,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000193",
+    "timestamp": "2026-01-01T01:16:00Z",
+    "reference_glucose_mg_dl": 97.99,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000194",
+    "timestamp": "2026-01-01T01:16:05Z",
+    "reference_glucose_mg_dl": 98.01,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000195",
+    "timestamp": "2026-01-01T01:16:10Z",
+    "reference_glucose_mg_dl": 98.25,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000196",
+    "timestamp": "2026-01-01T01:16:15Z",
+    "reference_glucose_mg_dl": 98.36,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000197",
+    "timestamp": "2026-01-01T01:16:20Z",
+    "reference_glucose_mg_dl": 98.55,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000198",
+    "timestamp": "2026-01-01T01:16:25Z",
+    "reference_glucose_mg_dl": 98.7,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000199",
+    "timestamp": "2026-01-01T01:16:30Z",
+    "reference_glucose_mg_dl": 98.66,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000200",
+    "timestamp": "2026-01-01T01:16:35Z",
+    "reference_glucose_mg_dl": 98.49,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000201",
+    "timestamp": "2026-01-01T01:16:40Z",
+    "reference_glucose_mg_dl": 98.45,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000202",
+    "timestamp": "2026-01-01T01:16:45Z",
+    "reference_glucose_mg_dl": 98.32,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000203",
+    "timestamp": "2026-01-01T01:16:50Z",
+    "reference_glucose_mg_dl": 98.06,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000204",
+    "timestamp": "2026-01-01T01:16:55Z",
+    "reference_glucose_mg_dl": 97.99,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000205",
+    "timestamp": "2026-01-01T01:17:00Z",
+    "reference_glucose_mg_dl": 98.24,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000206",
+    "timestamp": "2026-01-01T01:17:05Z",
+    "reference_glucose_mg_dl": 98.26,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000207",
+    "timestamp": "2026-01-01T01:17:10Z",
+    "reference_glucose_mg_dl": 98.61,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000208",
+    "timestamp": "2026-01-01T01:17:15Z",
+    "reference_glucose_mg_dl": 99.12,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000209",
+    "timestamp": "2026-01-01T01:17:20Z",
+    "reference_glucose_mg_dl": 99.65,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000210",
+    "timestamp": "2026-01-01T01:17:25Z",
+    "reference_glucose_mg_dl": 100.41,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000211",
+    "timestamp": "2026-01-01T01:17:30Z",
+    "reference_glucose_mg_dl": 101.25,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000212",
+    "timestamp": "2026-01-01T01:17:35Z",
+    "reference_glucose_mg_dl": 101.82,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000213",
+    "timestamp": "2026-01-01T01:17:40Z",
+    "reference_glucose_mg_dl": 102.61,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000214",
+    "timestamp": "2026-01-01T01:17:45Z",
+    "reference_glucose_mg_dl": 103.4,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000215",
+    "timestamp": "2026-01-01T01:17:50Z",
+    "reference_glucose_mg_dl": 104.38,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000216",
+    "timestamp": "2026-01-01T01:17:55Z",
+    "reference_glucose_mg_dl": 105.43,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000217",
+    "timestamp": "2026-01-01T01:18:00Z",
+    "reference_glucose_mg_dl": 106.21,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000218",
+    "timestamp": "2026-01-01T01:18:05Z",
+    "reference_glucose_mg_dl": 106.84,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000219",
+    "timestamp": "2026-01-01T01:18:10Z",
+    "reference_glucose_mg_dl": 107.35,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000220",
+    "timestamp": "2026-01-01T01:18:15Z",
+    "reference_glucose_mg_dl": 107.92,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000221",
+    "timestamp": "2026-01-01T01:18:20Z",
+    "reference_glucose_mg_dl": 108.32,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000222",
+    "timestamp": "2026-01-01T01:18:25Z",
+    "reference_glucose_mg_dl": 108.84,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000223",
+    "timestamp": "2026-01-01T01:18:30Z",
+    "reference_glucose_mg_dl": 109.09,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000224",
+    "timestamp": "2026-01-01T01:18:35Z",
+    "reference_glucose_mg_dl": 109.09,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000225",
+    "timestamp": "2026-01-01T01:18:40Z",
+    "reference_glucose_mg_dl": 108.93,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000226",
+    "timestamp": "2026-01-01T01:18:45Z",
+    "reference_glucose_mg_dl": 109.1,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000227",
+    "timestamp": "2026-01-01T01:18:50Z",
+    "reference_glucose_mg_dl": 109.31,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000228",
+    "timestamp": "2026-01-01T01:18:55Z",
+    "reference_glucose_mg_dl": 109.37,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000229",
+    "timestamp": "2026-01-01T01:19:00Z",
+    "reference_glucose_mg_dl": 109.72,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000230",
+    "timestamp": "2026-01-01T01:19:05Z",
+    "reference_glucose_mg_dl": 110.23,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000231",
+    "timestamp": "2026-01-01T01:19:10Z",
+    "reference_glucose_mg_dl": 110.88,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000232",
+    "timestamp": "2026-01-01T01:19:15Z",
+    "reference_glucose_mg_dl": 111.42,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000233",
+    "timestamp": "2026-01-01T01:19:20Z",
+    "reference_glucose_mg_dl": 111.96,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000234",
+    "timestamp": "2026-01-01T01:19:25Z",
+    "reference_glucose_mg_dl": 112.46,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000235",
+    "timestamp": "2026-01-01T01:19:30Z",
+    "reference_glucose_mg_dl": 112.95,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000236",
+    "timestamp": "2026-01-01T01:19:35Z",
+    "reference_glucose_mg_dl": 113.68,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000237",
+    "timestamp": "2026-01-01T01:19:40Z",
+    "reference_glucose_mg_dl": 114.25,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000238",
+    "timestamp": "2026-01-01T01:19:45Z",
+    "reference_glucose_mg_dl": 114.82,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000239",
+    "timestamp": "2026-01-01T01:19:50Z",
+    "reference_glucose_mg_dl": 115.48,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000240",
+    "timestamp": "2026-01-01T01:19:55Z",
+    "reference_glucose_mg_dl": 115.95,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000241",
+    "timestamp": "2026-01-01T01:20:00Z",
+    "reference_glucose_mg_dl": 116.57,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000242",
+    "timestamp": "2026-01-01T01:20:05Z",
+    "reference_glucose_mg_dl": 117.0,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000243",
+    "timestamp": "2026-01-01T01:20:10Z",
+    "reference_glucose_mg_dl": 117.26,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000244",
+    "timestamp": "2026-01-01T01:20:15Z",
+    "reference_glucose_mg_dl": 117.79,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000245",
+    "timestamp": "2026-01-01T01:20:20Z",
+    "reference_glucose_mg_dl": 118.07,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000246",
+    "timestamp": "2026-01-01T01:20:25Z",
+    "reference_glucose_mg_dl": 118.44,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000247",
+    "timestamp": "2026-01-01T01:20:30Z",
+    "reference_glucose_mg_dl": 118.67,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000248",
+    "timestamp": "2026-01-01T01:20:35Z",
+    "reference_glucose_mg_dl": 119.18,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000249",
+    "timestamp": "2026-01-01T01:20:40Z",
+    "reference_glucose_mg_dl": 119.84,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000250",
+    "timestamp": "2026-01-01T01:20:45Z",
+    "reference_glucose_mg_dl": 120.62,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000251",
+    "timestamp": "2026-01-01T01:20:50Z",
+    "reference_glucose_mg_dl": 121.51,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000252",
+    "timestamp": "2026-01-01T01:20:55Z",
+    "reference_glucose_mg_dl": 122.3,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000253",
+    "timestamp": "2026-01-01T01:21:00Z",
+    "reference_glucose_mg_dl": 123.22,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000254",
+    "timestamp": "2026-01-01T01:21:05Z",
+    "reference_glucose_mg_dl": 123.79,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000255",
+    "timestamp": "2026-01-01T01:21:10Z",
+    "reference_glucose_mg_dl": 124.19,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000256",
+    "timestamp": "2026-01-01T01:21:15Z",
+    "reference_glucose_mg_dl": 124.68,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000257",
+    "timestamp": "2026-01-01T01:21:20Z",
+    "reference_glucose_mg_dl": 125.27,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000258",
+    "timestamp": "2026-01-01T01:21:25Z",
+    "reference_glucose_mg_dl": 125.58,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000259",
+    "timestamp": "2026-01-01T01:21:30Z",
+    "reference_glucose_mg_dl": 126.09,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000260",
+    "timestamp": "2026-01-01T01:21:35Z",
+    "reference_glucose_mg_dl": 126.52,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000261",
+    "timestamp": "2026-01-01T01:21:40Z",
+    "reference_glucose_mg_dl": 126.86,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000262",
+    "timestamp": "2026-01-01T01:21:45Z",
+    "reference_glucose_mg_dl": 127.4,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000263",
+    "timestamp": "2026-01-01T01:21:50Z",
+    "reference_glucose_mg_dl": 127.98,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000264",
+    "timestamp": "2026-01-01T01:21:55Z",
+    "reference_glucose_mg_dl": 128.51,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000265",
+    "timestamp": "2026-01-01T01:22:00Z",
+    "reference_glucose_mg_dl": 128.92,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000266",
+    "timestamp": "2026-01-01T01:22:05Z",
+    "reference_glucose_mg_dl": 129.31,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000267",
+    "timestamp": "2026-01-01T01:22:10Z",
+    "reference_glucose_mg_dl": 129.49,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000268",
+    "timestamp": "2026-01-01T01:22:15Z",
+    "reference_glucose_mg_dl": 129.83,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000269",
+    "timestamp": "2026-01-01T01:22:20Z",
+    "reference_glucose_mg_dl": 130.0,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000270",
+    "timestamp": "2026-01-01T01:22:25Z",
+    "reference_glucose_mg_dl": 130.14,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000271",
+    "timestamp": "2026-01-01T01:22:30Z",
+    "reference_glucose_mg_dl": 130.48,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000272",
+    "timestamp": "2026-01-01T01:22:35Z",
+    "reference_glucose_mg_dl": 130.79,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000273",
+    "timestamp": "2026-01-01T01:22:40Z",
+    "reference_glucose_mg_dl": 130.82,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000274",
+    "timestamp": "2026-01-01T01:22:45Z",
+    "reference_glucose_mg_dl": 130.84,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000275",
+    "timestamp": "2026-01-01T01:22:50Z",
+    "reference_glucose_mg_dl": 130.82,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000276",
+    "timestamp": "2026-01-01T01:22:55Z",
+    "reference_glucose_mg_dl": 130.88,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000277",
+    "timestamp": "2026-01-01T01:23:00Z",
+    "reference_glucose_mg_dl": 130.79,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000278",
+    "timestamp": "2026-01-01T01:23:05Z",
+    "reference_glucose_mg_dl": 130.54,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000279",
+    "timestamp": "2026-01-01T01:23:10Z",
+    "reference_glucose_mg_dl": 130.58,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000280",
+    "timestamp": "2026-01-01T01:23:15Z",
+    "reference_glucose_mg_dl": 130.45,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000281",
+    "timestamp": "2026-01-01T01:23:20Z",
+    "reference_glucose_mg_dl": 130.12,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000282",
+    "timestamp": "2026-01-01T01:23:25Z",
+    "reference_glucose_mg_dl": 129.87,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000283",
+    "timestamp": "2026-01-01T01:23:30Z",
+    "reference_glucose_mg_dl": 129.87,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000284",
+    "timestamp": "2026-01-01T01:23:35Z",
+    "reference_glucose_mg_dl": 130.01,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000285",
+    "timestamp": "2026-01-01T01:23:40Z",
+    "reference_glucose_mg_dl": 130.18,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000286",
+    "timestamp": "2026-01-01T01:23:45Z",
+    "reference_glucose_mg_dl": 130.16,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000287",
+    "timestamp": "2026-01-01T01:23:50Z",
+    "reference_glucose_mg_dl": 130.44,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000288",
+    "timestamp": "2026-01-01T01:23:55Z",
+    "reference_glucose_mg_dl": 130.93,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000289",
+    "timestamp": "2026-01-01T01:24:00Z",
+    "reference_glucose_mg_dl": 131.5,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000290",
+    "timestamp": "2026-01-01T01:24:05Z",
+    "reference_glucose_mg_dl": 132.15,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000291",
+    "timestamp": "2026-01-01T01:24:10Z",
+    "reference_glucose_mg_dl": 132.64,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000292",
+    "timestamp": "2026-01-01T01:24:15Z",
+    "reference_glucose_mg_dl": 132.87,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000293",
+    "timestamp": "2026-01-01T01:24:20Z",
+    "reference_glucose_mg_dl": 132.98,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000294",
+    "timestamp": "2026-01-01T01:24:25Z",
+    "reference_glucose_mg_dl": 132.95,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000295",
+    "timestamp": "2026-01-01T01:24:30Z",
+    "reference_glucose_mg_dl": 133.11,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000296",
+    "timestamp": "2026-01-01T01:24:35Z",
+    "reference_glucose_mg_dl": 133.1,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000297",
+    "timestamp": "2026-01-01T01:24:40Z",
+    "reference_glucose_mg_dl": 133.33,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000298",
+    "timestamp": "2026-01-01T01:24:45Z",
+    "reference_glucose_mg_dl": 133.33,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000299",
+    "timestamp": "2026-01-01T01:24:50Z",
+    "reference_glucose_mg_dl": 133.24,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  },
+  {
+    "reading_id": "READING-SIM-DEVICE-001-20260101T010000Z-4D887FDF-000300",
+    "timestamp": "2026-01-01T01:24:55Z",
+    "reference_glucose_mg_dl": 133.42,
+    "glucose_source": "synthetic_reference",
+    "simulation_scenario": "normal"
+  }
+]

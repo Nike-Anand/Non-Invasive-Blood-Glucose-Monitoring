@@ -413,3 +413,55 @@ def test_mqtt_shutdown_preserves_unacknowledged_payload():
 
     assert list(publisher.publish_buffer) == [reading]
     assert publisher.get_delivery_status(reading["reading_id"]) == "buffered"
+
+
+def test_reproducible_run_id_and_join_keys():
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    first = SensorSimulator(
+        seed=20261219,
+        run_start=start,
+        interval_seconds=5,
+        run_id="SESSION-NORMAL-01",
+    )
+    second = SensorSimulator(
+        seed=20261219,
+        run_start=start,
+        interval_seconds=5,
+        run_id="SESSION-NORMAL-01",
+    )
+
+    first_sensors, first_refs = first.generate_session(60, "normal")
+    second_sensors, second_refs = second.generate_session(60, "normal")
+
+    assert [row["reading_id"] for row in first_sensors] == [
+        row["reading_id"] for row in second_sensors
+    ]
+    assert [row["reading_id"] for row in first_refs] == [
+        row["reading_id"] for row in second_refs
+    ]
+
+
+def test_generated_sessions_have_exact_five_second_timestamps_and_one_to_one_join():
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    for scenario in SCENARIOS:
+        simulator = SensorSimulator(
+            seed=20261219,
+            run_start=start,
+            interval_seconds=5,
+            run_id=f"SESSION-{scenario}",
+        )
+        sensors, references = simulator.generate_session(60, scenario)
+        timestamps = [
+            datetime.fromisoformat(row["timestamp"].replace("Z", "+00:00"))
+            for row in sensors
+        ]
+        intervals = [
+            (current - previous).total_seconds()
+            for previous, current in zip(timestamps, timestamps[1:])
+        ]
+        assert intervals == [5.0] * 59
+        assert [row["reading_id"] for row in sensors] == [
+            row["reading_id"] for row in references
+        ]
+        assert all(40.0 <= row["reference_glucose_mg_dl"] <= 400.0 for row in references)
+        assert all(isinstance(row["signal_quality"], int) for row in sensors)

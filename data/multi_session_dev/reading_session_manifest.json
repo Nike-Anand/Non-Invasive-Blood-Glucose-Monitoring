@@ -1,0 +1,1442 @@
+{
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000001": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000002": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000003": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000004": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000005": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000006": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000007": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000008": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000009": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000010": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000011": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000012": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000013": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000014": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000015": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000016": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000017": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000018": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000019": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000020": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000021": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000022": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000023": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000024": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000025": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000026": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000027": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000028": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000029": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000030": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000031": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000032": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000033": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000034": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000035": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000036": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000037": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000038": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000039": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000040": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000041": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000042": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000043": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000044": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000045": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000046": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000047": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000048": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000049": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000050": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000051": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000052": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000053": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000054": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000055": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000056": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000057": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000058": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000059": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T000000Z-5C2EA4F4-000060": {
+    "session_id": "SESSION-NORMAL-01",
+    "scenario": "normal"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000001": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000002": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000003": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000004": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000005": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000006": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000007": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000008": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000009": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000010": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000011": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000012": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000013": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000014": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000015": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000016": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000017": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000018": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000019": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000020": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000021": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000022": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000023": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000024": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000025": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000026": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000027": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000028": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000029": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000030": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000031": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000032": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000033": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000034": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000035": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000036": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000037": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000038": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000039": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000040": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000041": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000042": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000043": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000044": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000045": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000046": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000047": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000048": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000049": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000050": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000051": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000052": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000053": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000054": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000055": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000056": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000057": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000058": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000059": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T003000Z-DACAAA16-000060": {
+    "session_id": "SESSION-HIGH-01",
+    "scenario": "high"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000001": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000002": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000003": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000004": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000005": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000006": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000007": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000008": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000009": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000010": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000011": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000012": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000013": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000014": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000015": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000016": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000017": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000018": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000019": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000020": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000021": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000022": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000023": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000024": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000025": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000026": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000027": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000028": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000029": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000030": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000031": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000032": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000033": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000034": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000035": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000036": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000037": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000038": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000039": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000040": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000041": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000042": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000043": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000044": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000045": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000046": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000047": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000048": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000049": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000050": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000051": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000052": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000053": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000054": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000055": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000056": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000057": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000058": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000059": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T010000Z-B06002D6-000060": {
+    "session_id": "SESSION-LOW-01",
+    "scenario": "low"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000001": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000002": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000003": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000004": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000005": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000006": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000007": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000008": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000009": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000010": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000011": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000012": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000013": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000014": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000015": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000016": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000017": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000018": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000019": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000020": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000021": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000022": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000023": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000024": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000025": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000026": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000027": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000028": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000029": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000030": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000031": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000032": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000033": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000034": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000035": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000036": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000037": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000038": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000039": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000040": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000041": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000042": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000043": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000044": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000045": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000046": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000047": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000048": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000049": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000050": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000051": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000052": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000053": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000054": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000055": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000056": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000057": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000058": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000059": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T013000Z-23058930-000060": {
+    "session_id": "SESSION-MOTION_ARTIFACT-01",
+    "scenario": "motion_artifact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000001": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000002": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000003": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000004": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000005": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000006": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000007": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000008": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000009": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000010": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000011": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000012": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000013": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000014": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000015": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000016": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000017": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000018": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000019": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000020": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000021": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000022": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000023": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000024": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000025": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000026": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000027": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000028": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000029": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000030": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000031": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000032": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000033": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000034": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000035": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000036": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000037": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000038": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000039": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000040": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000041": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000042": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000043": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000044": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000045": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000046": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000047": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000048": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000049": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000050": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000051": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000052": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000053": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000054": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000055": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000056": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000057": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000058": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000059": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T020000Z-9B2048BB-000060": {
+    "session_id": "SESSION-POOR_CONTACT-01",
+    "scenario": "poor_contact"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000001": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000002": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000003": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000004": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000005": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000006": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000007": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000008": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000009": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000010": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000011": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000012": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000013": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000014": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000015": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000016": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000017": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000018": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000019": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000020": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000021": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000022": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000023": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000024": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000025": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000026": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000027": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000028": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000029": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000030": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000031": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000032": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000033": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000034": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000035": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000036": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000037": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000038": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000039": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000040": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000041": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000042": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000043": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000044": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000045": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000046": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000047": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000048": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000049": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000050": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000051": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000052": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000053": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000054": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000055": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000056": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000057": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000058": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000059": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  },
+  "READING-SIM-DEVICE-001-20260101T023000Z-69BDF043-000060": {
+    "session_id": "SESSION-DRIFT-01",
+    "scenario": "drift"
+  }
+}

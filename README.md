@@ -95,6 +95,29 @@ Independent optical noise, motion, contact pressure, and quality disturbances ar
 - `poor_contact`: intermittent contact loss with temporary low optical intensity and unstable contact, followed by recovery.
 - `drift`: gradual sensor and temperature baseline drift separated from the stable synthetic glucose trajectory.
 
+### Multi-session ML datasets
+
+Generate the reproducible dev and full datasets:
+
+```powershell
+python scripts/generate_multisession_dataset.py
+```
+
+The dev set contains 6 sessions (1 per scenario) with 60 readings per session.
+The full set contains 18 sessions (3 per scenario) with 300 readings per session.
+Both use exact 5-second intervals and inject no timing gaps.
+
+The exports are under `data/multi_session_dev/` and `data/multi_session_full/`.
+Each directory contains combined sensor/reference CSV and JSON files plus:
+
+- `dataset_metadata.json`: seed, generator version, interval, and synthetic-data disclaimer
+- `session_manifest.json`: session IDs, scenario, seed, run ID, timestamps, and reading IDs
+- `reading_session_manifest.json`: reading ID to session/scenario mapping
+
+Sensor and reference files do not contain `session_id`; the session manifest is the
+shared, external split key. Sensor/MQTT payloads and ML feature vectors never include
+reference glucose or scenario fields.
+
 ## Safety and credentials
 
 - Never commit certificates, AWS keys, MQTT credentials, or `.env` files.

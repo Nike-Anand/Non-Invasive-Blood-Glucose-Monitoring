@@ -1,6 +1,7 @@
 import random
 import math
 import secrets
+import hashlib
 from datetime import datetime, timedelta, timezone
 
 from .scenarios import SCENARIOS
@@ -45,6 +46,7 @@ class SensorSimulator:
         baseline_variation=0.012,
         sensor_noise=1.0,
         drift_per_reading=0.0025,
+        run_id=None,
     ):
         if not device_id.startswith("SIM-") or len(device_id) > 64:
             raise ValueError("device_id must match the SIM-* sensor contract")
@@ -62,7 +64,8 @@ class SensorSimulator:
         self.sensor_noise = sensor_noise
         self.drift_per_reading = drift_per_reading
         self.sequence = 0
-        self.run_token = secrets.token_hex(4).upper()
+        self.run_id = str(run_id) if run_id is not None else secrets.token_hex(8)
+        self.run_token = hashlib.sha256(self.run_id.encode("utf-8")).hexdigest()[:8].upper()
         self._sensor_scenario = None
         self._nir_walk = 0.0
         self._red_walk = 0.0
@@ -107,7 +110,6 @@ class SensorSimulator:
 
     def _reset_session_state(self, scenario):
         self.sequence = 0
-        self.run_token = secrets.token_hex(4).upper()
         self._sensor_scenario = scenario
         self._nir_walk = 0.0
         self._red_walk = 0.0

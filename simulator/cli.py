@@ -18,6 +18,11 @@ def build_parser():
     parser.add_argument("--device-id", default="SIM-DEVICE-001")
     parser.add_argument("--interval", type=int, default=5)
     parser.add_argument("--output-dir", default="data/samples/generated")
+    parser.add_argument(
+        "--run-id",
+        default=None,
+        help="Stable run ID used for reproducible reading ID generation",
+    )
     parser.add_argument("--broker")
     parser.add_argument("--port", type=int, default=1883)
     parser.add_argument("--mqtt", action="store_true")
@@ -35,6 +40,7 @@ def main(argv=None):
         seed=args.seed,
         run_start=run_start,
         interval_seconds=args.interval,
+        run_id=args.run_id,
     )
     sensor_rows, reference_rows = simulator.generate_session(
         args.count, args.scenario
