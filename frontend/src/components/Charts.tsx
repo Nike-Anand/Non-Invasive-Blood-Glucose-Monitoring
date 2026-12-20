@@ -65,11 +65,11 @@ export function ReadingQualityChart({ readings }: { readings: Reading[] }) {
 
 export function PredictionTrendChart({ predictions }: { predictions: Prediction[] }) {
   const data = [...predictions]
+    .filter((prediction) => prediction.estimated_glucose_mg_dl !== null)
     .sort((left, right) => Date.parse(left.timestamp) - Date.parse(right.timestamp))
     .map((prediction) => ({
       timestamp: prediction.timestamp,
       glucose: prediction.estimated_glucose_mg_dl,
-      status: prediction.prediction_status,
     }))
   if (data.length === 0) return <ChartEmpty text="No prediction estimates for this range." />
 

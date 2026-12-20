@@ -32,7 +32,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def make_reading(index: int, session_id: str = "SESSION-TEST-01", label: float | None = None) -> LabeledReading:
     timestamp = datetime(2026, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=5 * index)
-    features = tuple(float(channel_index + index * 0.01) for channel_index in range(len(FEATURE_CHANNELS)))
+    fraction = index / 59
+    features = (
+        0.70 + 0.01 * fraction,
+        0.66 + 0.01 * fraction,
+        0.72 + 0.01 * fraction,
+        33.2 + 0.1 * fraction,
+        0.02 * (1 - fraction),
+        -0.01 * (1 - fraction),
+        1.0 + 0.005 * fraction,
+        0.83 - 0.02 * fraction,
+        92.0,
+    )
     return LabeledReading(
         reading_id=f"READING-SIM-DEVICE-001-20260101T000000Z-TEST-{index + 1:06d}",
         device_id="SIM-DEVICE-001",

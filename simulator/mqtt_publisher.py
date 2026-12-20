@@ -1,14 +1,46 @@
 import json
 import logging
 import copy
+import os
+import re
+import ssl
 import threading
 import time
 from collections import deque
+from pathlib import Path
 
 import paho.mqtt.client as mqtt
 
 
 LOGGER = logging.getLogger(__name__)
+
+
+class MQTTConfigurationError(ValueError):
+    """Raised when local or AWS IoT MQTT configuration is incomplete."""
+
+
+def _validate_iot_client_id(device_id, run_id, client_id):
+    if not isinstance(device_id, str) or re.fullmatch(
+        r"SIM-[A-Z0-9-]+", device_id
+    ) is None:
+        raise MQTTConfigurationError(
+            "AWS IoT device ID must match the sensor contract"
+        )
+    if not isinstance(run_id, str) or re.fullmatch(r"[A-Za-z0-9_-]+", run_id) is None:
+        raise MQTTConfigurationError("AWS IoT run ID must use letters, digits, _ or -")
+    if not isinstance(client_id, str):
+        raise MQTTConfigurationError("AWS IoT client ID must be a string")
+    prefix = f"glucose-simulator-{device_id}-"
+    suffix = client_id[len(prefix):] if client_id.startswith(prefix) else ""
+    if (
+        not suffix
+        or re.fullmatch(r"[A-Za-z0-9_-]+", suffix) is None
+        or len(client_id) > 128
+    ):
+        raise MQTTConfigurationError(
+            "AWS IoT client ID must be "
+            "glucose-simulator-<device_id>-<run_id> for that device"
+        )
 
 
 class MQTTPublisher:
@@ -23,6 +55,10 @@ class MQTTPublisher:
         reconnect_max_seconds=60,
         publish_buffer_limit=100,
         reconnect_min_seconds=1,
+        client_id=None,
+        ca_certificate_path=None,
+        certificate_path=None,
+        private_key_path=None,
     ):
         if qos != 1:
             raise ValueError("The MQTT contract requires QoS 1")
@@ -35,6 +71,25 @@ class MQTTPublisher:
         if reconnect_max_seconds < reconnect_min_seconds:
             raise ValueError(
                 "reconnect_max_seconds must be at least reconnect_min_seconds"
+            )
+        tls_paths = (
+            ca_certificate_path,
+            certificate_path,
+            private_key_path,
+        )
+        if any(tls_paths) and not all(tls_paths):
+            raise MQTTConfigurationError(
+                "AWS IoT TLS requires CA, client certificate, and private key paths"
+            )
+        if client_id is not None and (
+            not isinstance(client_id, str) or not client_id.strip()
+        ):
+            raise MQTTConfigurationError("MQTT client ID must be a non-empty string")
+        if all(tls_paths):
+            _validate_iot_client_id(
+                device_id,
+                run_id,
+                client_id or f"glucose-simulator-{device_id}-{run_id}",
             )
 
         self.broker = broker
@@ -57,7 +112,7 @@ class MQTTPublisher:
         self.connection_status = "disconnected"
         self._closing = False
         self._loop_started = False
-        client_id = f"glucose-simulator-{device_id}-{run_id}"
+        client_id = client_id or f"glucose-simulator-{device_id}-{run_id}"
         if hasattr(mqtt, "CallbackAPIVersion"):
             self.client = mqtt.Client(
                 callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
@@ -65,12 +120,107 @@ class MQTTPublisher:
             )
         else:
             self.client = mqtt.Client(client_id=client_id)
+        if all(tls_paths):
+            for path in tls_paths:
+                if not Path(path).is_file():
+                    raise MQTTConfigurationError(
+                        "AWS IoT TLS certificate and key files must exist"
+                    )
+            try:
+                self.client.tls_set(
+                    ca_certs=ca_certificate_path,
+                    certfile=certificate_path,
+                    keyfile=private_key_path,
+                    cert_reqs=ssl.CERT_REQUIRED,
+                    tls_version=ssl.PROTOCOL_TLS_CLIENT,
+                )
+                self.client.tls_insecure_set(False)
+            except (OSError, ssl.SSLError, ValueError) as error:
+                raise MQTTConfigurationError(
+                    "Unable to configure AWS IoT mutual TLS; verify certificate files"
+                ) from error
         self.client.on_connect = self._on_connect
         self.client.on_disconnect = self._on_disconnect
         self.client.on_publish = self._on_publish
         self.client.reconnect_delay_set(
             min_delay=reconnect_min_seconds,
             max_delay=min(reconnect_max_seconds, 60),
+        )
+
+    @classmethod
+    def from_environment(
+        cls,
+        device_id,
+        run_id,
+        *,
+        client_id=None,
+        require_aws_iot=False,
+    ):
+        aws_values = {
+            "endpoint": os.environ.get("IOT_ENDPOINT"),
+            "ca_certificate_path": os.environ.get("IOT_ROOT_CA_PATH"),
+            "certificate_path": os.environ.get("IOT_CERTIFICATE_PATH"),
+            "private_key_path": os.environ.get("IOT_PRIVATE_KEY_PATH"),
+        }
+        aws_configured = require_aws_iot or any(
+            value for value in aws_values.values()
+        )
+
+        if aws_configured:
+            missing = [
+                name
+                for name, value in aws_values.items()
+                if not value or not value.strip()
+            ]
+            if missing:
+                raise MQTTConfigurationError(
+                    "AWS IoT configuration requires endpoint, root CA, "
+                    "certificate, and private key"
+                )
+            try:
+                port = int(os.environ.get("IOT_PORT", "8883"))
+            except ValueError as error:
+                raise MQTTConfigurationError("IOT_PORT must be an integer") from error
+            if not 1 <= port <= 65535:
+                raise MQTTConfigurationError("IOT_PORT must be between 1 and 65535")
+            endpoint = aws_values.pop("endpoint")
+            if "://" in endpoint or endpoint != endpoint.strip():
+                raise MQTTConfigurationError(
+                    "IOT_ENDPOINT must be a hostname without a URL scheme"
+                )
+            configured_client_id = (
+                client_id
+                or os.environ.get("IOT_CLIENT_ID")
+                or f"glucose-simulator-{device_id}-{run_id}"
+            )
+            _validate_iot_client_id(device_id, run_id, configured_client_id)
+            return cls(
+                broker=endpoint,
+                port=port,
+                device_id=device_id,
+                run_id=run_id,
+                client_id=configured_client_id,
+                **aws_values,
+            )
+
+        broker = os.environ.get("MQTT_BROKER", "localhost")
+        try:
+            port = int(os.environ.get("MQTT_PORT", "1883"))
+        except ValueError as error:
+            raise MQTTConfigurationError("MQTT_PORT must be an integer") from error
+        if not 1 <= port <= 65535:
+            raise MQTTConfigurationError("MQTT_PORT must be between 1 and 65535")
+        configured_client_id = (
+            client_id
+            or os.environ.get("MQTT_CLIENT_ID")
+            or f"glucose-simulator-{device_id}-{run_id}"
+        )
+        return cls(
+            broker=broker,
+            port=port,
+            device_id=device_id,
+            run_id=run_id,
+            client_id=configured_client_id,
         )
 
     def _reason_succeeded(self, reason_code):

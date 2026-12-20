@@ -8,8 +8,8 @@
   "properties": {
     "window_id": {"type": "string", "minLength": 1},
     "device_id": {"type": "string", "pattern": "^SIM-[A-Z0-9-]+$"},
-    "window_start": {"type": "string", "format": "date-time"},
-    "window_end": {"type": "string", "format": "date-time"},
+    "window_start": {"type": "string", "format": "date-time", "description": "Canonical UTC timestamp with six fractional digits and a Z suffix"},
+    "window_end": {"type": "string", "format": "date-time", "description": "Canonical UTC timestamp with six fractional digits and a Z suffix"},
     "sampling_interval_seconds": {"const": 5, "description": "Configured sensor sampling interval"},
     "reading_ids": {
       "type": "array",
@@ -27,14 +27,14 @@
         "additionalProperties": false,
         "required": ["nir_intensity", "ppg_red", "ppg_ir", "temperature_c", "motion_x", "motion_y", "motion_z", "contact_pressure", "signal_quality"],
         "properties": {
-          "nir_intensity": {"type": "number"},
-          "ppg_red": {"type": "number"},
-          "ppg_ir": {"type": "number"},
-          "temperature_c": {"type": "number"},
-          "motion_x": {"type": "number"},
-          "motion_y": {"type": "number"},
-          "motion_z": {"type": "number"},
-          "contact_pressure": {"type": "number"},
+          "nir_intensity": {"type": "number", "minimum": 0, "maximum": 1},
+          "ppg_red": {"type": "number", "minimum": 0, "maximum": 1},
+          "ppg_ir": {"type": "number", "minimum": 0, "maximum": 1},
+          "temperature_c": {"type": "number", "minimum": 20, "maximum": 45},
+          "motion_x": {"type": "number", "minimum": -16, "maximum": 16},
+          "motion_y": {"type": "number", "minimum": -16, "maximum": 16},
+          "motion_z": {"type": "number", "minimum": -16, "maximum": 16},
+          "contact_pressure": {"type": "number", "minimum": 0, "maximum": 1},
           "signal_quality": {"type": "integer", "minimum": 0, "maximum": 100}
         }
       }

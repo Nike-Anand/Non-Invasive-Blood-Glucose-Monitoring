@@ -1,7 +1,8 @@
-import random
+import json
 
 import numpy as np
 import pytest
+import sklearn
 from sklearn.ensemble import RandomForestRegressor
 
 from ml.config import (
@@ -10,8 +11,11 @@ from ml.config import (
     FEATURE_CHANNELS,
 )
 from ml.inference import (
+    ARTIFACT_SKLEARN_VERSION,
     GlucosePredictor,
     InferenceError,
+    validate_sklearn_runtime,
+    validate_ml_input,
     validate_ml_output,
 )
 from ml.models import HybridAttentionRegressor
@@ -25,17 +29,24 @@ def make_ml_input(signal_quality: int = 85) -> dict:
     ]
     features = []
     for time_index in range(60):
+        fraction = time_index / 59
         row = {
-            channel: float(time_index + channel_index * 0.01)
-            for channel_index, channel in enumerate(FEATURE_CHANNELS)
+            "nir_intensity": 0.70 + 0.01 * fraction,
+            "ppg_red": 0.66 + 0.01 * fraction,
+            "ppg_ir": 0.72 + 0.01 * fraction,
+            "temperature_c": 33.2 + 0.1 * fraction,
+            "motion_x": 0.02 * (1 - fraction),
+            "motion_y": -0.01 * (1 - fraction),
+            "motion_z": 1.0 + 0.005 * fraction,
+            "contact_pressure": 0.83 - 0.02 * fraction,
+            "signal_quality": int(signal_quality),
         }
-        row["signal_quality"] = int(signal_quality)
         features.append(row)
     return {
         "window_id": "WINDOW-SIM-DEVICE-001-TEST",
         "device_id": "SIM-DEVICE-001",
-        "window_start": "2026-01-01T00:00:00Z",
-        "window_end": "2026-01-01T00:04:55Z",
+        "window_start": "2026-01-01T00:00:00.000000Z",
+        "window_end": "2026-01-01T00:04:55.000000Z",
         "sampling_interval_seconds": 5,
         "reading_ids": reading_ids,
         "features": features,
@@ -114,17 +125,23 @@ def test_prediction_is_clamped_to_contract_range():
     assert low_output["estimated_glucose_mg_dl"] == 40.0
 
 
-def test_invalid_input_raises_and_safe_error_has_error_status():
+def test_invalid_input_is_rejected_and_inference_failure_has_error_status(monkeypatch):
     predictor = make_predictor()
     invalid = make_ml_input()
     invalid["features"] = invalid["features"][:59]
     with pytest.raises(InferenceError):
         predictor.predict(invalid)
-    safe = predictor.predict_safe(invalid)
+
+    def fail_inference(payload):
+        raise InferenceError("synthetic model failure")
+
+    monkeypatch.setattr(predictor, "predict", fail_inference)
+    safe = predictor.predict_safe(make_ml_input())
     assert safe["prediction_status"] == "error"
     assert safe["synthetic_data_indicator"] == "SIMULATED_ESTIMATE"
-    assert safe["window_id"] == invalid["window_id"]
-    assert "error" in safe
+    assert safe["window_id"] == make_ml_input()["window_id"]
+    assert safe["estimated_glucose_mg_dl"] is None
+    assert "error" not in safe
 
     leaked = make_ml_input()
     leaked["features"][0]["reference_glucose_mg_dl"] = 120.0
@@ -132,12 +149,95 @@ def test_invalid_input_raises_and_safe_error_has_error_status():
         predictor.predict(leaked)
 
 
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf")])
+def test_ml_input_rejects_non_finite_feature_values(value):
+    payload = make_ml_input()
+    payload["features"][0]["ppg_red"] = value
+
+    with pytest.raises(InferenceError):
+        validate_ml_input(payload)
+
+
+@pytest.mark.parametrize(
+    "timestamp",
+    [
+        "2026-01-01T00:00:00Z",
+        "2026-01-01T00:00:00+00:00",
+    ],
+)
+def test_ml_input_requires_canonical_utc_microsecond_timestamps(timestamp):
+    payload = make_ml_input()
+    payload["window_start"] = timestamp
+
+    with pytest.raises(InferenceError, match="canonical UTC"):
+        validate_ml_input(payload)
+
+
 def test_missing_artifact_version_raises_inference_error(tmp_path):
     with pytest.raises(InferenceError):
         GlucosePredictor.from_artifacts(version="v9.9.9", artifacts_dir=tmp_path)
 
 
+def test_sklearn_runtime_version_must_match_serialized_artifact(monkeypatch):
+    monkeypatch.setattr(sklearn, "__version__", ARTIFACT_SKLEARN_VERSION)
+    validate_sklearn_runtime()
+
+    monkeypatch.setattr(sklearn, "__version__", "1.8.0")
+    with pytest.raises(InferenceError, match="incompatible"):
+        validate_sklearn_runtime()
+
+
+def test_artifact_version_cannot_escape_the_configured_directory(tmp_path):
+    with pytest.raises(InferenceError, match="version is invalid"):
+        GlucosePredictor.from_artifacts(version="../outside", artifacts_dir=tmp_path)
+
+
+def test_artifact_feature_manifest_must_match_the_inference_contract(
+    tmp_path,
+    monkeypatch,
+):
+    monkeypatch.setattr(sklearn, "__version__", ARTIFACT_SKLEARN_VERSION)
+    source_manifest = DEFAULT_ARTIFACTS_DIR / DEFAULT_MODEL_VERSION / "manifest.json"
+    manifest = json.loads(source_manifest.read_text(encoding="utf-8"))
+    manifest["preprocessing"]["feature_channels"] = ["unexpected_channel"]
+    version_dir = tmp_path / DEFAULT_MODEL_VERSION
+    version_dir.mkdir()
+    (version_dir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    with pytest.raises(InferenceError, match="dimensions"):
+        GlucosePredictor.from_artifacts(
+            version=DEFAULT_MODEL_VERSION,
+            artifacts_dir=tmp_path,
+        )
+
+
+def test_artifact_manifest_paths_cannot_escape_the_version_directory(
+    tmp_path,
+    monkeypatch,
+):
+    monkeypatch.setattr(sklearn, "__version__", ARTIFACT_SKLEARN_VERSION)
+    source_manifest = DEFAULT_ARTIFACTS_DIR / DEFAULT_MODEL_VERSION / "manifest.json"
+    manifest = json.loads(source_manifest.read_text(encoding="utf-8"))
+    version_dir = tmp_path / DEFAULT_MODEL_VERSION
+    version_dir.mkdir()
+    manifest["artifacts"]["preprocessing"] = "../outside.json"
+    (version_dir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    for key in ("hybrid_encoder", "hybrid_random_forest"):
+        (version_dir / manifest["artifacts"][key]).write_bytes(b"placeholder")
+
+    with pytest.raises(InferenceError, match="path is invalid"):
+        GlucosePredictor.from_artifacts(
+            version=DEFAULT_MODEL_VERSION,
+            artifacts_dir=tmp_path,
+        )
+
+
 def test_trained_artifacts_predict_if_present():
+    if sklearn.__version__ != ARTIFACT_SKLEARN_VERSION:
+        pytest.skip(
+            "trained artifacts require scikit-learn "
+            f"{ARTIFACT_SKLEARN_VERSION}; current runtime is {sklearn.__version__}"
+        )
     manifest = DEFAULT_ARTIFACTS_DIR / DEFAULT_MODEL_VERSION / "manifest.json"
     if not manifest.exists():
         pytest.skip("trained model artifacts have not been generated")

@@ -67,6 +67,21 @@ def test_ml_prediction_sample_validates():
     assert prediction["synthetic_data_indicator"] == "SIMULATED_ESTIMATE"
 
 
+def test_error_prediction_contract_requires_null_estimate():
+    prediction = load_json("data/samples/ml_prediction.json")
+    prediction["prediction_status"] = "error"
+    prediction["estimated_glucose_mg_dl"] = None
+    validate(prediction, "ml_output.schema.json")
+
+    prediction["estimated_glucose_mg_dl"] = 118.4
+    try:
+        validate(prediction, "ml_output.schema.json")
+    except jsonschema.ValidationError:
+        pass
+    else:
+        raise AssertionError("error predictions must not expose numeric estimates")
+
+
 def test_integration_prediction_example_matches_output_schema_and_window_end():
     contract = (CONTRACTS / "integration_contract.md").read_text(encoding="utf-8")
     example_section = contract.split("## Example prediction payload", 1)[1]

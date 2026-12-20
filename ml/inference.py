@@ -1,12 +1,16 @@
 import argparse
 import json
+import math
+import re
 import sys
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import joblib
 import jsonschema
 import numpy as np
 import torch
+import sklearn
 
 from ml.config import (
     ATTENTION_HIDDEN_DIM,
@@ -30,8 +34,25 @@ class InferenceError(RuntimeError):
     pass
 
 
+MODEL_VERSION_PATTERN = re.compile(r"^v[0-9]+\.[0-9]+\.[0-9]+$")
+ARTIFACT_SKLEARN_VERSION = "1.4.1.post1"
+
+
+def validate_sklearn_runtime() -> None:
+    runtime_version = getattr(sklearn, "__version__", None)
+    if runtime_version != ARTIFACT_SKLEARN_VERSION:
+        raise InferenceError(
+            "scikit-learn runtime version "
+            f"{runtime_version or '<unknown>'} is incompatible with model artifacts "
+            f"built with scikit-learn {ARTIFACT_SKLEARN_VERSION}"
+        )
+
+
 def _load_json(path: Path) -> dict:
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    value = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise InferenceError(f"model artifact must contain a JSON object: {path.name}")
+    return value
 
 
 def _validator(schema_path: Path):
@@ -40,14 +61,41 @@ def _validator(schema_path: Path):
 
 
 def validate_ml_input(payload: dict) -> None:
+    if not isinstance(payload, dict):
+        raise InferenceError("ML input must be a JSON object")
     errors = sorted(_validator(ML_INPUT_SCHEMA_PATH).iter_errors(payload), key=lambda item: list(item.absolute_path))
     if errors:
         first = errors[0]
         location = "/".join(str(part) for part in first.absolute_path) or "<root>"
         raise InferenceError(f"invalid ML input at {location}: {first.message}")
-    feature_keys = set(payload["features"][0].keys())
-    if feature_keys != set(FEATURE_CHANNELS):
+    if len(set(payload["reading_ids"])) != 60:
+        raise InferenceError("ML input must contain 60 unique reading IDs")
+    if any(set(row) != set(FEATURE_CHANNELS) for row in payload["features"]):
         raise InferenceError("ML input feature columns do not match the predictor allowlist")
+    try:
+        if any(
+            not math.isfinite(row[channel])
+            for row in payload["features"]
+            for channel in FEATURE_CHANNELS
+        ):
+            raise InferenceError("ML input features must contain only finite numbers")
+    except (OverflowError, TypeError, ValueError) as exc:
+        raise InferenceError("ML input features must contain only finite numbers") from exc
+
+    try:
+        start = _parse_timestamp(payload["window_start"])
+        end = _parse_timestamp(payload["window_end"])
+    except (TypeError, ValueError) as exc:
+        raise InferenceError("ML window timestamps must be valid UTC date-times") from exc
+    if end - start != timedelta(seconds=5 * 59):
+        raise InferenceError("ML window must span exactly 295 seconds")
+    for field, timestamp in (("window_start", start), ("window_end", end)):
+        canonical = timestamp.isoformat(timespec="microseconds").replace(
+            "+00:00",
+            "Z",
+        )
+        if payload[field] != canonical:
+            raise InferenceError(f"{field} must use canonical UTC microsecond format")
 
 
 def validate_ml_output(payload: dict) -> None:
@@ -56,6 +104,36 @@ def validate_ml_output(payload: dict) -> None:
         first = errors[0]
         location = "/".join(str(part) for part in first.absolute_path) or "<root>"
         raise InferenceError(f"invalid ML output at {location}: {first.message}")
+
+
+def _parse_timestamp(value: str) -> datetime:
+    normalized = value[:-1] + "+00:00" if value.endswith("Z") else value
+    parsed = datetime.fromisoformat(normalized)
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError("timestamp must include a timezone")
+    if parsed.utcoffset().total_seconds() != 0:
+        raise ValueError("timestamp must be UTC")
+    return parsed
+
+
+def build_error_prediction(payload: dict, model_version: str) -> dict:
+    if not MODEL_VERSION_PATTERN.fullmatch(model_version):
+        raise InferenceError("configured model version is invalid")
+    validate_ml_input(payload)
+    quality = int(round(sum(row["signal_quality"] for row in payload["features"]) / 60))
+    result = {
+        "prediction_id": f"pred-{model_version}-{payload['window_id']}",
+        "timestamp": payload["window_end"],
+        "window_id": payload["window_id"],
+        "reading_ids": list(payload["reading_ids"]),
+        "estimated_glucose_mg_dl": None,
+        "model_version": model_version,
+        "input_quality": max(0, min(100, quality)),
+        "prediction_status": "error",
+        "synthetic_data_indicator": "SIMULATED_ESTIMATE",
+    }
+    validate_ml_output(result)
+    return result
 
 
 class GlucosePredictor:
@@ -82,31 +160,92 @@ class GlucosePredictor:
         artifacts_dir: Path = DEFAULT_ARTIFACTS_DIR,
         device: str = "cpu",
     ) -> "GlucosePredictor":
+        if not isinstance(version, str) or not MODEL_VERSION_PATTERN.fullmatch(version):
+            raise InferenceError("configured model version is invalid")
+        validate_sklearn_runtime()
         artifact_path = Path(artifacts_dir) / version
         manifest_path = artifact_path / "manifest.json"
         if not manifest_path.exists():
             raise InferenceError(f"model artifacts unavailable for version {version}")
-        manifest = _load_json(manifest_path)
-        architecture = manifest["architectures"]["cnn_attention_random_forest"]
-        preprocessing = load_preprocessing(artifact_path / manifest["artifacts"]["preprocessing"])
-        model = HybridAttentionRegressor(
-            input_channels=len(FEATURE_CHANNELS),
-            channels_1=int(architecture["conv_channels"][0]),
-            channels_2=int(architecture["conv_channels"][1]),
-            attention_hidden_dim=int(architecture["attention_hidden_dim"]),
-            kernel_size=int(architecture["kernel_size"]),
-            dropout=float(architecture["dropout"]),
-        )
-        state_dict = torch.load(
-            artifact_path / manifest["artifacts"]["hybrid_encoder"],
-            map_location="cpu",
-            weights_only=True,
-        )
-        model.load_state_dict(state_dict)
-        random_forest_path = artifact_path / manifest["artifacts"]["hybrid_random_forest"]
-        if not random_forest_path.exists():
-            raise InferenceError(f"model artifacts unavailable for version {version}")
-        random_forest = joblib.load(random_forest_path)
+        try:
+            manifest = _load_json(manifest_path)
+            if manifest.get("model_version") != version:
+                raise InferenceError("model artifact version does not match the requested version")
+            preprocessing_manifest = manifest["preprocessing"]
+            window_config = manifest["window_config"]
+            architecture = manifest["architectures"]["cnn_attention_random_forest"]
+            artifacts = manifest["artifacts"]
+            if (
+                architecture["input_channels"] != len(FEATURE_CHANNELS)
+                or architecture["input_window"] != 60
+                or architecture["attention_output_dim"]
+                != architecture["conv_channels"][1]
+                or manifest["random_forest"]["hybrid_input_dim"]
+                != architecture["conv_channels"][1]
+                or preprocessing_manifest["feature_channels"]
+                != list(FEATURE_CHANNELS)
+                or preprocessing_manifest["window_size"] != 60
+                or preprocessing_manifest["sampling_interval_seconds"] != 5
+                or window_config["window_size"] != 60
+                or window_config["sampling_interval_seconds"] != 5
+            ):
+                raise InferenceError("model artifact dimensions do not match the inference contract")
+            artifact_files = {}
+            for name in ("preprocessing", "hybrid_encoder", "hybrid_random_forest"):
+                artifact_name = artifacts[name]
+                if (
+                    not isinstance(artifact_name, str)
+                    or not artifact_name
+                    or Path(artifact_name).is_absolute()
+                    or len(Path(artifact_name).parts) != 1
+                    or artifact_name in {".", ".."}
+                ):
+                    raise InferenceError(
+                        f"model artifact path is invalid for {name}"
+                    )
+                artifact_files[name] = artifact_path / artifact_name
+            missing = [path.name for path in artifact_files.values() if not path.is_file()]
+            if missing:
+                raise InferenceError(
+                    f"model artifacts unavailable for version {version}: {', '.join(missing)}"
+                )
+            preprocessing = load_preprocessing(artifact_files["preprocessing"])
+            if (
+                preprocessing.channels != tuple(FEATURE_CHANNELS)
+                or preprocessing.mean.shape != (len(FEATURE_CHANNELS),)
+                or preprocessing.std.shape != (len(FEATURE_CHANNELS),)
+                or not np.isfinite(preprocessing.mean).all()
+                or not np.isfinite(preprocessing.std).all()
+                or (preprocessing.std <= 0).any()
+                or not np.isfinite(preprocessing.target_mean)
+                or not np.isfinite(preprocessing.target_std)
+                or preprocessing.target_std <= 0
+            ):
+                raise InferenceError(
+                    "preprocessing artifact values do not match the inference contract"
+                )
+            model = HybridAttentionRegressor(
+                input_channels=len(FEATURE_CHANNELS),
+                channels_1=int(architecture["conv_channels"][0]),
+                channels_2=int(architecture["conv_channels"][1]),
+                attention_hidden_dim=int(architecture["attention_hidden_dim"]),
+                kernel_size=int(architecture["kernel_size"]),
+                dropout=float(architecture["dropout"]),
+            )
+            state_dict = torch.load(
+                artifact_files["hybrid_encoder"],
+                map_location="cpu",
+                weights_only=True,
+            )
+            model.load_state_dict(state_dict)
+            random_forest = joblib.load(artifact_files["hybrid_random_forest"])
+            expected_features = int(manifest["random_forest"]["hybrid_input_dim"])
+            if getattr(random_forest, "n_features_in_", None) != expected_features:
+                raise InferenceError("random forest feature count does not match the model manifest")
+        except InferenceError:
+            raise
+        except (KeyError, OSError, TypeError, ValueError, RuntimeError, EOFError) as exc:
+            raise InferenceError(f"model artifacts are incompatible for version {version}") from exc
         return cls(
             preprocessing=preprocessing,
             model=model,
@@ -131,9 +270,9 @@ class GlucosePredictor:
 
     def predict(self, payload: dict) -> dict:
         matrix, input_quality = self._window_matrix(payload)
-        scaled = self.preprocessing.transform(matrix)
-        tensor = torch.from_numpy(scaled).unsqueeze(0).to(self.device)
         try:
+            scaled = self.preprocessing.transform(matrix)
+            tensor = torch.from_numpy(scaled).unsqueeze(0).to(self.device)
             self.model.eval()
             with torch.no_grad():
                 context, _ = self.model.encode(tensor)
@@ -145,7 +284,7 @@ class GlucosePredictor:
         estimate = float(np.clip(estimate, GLUCOSE_MIN, GLUCOSE_MAX))
         status = "ok" if input_quality >= LOW_QUALITY_THRESHOLD else "low_quality"
         output = {
-            "prediction_id": f"pred-{payload['window_id']}",
+            "prediction_id": f"pred-{self.model_version}-{payload['window_id']}",
             "timestamp": payload["window_end"],
             "window_id": payload["window_id"],
             "reading_ids": list(payload["reading_ids"]),
@@ -158,21 +297,12 @@ class GlucosePredictor:
         validate_ml_output(output)
         return output
 
-    def predict_safe(self, payload) -> dict:
+    def predict_safe(self, payload: dict) -> dict:
+        validate_ml_input(payload)
         try:
             return self.predict(payload)
-        except InferenceError as exc:
-            error_payload = {
-                "prediction_status": "error",
-                "error": str(exc),
-                "synthetic_data_indicator": "SIMULATED_ESTIMATE",
-            }
-            if isinstance(payload, dict):
-                if "window_id" in payload:
-                    error_payload["window_id"] = payload["window_id"]
-                if "reading_ids" in payload:
-                    error_payload["reading_ids"] = payload["reading_ids"]
-            return error_payload
+        except InferenceError:
+            return build_error_prediction(payload, self.model_version)
 
 
 def parse_args() -> argparse.Namespace:
@@ -196,11 +326,11 @@ def main() -> None:
         )
         result = predictor.predict_safe(payload)
     except InferenceError as exc:
-        result = {
-            "prediction_status": "error",
-            "error": str(exc),
-            "synthetic_data_indicator": "SIMULATED_ESTIMATE",
-        }
+        try:
+            result = build_error_prediction(payload, args.version)
+        except InferenceError:
+            print(f"inference failed: {exc}", file=sys.stderr)
+            sys.exit(2)
     text = json.dumps(result, indent=2)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

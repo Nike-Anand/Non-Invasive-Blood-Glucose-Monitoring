@@ -1,6 +1,7 @@
-# Member 3 Backend Mock API
+# Member 3 Backend API
 
-The backend exposes the project API contract without AWS credentials or live model inference.
+The backend exposes the project API contract through an explicitly selected
+mock or cloud repository. Mock mode is the local default.
 
 ## Purpose
 
@@ -8,7 +9,7 @@ The backend exposes the project API contract without AWS credentials or live mod
 - Serve synthetic mock predictions linked to reading IDs.
 - Serve evaluation metrics from the existing `ml/artifacts/v0.1.0` artifacts.
 - Provide structured validation and error responses.
-- Prepare a repository/service boundary for future AWS integration.
+- Read operational data from DynamoDB and evaluation metadata from S3 in cloud mode.
 
 This is a synthetic glucose-estimation prototype. It is not a clinically validated medical device.
 
@@ -18,10 +19,11 @@ This is a synthetic glucose-estimation prototype. It is not a clinically validat
 FastAPI route
   -> service
   -> repository interface
-  -> mock repository
+  -> explicitly selected mock or cloud repository
 ```
 
-AWS repositories can replace `MockRepository` later without changing route contracts.
+Cloud mode never falls back to mock data when AWS services or required
+artifacts are unavailable.
 
 ## Setup
 
@@ -51,6 +53,35 @@ The backend permits GET requests and the `Authorization` and `Content-Type`
 headers from that one configured origin. Credentialed cross-origin requests
 are disabled.
 
+## Repository selection
+
+Mock mode is the default and requires no AWS configuration:
+
+```powershell
+$env:BACKEND_REPOSITORY = "mock"
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+Select the cloud repository explicitly and provide the deployed S3 bucket,
+operational table, and model version. The AWS SDK uses its standard credential
+provider chain; do not put credentials in source files or command history:
+
+```powershell
+$env:BACKEND_REPOSITORY = "cloud"
+$env:S3_BUCKET_NAME = "<HistoricalBucketName output>"
+$env:DYNAMODB_TABLE_NAME = "<OperationalTableName output>"
+$env:MODEL_VERSION = "v0.1.0"
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+The cloud repository strictly validates DynamoDB item keys, metadata, numeric
+values, and API fields. It loads
+`evaluation/<version>/metrics.json` and
+`models/<version>/manifest.json` from S3. Attach the stack's
+`BackendReadPolicyArn` to the API's execution role. AWS errors return a
+structured HTTP 503; malformed persisted data returns a structured server
+error. Neither condition switches the repository to mock mode.
+
 ## Endpoints
 
 - `GET /health`
@@ -74,6 +105,9 @@ python -m pytest backend/tests -q
 
 The suite covers health, reading/prediction/evaluation routes, contract validation, structured errors, pagination, timestamps, missing resources, and internal failures.
 
-## Future AWS integration
+## Inference worker
 
-Replace `MockRepository` with an AWS-backed repository implementing the same repository interface. Add DynamoDB/S3 ingestion and 60-reading window orchestration separately. Do not implement AWS credentials or resources in this mock phase.
+The SQS inference worker is a separate process, not hosted by this API. See
+`cloud/README.md` for its runtime, model artifact, queue, and IAM setup.
+The API health response reports AWS data/artifact connectivity, but does not
+claim that the separately operated inference worker is connected.

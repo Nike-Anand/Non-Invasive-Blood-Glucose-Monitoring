@@ -1,3 +1,6 @@
+from fastapi.testclient import TestClient
+
+
 def test_latest_prediction(client):
     response = client.get(
         "/api/v1/predictions/latest",
@@ -52,3 +55,34 @@ def test_prediction_missing_device(client):
         params={"device_id": "SIM-NO-DATA"},
     )
     assert response.status_code == 404
+
+
+def test_error_prediction_is_returned_without_a_fabricated_estimate(client, app):
+    repository = app.state.repository
+    prediction = repository.predictions[-1]
+    prediction["prediction_status"] = "error"
+    prediction["estimated_glucose_mg_dl"] = None
+
+    response = client.get(
+        "/api/v1/predictions/latest",
+        params={"device_id": "SIM-DEVICE-001"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["prediction_status"] == "error"
+    assert response.json()["estimated_glucose_mg_dl"] is None
+
+
+def test_error_prediction_with_numeric_estimate_is_rejected(app):
+    repository = app.state.repository
+    prediction = repository.predictions[-1]
+    prediction["prediction_status"] = "error"
+
+    with TestClient(app, raise_server_exceptions=False) as client:
+        response = client.get(
+            "/api/v1/predictions/latest",
+            params={"device_id": "SIM-DEVICE-001"},
+        )
+
+    assert response.status_code == 500
+    assert response.json()["error"]["code"] == "INTERNAL_ERROR"

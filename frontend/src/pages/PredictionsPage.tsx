@@ -38,8 +38,16 @@ export function PredictionsPage({
             <div className="latest-prediction-layout">
               <div className="big-estimate">
                 <span>Estimated glucose</span>
-                <strong>{formatNumber(prediction.estimated_glucose_mg_dl, 1)} <small>mg/dL</small></strong>
-                <span className="big-estimate-note">Synthetic model output · not an actual glucose reading</span>
+                <strong>
+                  {prediction.estimated_glucose_mg_dl === null
+                    ? 'Unavailable'
+                    : <>{formatNumber(prediction.estimated_glucose_mg_dl, 1)} <small>mg/dL</small></>}
+                </strong>
+                <span className="big-estimate-note">
+                  {prediction.estimated_glucose_mg_dl === null
+                    ? 'Inference failed · no numeric estimate was stored'
+                    : 'Synthetic model output · not an actual glucose reading'}
+                </span>
               </div>
               <div className="prediction-facts">
                 <div><span>Status</span><StatusBadge status={prediction.prediction_status} /></div>
@@ -72,7 +80,18 @@ export function PredictionsPage({
                   {predictions.map((prediction) => (
                     <tr key={prediction.prediction_id}>
                       <td><Timestamp value={prediction.timestamp} /></td>
-                      <td><strong className="estimate-value">{formatNumber(prediction.estimated_glucose_mg_dl, 1)} mg/dL</strong><small className="cell-caption">Estimated · synthetic</small></td>
+                      <td>
+                        <strong className="estimate-value">
+                          {prediction.estimated_glucose_mg_dl === null
+                            ? 'Unavailable'
+                            : `${formatNumber(prediction.estimated_glucose_mg_dl, 1)} mg/dL`}
+                        </strong>
+                        <small className="cell-caption">
+                          {prediction.estimated_glucose_mg_dl === null
+                            ? 'No estimate'
+                            : 'Estimated · synthetic'}
+                        </small>
+                      </td>
                       <td><StatusBadge status={prediction.prediction_status} /></td>
                       <td>{prediction.input_quality}%</td>
                       <td>{prediction.model_version}</td>
