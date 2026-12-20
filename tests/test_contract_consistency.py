@@ -1,5 +1,7 @@
 import csv
 import json
+import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 import jsonschema
@@ -63,6 +65,25 @@ def test_ml_prediction_sample_validates():
     prediction = load_json("data/samples/ml_prediction.json")
     validate(prediction, "ml_output.schema.json")
     assert prediction["synthetic_data_indicator"] == "SIMULATED_ESTIMATE"
+
+
+def test_integration_prediction_example_matches_output_schema_and_window_end():
+    contract = (CONTRACTS / "integration_contract.md").read_text(encoding="utf-8")
+    example_section = contract.split("## Example prediction payload", 1)[1]
+    example_json = example_section.split("```json", 1)[1].split("```", 1)[0]
+    prediction = json.loads(example_json)
+    validate(prediction, "ml_output.schema.json")
+
+    match = re.search(r"-(\d{8}T\d{6}Z)-\d{6}$", prediction["reading_ids"][-1])
+    assert match is not None
+    final_reading_timestamp = datetime.strptime(
+        match.group(1),
+        "%Y%m%dT%H%M%SZ",
+    ).replace(tzinfo=timezone.utc)
+    prediction_timestamp = datetime.fromisoformat(
+        prediction["timestamp"].replace("Z", "+00:00")
+    )
+    assert prediction_timestamp == final_reading_timestamp
 
 
 def test_ml_input_window_excludes_reference_fields():

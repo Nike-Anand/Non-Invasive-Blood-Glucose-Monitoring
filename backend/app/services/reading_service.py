@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from app.repositories.interface import RepositoryInterface
+from app.schemas.reading import LatestReading
 from app.services.prediction_service import PredictionService
 
 
@@ -10,7 +11,19 @@ class ReadingService:
 
     def latest(self, device_id: str):
         result = self.repository.get_reading_latest(device_id)
-        if result is not None and result.get("prediction") is not None:
+        if result is None:
+            return None
+
+        latest = LatestReading.model_validate(result)
+        if latest.device_id != device_id:
+            raise ValueError("Latest reading device_id must match the requested device_id")
+        if (
+            latest.reading_id != latest.reading.reading_id
+            or latest.device_id != latest.reading.device_id
+            or latest.timestamp != latest.reading.timestamp
+        ):
+            raise ValueError("Latest reading wrapper fields must match the nested reading")
+        if latest.prediction is not None:
             PredictionService(self.repository).validate_prediction(
                 result["prediction"],
                 device_id,

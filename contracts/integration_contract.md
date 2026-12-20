@@ -53,7 +53,7 @@ Member 3 backend/dashboard
 ```json
 {
   "prediction_id": "pred-20261218-103000",
-  "timestamp": "2026-12-18T10:30:00Z",
+  "timestamp": "2026-12-18T10:34:55Z",
   "window_id": "WINDOW-SIM-DEVICE-001-20261218T103000Z",
   "reading_ids": [
     "READING-SIM-DEVICE-001-20261218T103000Z-000001",
@@ -116,6 +116,7 @@ Member 3 backend/dashboard
     "READING-SIM-DEVICE-001-20261218T103445Z-000058",
     "READING-SIM-DEVICE-001-20261218T103450Z-000059",
     "READING-SIM-DEVICE-001-20261218T103455Z-000060"
+  ],
   "estimated_glucose_mg_dl": 118.4,
   "model_version": "v0.1.0",
   "input_quality": 92,
