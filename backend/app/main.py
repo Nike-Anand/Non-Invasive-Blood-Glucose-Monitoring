@@ -38,6 +38,7 @@ def create_app(
 ) -> FastAPI:
     if not frontend_origin or frontend_origin == "*":
         raise ValueError("frontend_origin must be a specific origin, not a wildcard")
+    allowed_origin = frontend_origin.rstrip("/")
 
     app = FastAPI(
         title="Non-Invasive Blood Glucose Monitoring Mock API",
@@ -47,7 +48,7 @@ def create_app(
     app.state.repository = repository or MockRepository()
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=[frontend_origin.rstrip("/")],
+        allow_origins=[allowed_origin],
         allow_credentials=False,
         allow_methods=["GET"],
         allow_headers=["Authorization", "Content-Type"],
@@ -78,7 +79,15 @@ def create_app(
     @app.exception_handler(Exception)
     async def internal_exception_handler(request: Request, exc: Exception):
         LOGGER.exception("Unhandled API exception")
-        return error_response(500, "INTERNAL_ERROR", "An unexpected server error occurred")
+        response = error_response(
+            500,
+            "INTERNAL_ERROR",
+            "An unexpected server error occurred",
+        )
+        if request.headers.get("origin") == allowed_origin:
+            response.headers["Access-Control-Allow-Origin"] = allowed_origin
+            response.headers["Vary"] = "Origin"
+        return response
 
     return app
 
