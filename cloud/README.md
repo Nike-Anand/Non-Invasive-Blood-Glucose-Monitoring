@@ -91,6 +91,54 @@ records; do not expire them independently. This adds one small S3 object and
 one conditional write per accepted reading, so storage and request costs scale
 with the number of unique reading IDs.
 
+### Existing-bucket registry compatibility
+
+The global `reading-id-registry/` was added after the historical object
+format. Existing `sensor-history/` objects are not automatically represented
+in the registry. Enabling ingestion against a bucket with history but no
+complete registry can therefore allow an old reading ID to be claimed for
+different content. Before deployment, choose one of these supported paths:
+
+1. **Fresh bucket:** use a new, empty bucket and verify that both
+   `sensor-history/` and `reading-id-registry/` contain no objects before
+   ingestion is enabled.
+2. **Existing bucket:** complete and verify a registry backfill before
+   ingestion is enabled. Quiesce every producer and other writer for the
+   duration of the backfill and final verification; do not attach/activate
+   devices or resume publishers until the registry is complete.
+
+For an existing bucket, an operator-controlled backfill must:
+
+1. Paginate through all historical objects under `sensor-history/`. Include
+   retained noncurrent object versions if they are part of the history that
+   must remain protected.
+2. Parse each JSON body, extract `device_id`, `timestamp`, `reading_id`, and
+   all sensor fields, then validate it against the current sensor schema.
+   Canonicalize the UTC timestamp using the ingestion validator and verify
+   that the object key agrees with the payload.
+3. Compute payload identity using the same normalized sensor content used by
+   ingestion (sorted, compact JSON; device ID, canonical timestamp, reading
+   ID, and sensor values are all significant). Group by `reading_id`.
+   Identical occurrences may share one registry claim; any different payload
+   for the same ID is a conflict. Stop and resolve conflicts explicitly—do
+   not select a winner or overwrite history automatically.
+4. For each distinct, validated ID, conditionally create
+   `reading-id-registry/<reading_id>.json` with `IfNoneMatch="*"`. If a claim
+   already exists, read and compare its full canonical payload; matching
+   claims are safe to resume, while a mismatch is a blocking conflict.
+5. Make the process restartable. Never delete existing history or registry
+   entries to restart. After an interruption, rescan and repeat conditional
+   claims; matching prior claims are idempotent. Keep ingestion quiesced until
+   a complete scan has no invalid records or conflicts.
+6. Verify every in-scope historical object has a matching registry claim,
+   each claim matches the corresponding canonical payload, and the registry
+   contains no unresolved conflicts. Record scan counts and the verification
+   result, then enable ingestion and resume producers.
+
+The backfill is a migration procedure, not part of this stack or its Lambda.
+Use a separately authorized operator role restricted to the bucket and the
+two prefixes. Do not treat a partially populated registry as ready.
+
 ## DynamoDB behavior
 
 The adapter uses the existing `GlucoseOperational` table by default. Set
@@ -313,6 +361,172 @@ to failures after a consumer receives and rejects a window; no consumer is
 created in this phase, so operators must monitor queue age/depth. Inference
 and prediction persistence remain out of scope.
 
+### Operational recovery runbook
+
+This runbook is for an authorized operator using the AWS CLI and a
+stack-scoped operational role. It does not grant the Lambda execution role
+permission to inspect, delete, or redrive its own failure messages. Operator
+access should be limited to the required queues, function, table, bucket
+prefixes, and logs. Preserve each message body and message attributes before
+replay. Do not delete a message until recovery has been verified.
+
+Resolve the deployed resource URLs and names from CloudFormation outputs:
+
+```powershell
+$StackName = '<deployed stack name>'
+$Outputs = aws cloudformation describe-stacks --stack-name $StackName --query 'Stacks[0].Outputs' --output json | ConvertFrom-Json
+$OutputMap = @{}
+foreach ($Output in $Outputs) { $OutputMap[$Output.OutputKey] = $Output.OutputValue }
+$LambdaFailureQueueUrl = $OutputMap['LambdaFailureQueueUrl']
+$IoTRuleFailureQueueUrl = $OutputMap['IoTRuleFailureQueueUrl']
+$WindowQueueUrl = $OutputMap['WindowQueueUrl']
+$WindowDeadLetterQueueUrl = $OutputMap['WindowDeadLetterQueueUrl']
+$IngestionFunctionName = $OutputMap['IngestionFunctionName']
+$OperationalTableName = $OutputMap['OperationalTableName']
+$HistoricalBucketName = $OutputMap['HistoricalBucketName']
+```
+
+Inspect a queue without deleting its messages. A receive makes a message
+temporarily invisible; allow its visibility timeout to expire if more
+investigation is needed:
+
+```powershell
+$QueueUrl = $LambdaFailureQueueUrl
+$Received = aws sqs receive-message --queue-url $QueueUrl --max-number-of-messages 10 --wait-time-seconds 10 --visibility-timeout 60 --message-system-attribute-names All --message-attribute-names All --output json | ConvertFrom-Json
+$Message = $Received.Messages | Select-Object -First 1
+if ($null -eq $Message) { throw 'No message was returned; check the queue and alarm state.' }
+$Message.Body
+$Message.MessageAttributes | ConvertTo-Json -Depth 20
+aws sqs change-message-visibility --queue-url $QueueUrl --receipt-handle $Message.ReceiptHandle --visibility-timeout 900
+```
+
+If the visibility timeout expires during investigation, receive the message
+again and use the new receipt handle for any later visibility change or
+deletion.
+
+#### Lambda asynchronous failure destination
+
+`LambdaFailureQueue` contains Lambda's asynchronous failure-destination
+envelope. Its `requestPayload` is the original event, not the envelope itself.
+Inspect the envelope, preserve it for the incident record, and extract only
+`requestPayload` for a controlled replay. Never pass the complete failure
+envelope to the ingestion handler.
+
+```powershell
+$FailureEnvelope = $Message.Body | ConvertFrom-Json
+if ($null -eq $FailureEnvelope.requestPayload) { throw 'Failure envelope has no requestPayload; do not replay it as an ingestion event.' }
+$OriginalEvent = $FailureEnvelope.requestPayload
+$ReplayPath = Join-Path $PWD 'replay-event.json'
+$ResponsePath = Join-Path $PWD 'replay-response.json'
+$ReplayJson = ConvertTo-Json -InputObject $OriginalEvent -Depth 100 -Compress
+[IO.File]::WriteAllText($ReplayPath, $ReplayJson, [Text.UTF8Encoding]::new($false))
+$InvokeResult = aws lambda invoke --function-name $IngestionFunctionName --invocation-type RequestResponse --cli-binary-format raw-in-base64-out --payload "fileb://$ReplayPath" $ResponsePath | ConvertFrom-Json
+if ($InvokeResult.StatusCode -ne 200 -or $InvokeResult.FunctionError) { throw 'Synchronous replay invocation failed; retain the queue message and investigate.' }
+$HandlerResult = Get-Content -Raw $ResponsePath | ConvertFrom-Json
+if ($HandlerResult.status -ne 'persisted') { throw 'Handler did not report persisted; retain the queue message and investigate.' }
+$DeviceId = $OriginalEvent.device_id
+$ReadingId = $OriginalEvent.reading_id
+$CanonicalTimestamp = [DateTimeOffset]::Parse($OriginalEvent.timestamp, [Globalization.CultureInfo]::InvariantCulture).UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.ffffff'Z'", [Globalization.CultureInfo]::InvariantCulture)
+$TimestampDate = [DateTime]::ParseExact($CanonicalTimestamp, "yyyy-MM-dd'T'HH:mm:ss.ffffff'Z'", [Globalization.CultureInfo]::InvariantCulture)
+$HistoryKey = "sensor-history/year=$($TimestampDate.ToString('yyyy'))/month=$($TimestampDate.ToString('MM'))/day=$($TimestampDate.ToString('dd'))/device=$DeviceId/$CanonicalTimestamp/$ReadingId.json"
+$HistoryPath = Join-Path $PWD 'replayed-reading.json'
+$null = aws s3api get-object --bucket $HistoricalBucketName --key $HistoryKey $HistoryPath
+if ($LASTEXITCODE -ne 0) { throw 'Could not verify the historical S3 object; retain the queue message.' }
+$StoredHistory = Get-Content -Raw $HistoryPath | ConvertFrom-Json
+if ($StoredHistory.reading_id -ne $ReadingId -or $StoredHistory.device_id -ne $DeviceId -or $StoredHistory.timestamp -ne $CanonicalTimestamp) { throw 'Historical S3 payload does not match the replay; retain the queue message.' }
+$DynamoKey = @{ PK = @{ S = "DEVICE#$DeviceId" }; SK = @{ S = "READING#$CanonicalTimestamp#$ReadingId" } } | ConvertTo-Json -Compress
+$StoredItem = aws dynamodb get-item --table-name $OperationalTableName --key $DynamoKey --consistent-read --output json | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $null -eq $StoredItem.Item) { throw 'Could not verify the DynamoDB reading; retain the queue message.' }
+if ($StoredItem.Item.reading_id.S -ne $ReadingId -or $StoredItem.Item.device_id.S -ne $DeviceId -or $StoredItem.Item.timestamp.S -ne $CanonicalTimestamp) { throw 'DynamoDB item does not match the replay; retain the queue message.' }
+```
+
+This invokes the same handler and therefore repeats schema validation,
+canonicalization, conditional S3 identity/history writes, DynamoDB writes,
+window construction, and SQS delivery. Confirm the original reading in both
+S3 and DynamoDB using its canonical key and compare all stored sensor fields
+with the original event before removing the failure message. SQS does not
+support searching a queue by `window_id`; assume some windows may already
+have been accepted. A downstream consumer must deduplicate by `window_id`.
+If no safe deduplicating consumer is available, escalate before replaying an
+event that may re-send windows. If the event conflicts with existing content,
+do not edit the payload or registry to force success; retain the message and
+resolve the conflict through the data owner.
+
+After confirming persistence and any expected window handoff, delete only
+the inspected message using its current receipt handle:
+
+```powershell
+aws sqs delete-message --queue-url $LambdaFailureQueueUrl --receipt-handle $Message.ReceiptHandle
+```
+
+#### IoT Rule action failure queue
+
+`IoTRuleFailureQueue` is the IoT Rule's separate `ErrorAction` destination;
+it is not the Lambda asynchronous failure envelope. Inspect and preserve its
+body and attributes as received. Do not assume it has a `requestPayload`
+property or blindly send it to Lambda. Determine whether it contains the
+original mapped IoT event. If so, replay only that event through the
+validation/ingestion handler using the controlled procedure above. If it
+contains only failure metadata, use the associated IoT Rule/CloudWatch logs
+and the authoritative device or simulator record to recover the exact
+original topic and payload; if those cannot be established, do not fabricate
+or replay a replacement reading. Delete the queue message only after the
+failed action is understood and recovery is verified.
+
+#### Window consumer dead-letter queue
+
+`WindowDeadLetterQueue` is for a future downstream window consumer that has
+exhausted its receive attempts. Its message body is the original completed
+window, not an ingestion event. Phase 1 does not deploy that consumer. When a
+consumer exists, inspect the `window_id`, preserve the window and consumer
+failure logs, fix the consumer failure, and ensure the consumer deduplicates
+by `window_id` before redriving. Pause or otherwise control the consumer
+during redrive so corrected messages are not immediately sent back to the
+DLQ.
+
+```powershell
+$WindowDeadLetterQueueArn = aws sqs get-queue-attributes --queue-url $WindowDeadLetterQueueUrl --attribute-names QueueArn --query 'Attributes.QueueArn' --output text
+$WindowQueueArn = aws sqs get-queue-attributes --queue-url $WindowQueueUrl --attribute-names QueueArn --query 'Attributes.QueueArn' --output text
+$MoveTask = aws sqs start-message-move-task --source-arn $WindowDeadLetterQueueArn --destination-arn $WindowQueueArn --output json | ConvertFrom-Json
+$MoveTask
+aws sqs list-message-move-tasks --source-arn $WindowDeadLetterQueueArn --max-results 10
+```
+
+SQS redrive does not repair a bad window or make delivery exactly once.
+Confirm the consumer is healthy and can safely handle duplicate IDs before
+starting the move task. Lambda failure-queue replay and window DLQ redrive
+are different recovery paths; a failure in the Lambda after a partial SQS
+send may cause already accepted windows to be sent again on replay.
+
+#### Alarms, expiry, and operator ownership
+
+Queue depth and oldest-message-age alarms use the SNS `AlarmTopic`. Failure
+queue and window-DLQ age alarms fire when the oldest visible message is at
+least 15 minutes old; the window success queue has its own age and depth
+alarms. Set `AlarmEmail` and confirm the email subscription, or attach an
+approved operational subscriber through the organization's notification
+process. An SNS topic with no confirmed subscriber does not notify a person.
+Verify alarm state and delivery during controlled AWS integration testing.
+
+All four SQS queues currently retain messages for 14 days. The window queue
+and its DLQ are standard queues: a message moved to a DLQ retains its
+original enqueue timestamp for expiry, so do not assume the DLQ provides a
+fresh 14-day recovery period. Lambda's configured maximum event age is six
+hours; after that, failed asynchronous events rely on the failure destination
+and operator action. Messages that expire before inspection cannot be
+replayed from these queues. Alarms are not a substitute for an on-call
+ownership, periodic queue review, and escalation process.
+
+The operator is responsible for preserving the original payload, deciding
+whether replay/redrive is safe, checking S3/DynamoDB and queue state after
+recovery, recording outcomes, and deleting only verified messages. Queue
+inspection requires queue-specific receive/attribute and visibility-change
+permissions; deletion requires `sqs:DeleteMessage`; replay requires
+permission to invoke this function and read the relevant S3/DynamoDB records;
+DLQ redrive requires `sqs:StartMessageMoveTask` and task inspection
+permissions. These permissions are operational grants, not additions to the
+Lambda's least-privilege role.
+
 ### Controlled verification procedure
 
 Run local mocked tests first; unit tests do not contact AWS:
@@ -362,7 +576,12 @@ required for these deployment steps; none is run by the local test suite.
 ### Provisional deployment choices and remaining decisions
 
 - The bucket name is a required `HistoricalBucketName` deployment parameter;
-  the template does not invent a globally unique name.
+  the template does not invent a globally unique name and rejects names
+  outside general purpose S3 naming rules. The function name is derived from
+  the immutable stack ID suffix rather than the stack name, keeping it below
+  Lambda's 64-character limit even for a maximum-length stack name.
+  When updating an existing stack, review the change set for function/log
+  group replacement caused by the new names and plan the update accordingly.
 - The IoT Rule SQL uses the flattened event shape proposed in this README;
   confirm it against the deployed AWS IoT Rule behavior before production.
 - AWS IoT Thing names must exactly equal schema device IDs; certificate

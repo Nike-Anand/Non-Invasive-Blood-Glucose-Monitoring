@@ -132,9 +132,15 @@ class FakeS3Client:
 class FakeSQSClient:
     def __init__(self):
         self.messages = []
+        self.send_attempts = 0
+        self.fail_before_send_number = None
         self.fail_after_send = None
 
     def send_message(self, **kwargs):
+        self.send_attempts += 1
+        if self.fail_before_send_number == self.send_attempts:
+            self.fail_before_send_number = None
+            raise TimeoutError("SQS send failed before acceptance")
         self.messages.append(copy.deepcopy(kwargs))
         if self.fail_after_send is not None:
             error = self.fail_after_send
@@ -540,3 +546,69 @@ def test_window_delivery_failure_propagates_and_retry_resends_same_logical_windo
     second_message = json.loads(sqs_client.messages[1]["MessageBody"])
     assert first_message["window_id"] == second_message["window_id"]
     assert first_message == second_message
+
+
+def test_partial_multi_window_delivery_retries_with_stable_deduplicable_ids():
+    calls = []
+    s3_client = FakeS3Client(calls)
+    dynamodb_table = FakeDynamoDBTable(calls)
+    sqs_client = FakeSQSClient()
+    first_timestamp = datetime(2026, 12, 18, 10, 30, tzinfo=timezone.utc)
+    events = []
+
+    for index in range(61):
+        event = valid_event()
+        event["reading_id"] = (
+            f"READING-SIM-DEVICE-001-20261218T103000Z-{index + 1:06d}"
+        )
+        event["timestamp"] = (
+            first_timestamp + timedelta(seconds=index * 5)
+        ).strftime("%Y-%m-%dT%H:%M:%SZ")
+        events.append(event)
+        persist_validated_reading(
+            validate_iot_event(event),
+            dynamodb_table=dynamodb_table,
+            now_epoch=100,
+        )
+
+    sqs_client.fail_before_send_number = 2
+    handler_kwargs = {
+        "s3_client": s3_client,
+        "bucket_name": "test-bucket",
+        "dynamodb_table": dynamodb_table,
+        "table_name": "test-table",
+        "sqs_client": sqs_client,
+        "window_queue_url": "https://sqs.example/window-queue",
+    }
+
+    with pytest.raises(TimeoutError, match="before acceptance"):
+        handler(events[30], **handler_kwargs)
+
+    assert len(sqs_client.messages) == 1
+    first_accepted = json.loads(sqs_client.messages[0]["MessageBody"])
+
+    result = handler(events[30], **handler_kwargs)
+
+    assert result["status"] == "persisted"
+    assert len(result["ready_windows"]) == 2
+    assert sqs_client.send_attempts == 4
+    delivered = [
+        json.loads(message["MessageBody"])
+        for message in sqs_client.messages
+    ]
+    assert [window["window_id"] for window in delivered] == [
+        first_accepted["window_id"],
+        result["ready_windows"][0]["window_id"],
+        result["ready_windows"][1]["window_id"],
+    ]
+    assert delivered[0] == delivered[1]
+    assert all(len(window["reading_ids"]) == 60 for window in delivered)
+
+    deduplicated_by_id = {
+        window["window_id"]: window
+        for window in delivered
+    }
+    assert set(deduplicated_by_id) == {
+        window["window_id"] for window in result["ready_windows"]
+    }
+    assert deduplicated_by_id[first_accepted["window_id"]] == first_accepted

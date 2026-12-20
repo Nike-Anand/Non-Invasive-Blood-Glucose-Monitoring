@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import yaml
@@ -103,6 +104,71 @@ def test_infrastructure_defines_encrypted_private_storage_and_ttl():
     assert table["SSESpecification"]["SSEEnabled"] is True
 
 
+def test_bucket_name_parameter_rejects_names_outside_s3_rules():
+    parameter = load_template()["Parameters"]["HistoricalBucketName"]
+    pattern = re.compile(parameter["AllowedPattern"])
+    valid_names = (
+        "abc",
+        "a-b",
+        "ab.cd",
+        "a" + ("b" * 61) + "c",
+    )
+    invalid_names = (
+        "ab",
+        "a" * 64,
+        "-abc",
+        ".abc",
+        "abc-",
+        "abc.",
+        "a..b",
+        "A-valid-name",
+        "name_with_underscore",
+        "192.168.1.1",
+        "xn--reserved",
+        "sthree-reserved",
+        "amzn-s3-demo-reserved",
+        "name-s3alias",
+        "name--ol-s3",
+        "name.mrap",
+        "name--x-s3",
+        "name--table-s3",
+    )
+
+    assert all(pattern.fullmatch(name) for name in valid_names)
+    assert all(not pattern.fullmatch(name) for name in invalid_names)
+
+
+def test_lambda_function_name_is_bounded_independently_of_stack_name():
+    resources = load_template()["Resources"]
+    function_name = resources["IngestionFunction"]["Properties"]["FunctionName"]
+    join = function_name["Fn::Join"]
+
+    assert join[0] == "-"
+    assert join[1][0] == "GlucoseIngestion"
+    assert join[1][1] == {
+        "Fn::Select": [
+            2,
+            {"Fn::Split": ["/", {"Ref": "AWS::StackId"}]},
+        ]
+    }
+
+    stack_id_suffix = "12345678-1234-1234-1234-123456789012"
+    for stack_name in ("S", "S" * 128):
+        stack_id = (
+            "arn:aws:cloudformation:us-east-1:123456789012:stack/"
+            f"{stack_name}/{stack_id_suffix}"
+        )
+        resolved_name = f"{join[1][0]}-{stack_id.split('/')[-1]}"
+        assert len(resolved_name) == len("GlucoseIngestion-") + 36
+        assert len(resolved_name) <= 64
+
+    log_group_name = resources["IngestionLogGroup"]["Properties"]["LogGroupName"][
+        "Fn::Join"
+    ][1]
+    assert log_group_name[0] == "/aws/lambda/GlucoseIngestion-"
+    assert log_group_name[1] == join[1][1]
+
+
 def test_lambda_package_configuration_and_permissions_match_storage_modules():
     template = load_template()
     resources = template["Resources"]
@@ -206,6 +272,25 @@ def test_iot_rule_mapping_security_policy_and_retry_destinations_are_scoped():
     assert resources["WindowQueueAgeAlarm"]["Properties"]["AlarmActions"] == [
         {"Ref": "AlarmTopic"}
     ]
+    for alarm_name, queue_name in (
+        ("LambdaFailureQueueAgeAlarm", "LambdaFailureQueue"),
+        ("IoTRuleFailureQueueAgeAlarm", "IoTRuleFailureQueue"),
+        ("WindowDeadLetterQueueAgeAlarm", "WindowDeadLetterQueue"),
+    ):
+        alarm = resources[alarm_name]
+        assert alarm["Type"] == "AWS::CloudWatch::Alarm"
+        assert alarm["Properties"]["Namespace"] == "AWS/SQS"
+        assert alarm["Properties"]["MetricName"] == (
+            "ApproximateAgeOfOldestMessage"
+        )
+        assert alarm["Properties"]["Dimensions"] == [
+            {
+                "Name": "QueueName",
+                "Value": {"Fn::GetAtt": [queue_name, "QueueName"]},
+            }
+        ]
+        assert alarm["Properties"]["Threshold"] == 900
+        assert alarm["Properties"]["AlarmActions"] == [{"Ref": "AlarmTopic"}]
 
     async_config = resources["IngestionAsyncConfig"]["Properties"]
     assert async_config["MaximumRetryAttempts"] == 2

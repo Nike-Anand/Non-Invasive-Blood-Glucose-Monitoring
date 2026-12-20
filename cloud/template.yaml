@@ -6,8 +6,8 @@ Parameters:
   HistoricalBucketName:
     Type: String
     Description: Globally unique name for the encrypted S3 sensor-history bucket.
-    AllowedPattern: "^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$"
-    ConstraintDescription: Use a valid 3-63 character S3 bucket name.
+    AllowedPattern: '^(?!xn--)(?!sthree-)(?!amzn-s3-demo-)(?!.*\.\.)(?!\d{1,3}(?:\.\d{1,3}){3}$)(?!.*(?:-s3alias|--ol-s3|\.mrap|--x-s3|--table-s3)$)[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$'
+    ConstraintDescription: Use a valid 3-63 character general purpose S3 bucket name.
   LogRetentionDays:
     Type: Number
     Default: 30
@@ -143,7 +143,10 @@ Resources:
   IngestionLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
-      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-IngestionFunction"
+      LogGroupName: !Join
+        - ""
+        - - "/aws/lambda/GlucoseIngestion-"
+          - !Select [2, !Split ["/", !Ref AWS::StackId]]
       RetentionInDays: !Ref LogRetentionDays
 
   IngestionExecutionRole:
@@ -210,7 +213,10 @@ Resources:
   IngestionFunction:
     Type: AWS::Serverless::Function
     Properties:
-      FunctionName: !Sub "${AWS::StackName}-IngestionFunction"
+      FunctionName: !Join
+        - "-"
+        - - "GlucoseIngestion"
+          - !Select [2, !Split ["/", !Ref AWS::StackId]]
       CodeUri: build/
       Handler: cloud.lambda_handler.handler
       Runtime: python3.12
@@ -358,6 +364,42 @@ Resources:
       AlarmActions:
         - !Ref AlarmTopic
 
+  LambdaFailureQueueAgeAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: An ingestion Lambda failure has remained unreviewed for 15 minutes.
+      Namespace: AWS/SQS
+      MetricName: ApproximateAgeOfOldestMessage
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt LambdaFailureQueue.QueueName
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 900
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmTopic
+
+  IoTRuleFailureQueueAgeAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: An IoT Rule action failure has remained unreviewed for 15 minutes.
+      Namespace: AWS/SQS
+      MetricName: ApproximateAgeOfOldestMessage
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt IoTRuleFailureQueue.QueueName
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 900
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmTopic
+
   WindowQueueDepthAlarm:
     Type: AWS::CloudWatch::Alarm
     Properties:
@@ -408,6 +450,24 @@ Resources:
       EvaluationPeriods: 1
       Threshold: 0
       ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmTopic
+
+  WindowDeadLetterQueueAgeAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: A window in the dead-letter queue has remained unreviewed for 15 minutes.
+      Namespace: AWS/SQS
+      MetricName: ApproximateAgeOfOldestMessage
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt WindowDeadLetterQueue.QueueName
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 900
+      ComparisonOperator: GreaterThanOrEqualToThreshold
       TreatMissingData: notBreaching
       AlarmActions:
         - !Ref AlarmTopic

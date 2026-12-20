@@ -289,6 +289,74 @@ def test_query_uses_existing_partition_and_paginates_consistently():
     assert table.requests[0]["Limit"] == 120
 
 
+def test_query_returns_exact_record_limit_across_multiple_pages():
+    records = [
+        stored_record(
+            make_reading(
+                index,
+                timestamp=(
+                    datetime(2026, 12, 20, 10, 0, tzinfo=timezone.utc)
+                    + timedelta(seconds=index)
+                ).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            )
+        )
+        for index in range(119)
+    ]
+    table = FakeQueryTable(records, page_size=40)
+
+    queried = query_readings_for_window(
+        table,
+        "SIM-DEVICE-001",
+        "2026-12-20T10:00:59.000000Z",
+    )
+
+    assert len(queried) == 119
+    assert len(table.requests) == 3
+    assert [request["Limit"] for request in table.requests] == [120, 80, 40]
+
+
+def test_later_page_exceeding_limit_emits_no_partial_windows(monkeypatch):
+    records = [
+        stored_record(
+            make_reading(
+                index,
+                timestamp=(
+                    datetime(2026, 12, 20, 10, 0, tzinfo=timezone.utc)
+                    + timedelta(seconds=index)
+                ).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            )
+        )
+        for index in range(120)
+    ]
+    table = FakeQueryTable(records, page_size=40)
+    built_records = []
+
+    def record_build_call(*args, **kwargs):
+        built_records.extend(args[0])
+        return []
+
+    monkeypatch.setattr(
+        "cloud.window_orchestration.build_windows",
+        record_build_call,
+    )
+
+    with pytest.raises(
+        WindowOrchestrationError,
+        match="exceeded the 119-record limit",
+    ):
+        orchestrate_windows_for_reading(
+            table,
+            make_reading(
+                59,
+                timestamp="2026-12-20T10:00:59Z",
+            ),
+        )
+
+    assert len(table.requests) == 3
+    assert [request["Limit"] for request in table.requests] == [120, 80, 40]
+    assert built_records == []
+
+
 def test_query_fails_closed_when_device_history_exceeds_limit():
     records = [
         stored_record(
@@ -323,6 +391,34 @@ def test_query_failures_propagate():
         orchestrate_windows_for_reading(table, make_reading(0))
 
     assert caught.value is failure
+
+
+def test_query_error_on_later_pagination_page_propagates():
+    failure = RuntimeError("DynamoDB second-page query unavailable")
+    records = [
+        stored_record(make_reading(index))
+        for index in range(60)
+    ]
+
+    class SecondPageFailureTable(FakeQueryTable):
+        def query(self, **kwargs):
+            if len(self.requests) == 1:
+                self.requests.append(copy.deepcopy(kwargs))
+                raise failure
+            return super().query(**kwargs)
+
+    table = SecondPageFailureTable(records, page_size=20)
+
+    with pytest.raises(RuntimeError, match="second-page query unavailable") as caught:
+        query_readings_for_window(
+            table,
+            "SIM-DEVICE-001",
+            "2026-12-20T10:02:30.000000Z",
+        )
+
+    assert caught.value is failure
+    assert len(table.requests) == 2
+    assert "ExclusiveStartKey" in table.requests[1]
 
 
 def test_query_response_without_items_fails_closed():
