@@ -64,7 +64,7 @@ History limit must be from 1 through 1000. Timestamp query values must be timezo
 
 ## Mock data
 
-The mock repository generates 60 deterministic sensor readings at five-second intervals. It also generates 12 deterministic synthetic predictions and loads evaluation metrics and split metadata from the existing v0.1.0 artifact files. No glucose reference label is used as a live reading or predictor.
+The mock repository generates 71 deterministic sensor readings at five-second intervals and 12 deterministic synthetic predictions. Each prediction uses a rolling 60-reading window, advancing by one reading (five seconds) for each prediction. Evaluation metrics and split metadata are loaded from the existing v0.1.0 artifact files. No glucose reference label is used as a live reading or predictor.
 
 ## Testing
 

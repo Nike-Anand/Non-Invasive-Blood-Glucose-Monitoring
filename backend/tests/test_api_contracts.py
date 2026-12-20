@@ -36,3 +36,9 @@ def test_predictions_match_ml_output_contract(client):
     assert history.status_code == 200
     for prediction in history.json():
         validate(prediction, "ml_output.schema.json")
+
+
+def test_evaluation_matches_evaluation_contract(client):
+    response = client.get("/api/v1/evaluation")
+    assert response.status_code == 200
+    validate(response.json(), "evaluation.schema.json")

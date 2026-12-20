@@ -173,10 +173,27 @@ def test_custom_repository_accepts_equivalent_offset_timestamps():
     ).isoformat()
 
     with _client(readings, [prediction]) as client:
-        response = client.get(
+        prediction_response = client.get(
             "/api/v1/predictions/latest",
             params={"device_id": "SIM-DEVICE-001"},
         )
+        reading_response = client.get(
+            "/api/v1/readings/latest",
+            params={"device_id": "SIM-DEVICE-001"},
+        )
+        history_response = client.get(
+            "/api/v1/readings/history",
+            params={"device_id": "SIM-DEVICE-001", "limit": 1},
+        )
 
-    assert response.status_code == 200
-    assert response.json()["timestamp"] == prediction["timestamp"]
+    expected_timestamp = end.isoformat().replace("+00:00", "Z")
+    assert prediction_response.status_code == 200
+    assert prediction_response.json()["timestamp"] == expected_timestamp
+    assert reading_response.status_code == 200
+    reading_body = reading_response.json()
+    assert reading_body["timestamp"] == expected_timestamp
+    assert reading_body["reading"]["timestamp"] == expected_timestamp
+    assert reading_body["reading_id"] == reading_body["reading"]["reading_id"]
+    assert reading_body["device_id"] == reading_body["reading"]["device_id"]
+    assert history_response.status_code == 200
+    assert history_response.json()[0]["timestamp"] == expected_timestamp

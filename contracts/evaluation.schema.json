@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/evaluation.schema.json",
+  "title": "Model Evaluation Response",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "model_version",
+    "preprocessing_version",
+    "held_out_test_session_ids",
+    "validation_session_ids",
+    "train_session_ids",
+    "synthetic_data_disclaimer",
+    "synthetic_data_indicator",
+    "models"
+  ],
+  "properties": {
+    "model_version": {
+      "type": "string",
+      "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "preprocessing_version": {
+      "type": "string"
+    },
+    "held_out_test_session_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_session_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "train_session_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "synthetic_data_disclaimer": {
+      "type": "string"
+    },
+    "synthetic_data_indicator": {
+      "const": "SIMULATED_ESTIMATE"
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/modelEvaluation"
+      }
+    }
+  },
+  "$defs": {
+    "regressionMetrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mae",
+        "rmse",
+        "mape",
+        "r2",
+        "sample_count"
+      ],
+      "properties": {
+        "mae": {
+          "type": "number"
+        },
+        "rmse": {
+          "type": "number"
+        },
+        "mape": {
+          "type": "number"
+        },
+        "r2": {
+          "type": "number"
+        },
+        "sample_count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "modelEvaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "validation",
+        "test",
+        "test_per_scenario",
+        "test_per_session"
+      ],
+      "properties": {
+        "validation": {
+          "$ref": "#/$defs/regressionMetrics"
+        },
+        "test": {
+          "$ref": "#/$defs/regressionMetrics"
+        },
+        "test_per_scenario": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/regressionMetrics"
+          }
+        },
+        "test_per_session": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/regressionMetrics"
+          }
+        }
+      }
+    }
+  }
+}

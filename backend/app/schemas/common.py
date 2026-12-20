@@ -1,18 +1,20 @@
 import math
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Annotated
 
 from pydantic import AfterValidator, BeforeValidator, Field
 
 
 RFC3339_PATTERN = re.compile(
-    r"^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})$"
+    r"^(?:\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2})"
+    r"(?:\.(?P<fraction>\d+))?(?:[Zz]|[+-]\d{2}:\d{2})$"
 )
 
 
 def validate_timestamp(value: str) -> str:
-    if not RFC3339_PATTERN.fullmatch(value):
+    match = RFC3339_PATTERN.fullmatch(value)
+    if match is None:
         raise ValueError("timestamp must be an RFC 3339 date-time")
     normalized = value.replace("t", "T").replace("z", "+00:00")
     if normalized.endswith("Z"):
@@ -23,7 +25,16 @@ def validate_timestamp(value: str) -> str:
         raise ValueError("timestamp must be an RFC 3339 date-time") from exc
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise ValueError("timestamp must include a timezone")
-    return value
+
+    utc = parsed.astimezone(timezone.utc).replace(microsecond=0)
+    canonical = (
+        f"{utc.year:04d}-{utc.month:02d}-{utc.day:02d}"
+        f"T{utc.hour:02d}:{utc.minute:02d}:{utc.second:02d}"
+    )
+    fraction = (match.group("fraction") or "").rstrip("0")
+    if fraction:
+        canonical += f".{fraction}"
+    return f"{canonical}Z"
 
 
 def require_json_number(value):
