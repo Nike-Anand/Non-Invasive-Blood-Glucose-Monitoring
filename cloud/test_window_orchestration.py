@@ -1,0 +1,264 @@
+import copy
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+
+import pytest
+
+from cloud.dynamodb_storage import build_dynamodb_keys
+from cloud.ingestion import validate_iot_event
+from cloud.window_orchestration import (
+    ReadingConflictError,
+    WindowOrchestrationError,
+    build_windows,
+    orchestrate_windows_for_reading,
+    query_readings_for_window,
+)
+
+
+FEATURES = (
+    "nir_intensity",
+    "ppg_red",
+    "ppg_ir",
+    "temperature_c",
+    "motion_x",
+    "motion_y",
+    "motion_z",
+    "contact_pressure",
+    "signal_quality",
+)
+
+
+def make_reading(index, *, device_id="SIM-DEVICE-001", timestamp=None):
+    base = datetime(2026, 12, 20, 10, 0, tzinfo=timezone.utc)
+    reading_timestamp = timestamp or (
+        base + timedelta(seconds=index * 5)
+    ).strftime("%Y-%m-%dT%H:%M:%SZ")
+    event = {
+        "topic": f"glucose/simulator/{device_id}/readings",
+        "reading_id": (
+            f"READING-{device_id}-20261220T100000Z-{index + 1:06d}"
+        ),
+        "device_id": device_id,
+        "timestamp": reading_timestamp,
+        "nir_intensity": 0.72,
+        "ppg_red": 0.68,
+        "ppg_ir": 0.74,
+        "temperature_c": 33.2,
+        "motion_x": 0.02,
+        "motion_y": -0.01,
+        "motion_z": 1.01,
+        "contact_pressure": 0.83,
+        "signal_quality": 92,
+    }
+    return validate_iot_event(event)
+
+
+def stored_record(reading):
+    return {
+        **build_dynamodb_keys(reading),
+        **{
+            key: Decimal(str(value)) if isinstance(value, float) else value
+            for key, value in reading.items()
+        },
+        "ttl": 1_900_000_000,
+        "ingestion_status": "stored",
+    }
+
+
+class FakeQueryTable:
+    def __init__(self, items, *, page_size=None, failure=None):
+        self.items = items
+        self.page_size = page_size
+        self.failure = failure
+        self.requests = []
+
+    def query(self, **kwargs):
+        self.requests.append(copy.deepcopy(kwargs))
+        if self.failure is not None:
+            raise self.failure
+
+        values = kwargs["ExpressionAttributeValues"]
+        selected = [
+            item
+            for item in self.items
+            if item["PK"] == values[":pk"]
+            and values[":start"] <= item["SK"] <= values[":end"]
+        ]
+        start = 0
+        exclusive_start = kwargs.get("ExclusiveStartKey")
+        if exclusive_start:
+            matching = next(
+                (
+                    index
+                    for index, item in enumerate(selected)
+                    if item["PK"] == exclusive_start["PK"]
+                    and item["SK"] == exclusive_start["SK"]
+                ),
+                None,
+            )
+            if matching is None:
+                raise AssertionError("unexpected pagination key")
+            start = matching + 1
+
+        page_end = (
+            len(selected)
+            if self.page_size is None
+            else min(start + self.page_size, len(selected))
+        )
+        response = {"Items": selected[start:page_end]}
+        if page_end < len(selected):
+            last_item = selected[page_end - 1]
+            response["LastEvaluatedKey"] = {
+                "PK": last_item["PK"],
+                "SK": last_item["SK"],
+            }
+        return response
+
+
+def test_builds_exact_contract_window_from_chronologically_sorted_readings():
+    readings = [make_reading(index) for index in range(60)]
+    records = [stored_record(reading) for reading in reversed(readings)]
+
+    windows = build_windows(records)
+
+    assert len(windows) == 1
+    window = windows[0]
+    assert window["window_start"] == "2026-12-20T10:00:00.000000Z"
+    assert window["window_end"] == "2026-12-20T10:04:55.000000Z"
+    assert window["sampling_interval_seconds"] == 5
+    assert window["reading_ids"] == [
+        reading["reading_id"] for reading in readings
+    ]
+    assert len(set(window["reading_ids"])) == 60
+    assert len(window["features"]) == 60
+    assert tuple(window["features"][0]) == FEATURES
+    assert "reference_glucose_mg_dl" not in window["features"][0]
+
+
+def test_uses_one_reading_stride_for_rolling_windows():
+    records = [stored_record(make_reading(index)) for index in range(61)]
+
+    windows = build_windows(records)
+
+    assert len(windows) == 2
+    assert windows[0]["reading_ids"][1:] == windows[1]["reading_ids"][:-1]
+    assert windows[0]["window_id"] != windows[1]["window_id"]
+
+
+def test_incomplete_or_gapped_readings_do_not_produce_padded_windows():
+    incomplete = [
+        stored_record(make_reading(index))
+        for index in range(59)
+    ]
+    with_gap = [
+        stored_record(make_reading(index))
+        for index in range(62)
+        if index != 30
+    ]
+
+    assert build_windows(incomplete) == []
+    assert build_windows(with_gap) == []
+
+
+def test_exact_interval_is_required_for_every_window():
+    readings = [make_reading(index) for index in range(60)]
+    readings[30] = make_reading(
+        30,
+        timestamp="2026-12-20T10:02:34Z",
+    )
+    records = [stored_record(reading) for reading in readings]
+
+    assert build_windows(records) == []
+
+
+def test_duplicate_reading_ids_are_deduplicated_and_conflicts_are_rejected():
+    readings = [make_reading(index) for index in range(60)]
+    records = [stored_record(reading) for reading in readings]
+    duplicate_records = records + [copy.deepcopy(records[10])]
+
+    assert len(build_windows(duplicate_records)) == 1
+
+    conflicting = copy.deepcopy(records[10])
+    conflicting["ppg_red"] = Decimal("0.5")
+    with pytest.raises(ReadingConflictError, match="conflicting payloads"):
+        build_windows(records + [conflicting])
+
+
+def test_per_device_isolation_and_invalid_records_are_rejected():
+    first_device = [stored_record(make_reading(index)) for index in range(60)]
+    other_device = stored_record(make_reading(0, device_id="SIM-DEVICE-002"))
+
+    with pytest.raises(WindowOrchestrationError, match="requested device"):
+        build_windows(first_device + [other_device], device_id="SIM-DEVICE-001")
+    with pytest.raises(WindowOrchestrationError, match="same device"):
+        build_windows(first_device + [other_device])
+
+    invalid = copy.deepcopy(first_device[0])
+    invalid["signal_quality"] = 101
+    with pytest.raises(WindowOrchestrationError, match="invalid stored"):
+        build_windows([invalid])
+
+
+def test_late_arrival_completes_window_after_chronological_sort():
+    readings = [make_reading(index) for index in range(60)]
+    before_late_arrival = [
+        stored_record(reading)
+        for index, reading in enumerate(readings)
+        if index != 30
+    ]
+    assert build_windows(before_late_arrival) == []
+
+    after_late_arrival = before_late_arrival + [stored_record(readings[30])]
+    windows = build_windows(after_late_arrival)
+    assert len(windows) == 1
+    assert windows[0]["reading_ids"] == [
+        reading["reading_id"] for reading in readings
+    ]
+
+
+def test_equivalent_retries_have_the_same_logical_window_id():
+    records = [
+        stored_record(make_reading(index))
+        for index in range(60)
+    ]
+
+    first = build_windows(records)
+    retried = build_windows(copy.deepcopy(records))
+
+    assert first[0]["window_id"] == retried[0]["window_id"]
+
+
+def test_query_uses_existing_partition_and_paginates_consistently():
+    records = [
+        stored_record(make_reading(index))
+        for index in range(60)
+    ]
+    table = FakeQueryTable(records, page_size=17)
+    center = "2026-12-20T10:02:30.000000Z"
+
+    queried = query_readings_for_window(table, "SIM-DEVICE-001", center)
+
+    assert len(queried) == 60
+    assert len(table.requests) == 4
+    assert table.requests[0]["ConsistentRead"] is True
+    assert table.requests[0]["ExpressionAttributeValues"][":pk"] == (
+        "DEVICE#SIM-DEVICE-001"
+    )
+    assert table.requests[0]["ExpressionAttributeValues"][":start"] == (
+        "READING#2026-12-20T09:57:35.000000Z#"
+    )
+    assert table.requests[0]["ExpressionAttributeValues"][":end"] == (
+        "READING#2026-12-20T10:07:25.000000Z#\uffff"
+    )
+    assert "ExclusiveStartKey" not in table.requests[0]
+    assert "ExclusiveStartKey" in table.requests[1]
+
+
+def test_query_failures_propagate():
+    failure = RuntimeError("DynamoDB query unavailable")
+    table = FakeQueryTable([], failure=failure)
+
+    with pytest.raises(RuntimeError, match="query unavailable") as caught:
+        orchestrate_windows_for_reading(table, make_reading(0))
+
+    assert caught.value is failure

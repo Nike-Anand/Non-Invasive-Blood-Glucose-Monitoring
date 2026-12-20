@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from datetime import datetime, timezone
 
 import jsonschema
+import pytest
 
 from simulator.export import validate_readings
 from simulator.generators.sensor import ReplayDeduplicator, SensorSimulator
@@ -465,3 +466,149 @@ def test_generated_sessions_have_exact_five_second_timestamps_and_one_to_one_joi
         ]
         assert all(40.0 <= row["reference_glucose_mg_dl"] <= 400.0 for row in references)
         assert all(isinstance(row["signal_quality"], int) for row in sensors)
+
+
+def test_aws_iot_environment_configures_verified_mutual_tls(monkeypatch, tmp_path):
+    import simulator.mqtt_publisher as mqtt_publisher
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            self.init_kwargs = kwargs
+
+        def tls_set(self, **kwargs):
+            self.tls_kwargs = kwargs
+
+        def tls_insecure_set(self, value):
+            self.insecure = value
+
+        def reconnect_delay_set(self, **kwargs):
+            self.reconnect_kwargs = kwargs
+
+    monkeypatch.setattr(mqtt_publisher.mqtt, "Client", FakeClient)
+    certificate_paths = {
+        "IOT_ROOT_CA_PATH": tmp_path / "ca.pem",
+        "IOT_CERTIFICATE_PATH": tmp_path / "device.pem",
+        "IOT_PRIVATE_KEY_PATH": tmp_path / "device.key",
+    }
+    for path in certificate_paths.values():
+        path.write_text("test-only placeholder", encoding="utf-8")
+    monkeypatch.setenv("IOT_ENDPOINT", "example-ats.iot.ap-south-1.amazonaws.com")
+    monkeypatch.setenv("IOT_PORT", "8883")
+    for name, path in certificate_paths.items():
+        monkeypatch.setenv(name, str(path))
+
+    publisher = mqtt_publisher.MQTTPublisher.from_environment(
+        "SIM-DEVICE-001",
+        "run-1",
+        client_id="test-client",
+        require_aws_iot=True,
+    )
+
+    assert publisher.broker == "example-ats.iot.ap-south-1.amazonaws.com"
+    assert publisher.port == 8883
+    assert publisher.client.init_kwargs["client_id"] == "test-client"
+    assert publisher.client.tls_kwargs["ca_certs"] == str(
+        certificate_paths["IOT_ROOT_CA_PATH"]
+    )
+    assert publisher.client.tls_kwargs["certfile"] == str(
+        certificate_paths["IOT_CERTIFICATE_PATH"]
+    )
+    assert publisher.client.tls_kwargs["keyfile"] == str(
+        certificate_paths["IOT_PRIVATE_KEY_PATH"]
+    )
+    assert publisher.client.tls_kwargs["cert_reqs"] == mqtt_publisher.ssl.CERT_REQUIRED
+    assert publisher.client.insecure is False
+
+
+def test_aws_iot_configuration_rejects_missing_or_invalid_values(monkeypatch):
+    from simulator.mqtt_publisher import (
+        MQTTConfigurationError,
+        MQTTPublisher,
+    )
+
+    monkeypatch.delenv("IOT_ENDPOINT", raising=False)
+    monkeypatch.delenv("IOT_ROOT_CA_PATH", raising=False)
+    monkeypatch.delenv("IOT_CERTIFICATE_PATH", raising=False)
+    monkeypatch.delenv("IOT_PRIVATE_KEY_PATH", raising=False)
+    with pytest.raises(MQTTConfigurationError, match="requires endpoint"):
+        MQTTPublisher.from_environment(
+            "SIM-DEVICE-001",
+            "run-1",
+            require_aws_iot=True,
+        )
+
+    monkeypatch.setenv("IOT_ENDPOINT", "https://example.iot.amazonaws.com")
+    monkeypatch.setenv("IOT_ROOT_CA_PATH", "ca.pem")
+    monkeypatch.setenv("IOT_CERTIFICATE_PATH", "device.pem")
+    monkeypatch.setenv("IOT_PRIVATE_KEY_PATH", "device.key")
+    with pytest.raises(MQTTConfigurationError, match="without a URL scheme"):
+        MQTTPublisher.from_environment(
+            "SIM-DEVICE-001",
+            "run-1",
+            require_aws_iot=True,
+        )
+
+    monkeypatch.setenv("IOT_ENDPOINT", "example.iot.amazonaws.com")
+    monkeypatch.setenv("IOT_PORT", "70000")
+    with pytest.raises(MQTTConfigurationError, match="between 1 and 65535"):
+        MQTTPublisher.from_environment(
+            "SIM-DEVICE-001",
+            "run-1",
+            require_aws_iot=True,
+        )
+
+
+def test_mqtt_tls_setup_errors_do_not_expose_private_key_contents(
+    monkeypatch,
+    tmp_path,
+    caplog,
+):
+    import simulator.mqtt_publisher as mqtt_publisher
+
+    secret = "private-key-material-must-not-be-logged"
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            pass
+
+        def tls_set(self, **kwargs):
+            raise mqtt_publisher.ssl.SSLError(secret)
+
+        def tls_insecure_set(self, value):
+            raise AssertionError("TLS setup should fail first")
+
+        def reconnect_delay_set(self, **kwargs):
+            pass
+
+    monkeypatch.setattr(mqtt_publisher.mqtt, "Client", FakeClient)
+    paths = [tmp_path / "ca.pem", tmp_path / "cert.pem", tmp_path / "key.pem"]
+    for path in paths:
+        path.write_text("placeholder", encoding="utf-8")
+
+    with pytest.raises(mqtt_publisher.MQTTConfigurationError) as caught:
+        mqtt_publisher.MQTTPublisher(
+            broker="example.iot.amazonaws.com",
+            port=8883,
+            device_id="SIM-DEVICE-001",
+            run_id="run-1",
+            ca_certificate_path=paths[0],
+            certificate_path=paths[1],
+            private_key_path=paths[2],
+        )
+
+    assert secret not in str(caught.value)
+    assert secret not in caplog.text
+
+
+def test_cli_keeps_local_mqtt_and_adds_aws_iot_options():
+    from simulator.cli import build_parser
+
+    parser = build_parser()
+    local = parser.parse_args(["--mqtt", "--broker", "localhost"])
+    aws = parser.parse_args(["--aws-iot", "--client-id", "sim-client"])
+
+    assert local.mqtt is True
+    assert local.aws_iot is False
+    assert local.broker == "localhost"
+    assert aws.aws_iot is True
+    assert aws.client_id == "sim-client"
