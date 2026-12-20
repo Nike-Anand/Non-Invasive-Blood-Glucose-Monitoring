@@ -5,7 +5,7 @@ from copy import deepcopy
 import pytest
 
 from cloud.ingestion import IngestionValidationError, validate_iot_event
-from cloud.lambda_handler import handler
+from cloud.lambda_handler import WindowDeliveryConfigurationError, handler
 
 
 def valid_event():
@@ -131,7 +131,12 @@ def test_lambda_handler_reports_replay_only_after_existing_object_verification()
         "dynamodb_outcome": "created",
         "ready_windows": [],
     }
-    assert s3_client.calls == ["put_object", "get_object"]
+    assert s3_client.calls == [
+        "put_object",
+        "get_object",
+        "put_object",
+        "get_object",
+    ]
     assert dynamodb_table.put_request["ConditionExpression"] == (
         "attribute_not_exists(PK) AND attribute_not_exists(SK)"
     )
@@ -188,6 +193,32 @@ def test_lambda_handler_does_not_store_invalid_events():
             s3_client=S3Client(),
             bucket_name="test-bucket",
             dynamodb_table=object(),
+        )
+
+
+def test_handler_does_not_report_success_when_ready_window_cannot_be_queued(
+    monkeypatch,
+):
+    class S3Client:
+        def put_object(self, **kwargs):
+            return {}
+
+    class DynamoDBTable:
+        def put_item(self, **kwargs):
+            return {}
+
+    monkeypatch.delenv("WINDOW_QUEUE_URL", raising=False)
+    monkeypatch.setattr(
+        "cloud.lambda_handler.orchestrate_windows_for_reading",
+        lambda table, reading: [{"window_id": "WINDOW-test"}],
+    )
+
+    with pytest.raises(WindowDeliveryConfigurationError, match="WINDOW_QUEUE_URL"):
+        handler(
+            valid_event(),
+            s3_client=S3Client(),
+            bucket_name="test-bucket",
+            dynamodb_table=DynamoDBTable(),
         )
 
 

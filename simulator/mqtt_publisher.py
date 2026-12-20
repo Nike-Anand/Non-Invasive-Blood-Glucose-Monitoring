@@ -2,6 +2,7 @@ import json
 import logging
 import copy
 import os
+import re
 import ssl
 import threading
 import time
@@ -16,6 +17,30 @@ LOGGER = logging.getLogger(__name__)
 
 class MQTTConfigurationError(ValueError):
     """Raised when local or AWS IoT MQTT configuration is incomplete."""
+
+
+def _validate_iot_client_id(device_id, run_id, client_id):
+    if not isinstance(device_id, str) or re.fullmatch(
+        r"SIM-[A-Z0-9-]+", device_id
+    ) is None:
+        raise MQTTConfigurationError(
+            "AWS IoT device ID must match the sensor contract"
+        )
+    if not isinstance(run_id, str) or re.fullmatch(r"[A-Za-z0-9_-]+", run_id) is None:
+        raise MQTTConfigurationError("AWS IoT run ID must use letters, digits, _ or -")
+    if not isinstance(client_id, str):
+        raise MQTTConfigurationError("AWS IoT client ID must be a string")
+    prefix = f"glucose-simulator-{device_id}-"
+    suffix = client_id[len(prefix):] if client_id.startswith(prefix) else ""
+    if (
+        not suffix
+        or re.fullmatch(r"[A-Za-z0-9_-]+", suffix) is None
+        or len(client_id) > 128
+    ):
+        raise MQTTConfigurationError(
+            "AWS IoT client ID must be "
+            "glucose-simulator-<device_id>-<run_id> for that device"
+        )
 
 
 class MQTTPublisher:
@@ -60,6 +85,12 @@ class MQTTPublisher:
             not isinstance(client_id, str) or not client_id.strip()
         ):
             raise MQTTConfigurationError("MQTT client ID must be a non-empty string")
+        if all(tls_paths):
+            _validate_iot_client_id(
+                device_id,
+                run_id,
+                client_id or f"glucose-simulator-{device_id}-{run_id}",
+            )
 
         self.broker = broker
         self.port = port
@@ -162,6 +193,7 @@ class MQTTPublisher:
                 or os.environ.get("IOT_CLIENT_ID")
                 or f"glucose-simulator-{device_id}-{run_id}"
             )
+            _validate_iot_client_id(device_id, run_id, configured_client_id)
             return cls(
                 broker=endpoint,
                 port=port,

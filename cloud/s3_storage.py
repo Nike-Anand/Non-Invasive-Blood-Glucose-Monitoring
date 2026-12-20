@@ -8,6 +8,7 @@ from cloud.ingestion import IngestionValidationError, validate_iot_event
 
 
 S3_BUCKET_ENV_VAR = "S3_BUCKET_NAME"
+READING_IDENTITY_PREFIX = "reading-id-registry"
 _TIMESTAMP_PATTERN = re.compile(
     r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z"
 )
@@ -21,8 +22,25 @@ class IngestionConflictError(RuntimeError):
     """Raised when an existing S3 object has different sensor content."""
 
 
+class ReadingIdentityConflictError(IngestionConflictError):
+    """Raised when a globally registered reading ID is reused inconsistently."""
+
+    code = "READING_ID_CONFLICT"
+
+    def __init__(self, reading_id: str):
+        self.reading_id = reading_id
+        super().__init__(
+            f"Reading ID {reading_id} is already registered to different sensor content"
+        )
+
+
 class _DuplicateJsonKeyError(ValueError):
     pass
+
+
+def build_reading_identity_key(reading: Mapping[str, Any]) -> str:
+    """Build the global, timestamp-independent reading identity key."""
+    return f"{READING_IDENTITY_PREFIX}/{reading['reading_id']}.json"
 
 
 def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -108,6 +126,7 @@ def _existing_object_matches(
         json.JSONDecodeError,
         UnicodeDecodeError,
         TypeError,
+        RecursionError,
         _DuplicateJsonKeyError,
     ):
         return False
@@ -120,6 +139,35 @@ def _existing_object_matches(
         return _canonical_json(existing) == _canonical_json(dict(reading))
     except (TypeError, ValueError):
         return False
+
+
+def _claim_reading_identity(
+    s3_client: Any,
+    bucket_name: str,
+    reading: Mapping[str, Any],
+    readable_body: bytes,
+) -> str:
+    identity_key = build_reading_identity_key(reading)
+    try:
+        s3_client.put_object(
+            Bucket=bucket_name,
+            Key=identity_key,
+            Body=readable_body,
+            ContentType="application/json",
+            IfNoneMatch="*",
+        )
+    except Exception as error:
+        if not _conditional_put_failed(error):
+            raise
+        if _existing_object_matches(
+            s3_client,
+            bucket_name,
+            identity_key,
+            reading,
+        ):
+            return "replayed"
+        raise ReadingIdentityConflictError(reading["reading_id"]) from error
+    return "created"
 
 
 def persist_validated_reading(
@@ -142,7 +190,6 @@ def persist_validated_reading(
     validated_reading = validate_iot_event(reading_event)
     resolved_bucket = _resolve_bucket_name(bucket_name)
     client = s3_client if s3_client is not None else _create_s3_client()
-    object_key = build_s3_object_key(validated_reading)
     readable_body = (
         json.dumps(
             validated_reading,
@@ -154,6 +201,13 @@ def persist_validated_reading(
         + "\n"
     ).encode("utf-8")
 
+    _claim_reading_identity(
+        client,
+        resolved_bucket,
+        validated_reading,
+        readable_body,
+    )
+    object_key = build_s3_object_key(validated_reading)
     try:
         client.put_object(
             Bucket=resolved_bucket,

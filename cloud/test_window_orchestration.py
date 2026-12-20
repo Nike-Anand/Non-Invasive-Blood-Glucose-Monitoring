@@ -105,6 +105,8 @@ class FakeQueryTable:
             if self.page_size is None
             else min(start + self.page_size, len(selected))
         )
+        if "Limit" in kwargs:
+            page_end = min(page_end, start + kwargs["Limit"])
         response = {"Items": selected[start:page_end]}
         if page_end < len(selected):
             last_item = selected[page_end - 1]
@@ -199,6 +201,38 @@ def test_per_device_isolation_and_invalid_records_are_rejected():
         build_windows([invalid])
 
 
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("unexpected", "value", "unexpected DynamoDB reading attributes"),
+        ("ingestion_status", "pending", "ingestion_status"),
+        ("ingestion_status", None, "ingestion_status"),
+        ("ttl", True, "ttl must be Unix epoch seconds"),
+    ],
+)
+def test_stored_items_reject_unexpected_or_invalid_metadata(field, value, message):
+    record = stored_record(make_reading(0))
+    record[field] = value
+
+    with pytest.raises(WindowOrchestrationError, match=message):
+        build_windows([record])
+
+
+def test_stored_decimal_precision_loss_is_rejected():
+    record = stored_record(make_reading(0))
+    record["ppg_red"] = Decimal("0.1234567890123456789")
+
+    with pytest.raises(WindowOrchestrationError, match="precision loss"):
+        build_windows([record])
+
+
+def test_stored_decimal_epoch_ttl_matches_boto3_number_deserialization():
+    record = stored_record(make_reading(0))
+    record["ttl"] = Decimal("1900000000")
+
+    assert build_windows([record]) == []
+
+
 def test_late_arrival_completes_window_after_chronological_sort():
     readings = [make_reading(index) for index in range(60)]
     before_late_arrival = [
@@ -252,6 +286,33 @@ def test_query_uses_existing_partition_and_paginates_consistently():
     )
     assert "ExclusiveStartKey" not in table.requests[0]
     assert "ExclusiveStartKey" in table.requests[1]
+    assert table.requests[0]["Limit"] == 120
+
+
+def test_query_fails_closed_when_device_history_exceeds_limit():
+    records = [
+        stored_record(
+            make_reading(
+                index,
+                timestamp=(
+                    datetime(2026, 12, 20, 10, 0, tzinfo=timezone.utc)
+                    + timedelta(seconds=index)
+                ).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            )
+        )
+        for index in range(120)
+    ]
+    table = FakeQueryTable(records)
+
+    with pytest.raises(WindowOrchestrationError, match="exceeded the 119-record limit"):
+        query_readings_for_window(
+            table,
+            "SIM-DEVICE-001",
+            "2026-12-20T10:00:59.000000Z",
+        )
+
+    assert len(table.requests) == 1
+    assert table.requests[0]["Limit"] == 120
 
 
 def test_query_failures_propagate():
@@ -262,3 +323,16 @@ def test_query_failures_propagate():
         orchestrate_windows_for_reading(table, make_reading(0))
 
     assert caught.value is failure
+
+
+def test_query_response_without_items_fails_closed():
+    class MalformedQueryTable:
+        def query(self, **kwargs):
+            return {}
+
+    with pytest.raises(WindowOrchestrationError, match="missing Items"):
+        query_readings_for_window(
+            MalformedQueryTable(),
+            "SIM-DEVICE-001",
+            "2026-12-20T10:00:00.000000Z",
+        )

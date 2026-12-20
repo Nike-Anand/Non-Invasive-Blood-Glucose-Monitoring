@@ -15,8 +15,9 @@ Member 1 simulator
 
 Member 3 ingestion
   -> validated sensor record to S3
-  -> latest sensor record to DynamoDB
-  -> ML input window to Member 2 interface
+  -> operational reading to DynamoDB
+  -> completed ML input window to durable SQS queue
+  -> downstream Member 2 inference consumer
 
 Member 2
   -> ML input window without reference_glucose_mg_dl
@@ -144,9 +145,9 @@ MQTT sensor reading
   -> Lambda schema and reading_id validation
   -> S3 historical sensor record
   -> DynamoDB READING entity
-  -> add reading to a per-device ordered buffer
-  -> create a 60-reading window at configured 5-second sampling
-  -> ML window validation and inference
+  -> bounded per-device DynamoDB query and 60-reading window validation
+  -> durable SQS window delivery
+  -> downstream ML window validation and inference
   -> synthetic glucose prediction
   -> DynamoDB PREDICTION entity
   -> backend/API
@@ -160,6 +161,31 @@ MQTT sensor reading
 - Inference is triggered when a complete window first becomes available and at each subsequent configured 5-second step. Initial implementation may predict on every complete 5-second step; later scheduling remains cost-driven.
 - Member 2 owns an inference interface that accepts `ml_input.schema.json`, loads a versioned model, and returns `ml_output.schema.json`. Member 3 decides whether that interface is invoked locally, through Lambda, or through SageMaker.
 - Student-project recommendation: start with local/backend inference for simple deployment and use a packaged Lambda inference only if a small model and dependency footprint fit limits. SageMaker is deferred until local/Lambda experience demonstrates that it is needed.
+
+## Cloud window delivery boundary
+
+The ingestion Lambda queries only the triggering device's existing
+`DEVICE#<device_id>` partition and a sort-key range at most 295 seconds on each
+side of the triggering timestamp. `WINDOW_MAX_RECORDS` bounds the fully
+paginated query; the default is 119 records, matching that maximum span at the
+contract's five-second cadence. Exceeding the configured limit fails closed;
+the Lambda must not truncate the records and emit a potentially incomplete
+window.
+
+After both S3 and DynamoDB persistence and window validation succeed, each
+complete window is sent to the encrypted standard `WindowQueue`. The queue is
+the durable handoff; an asynchronous IoT Rule invocation does not deliver or
+forward a Lambda return value. Delivery is at least once: a send that succeeds
+at SQS but whose response is lost can be sent again when Lambda retries.
+Consumers must deduplicate by the deterministic `window_id` and make inference
+and subsequent writes idempotent. No inference worker or prediction
+persister is included in this phase.
+
+The queue has a dead-letter queue for consumer redrive failures. Until a
+consumer is deployed, the success queue accumulates windows and must be
+monitored and drained only by an authorized consumer. A durable queue prevents
+loss after Lambda completion, but it does not provide exactly-once processing
+or a window ledger.
 
 ## Independence rules
 

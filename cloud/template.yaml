@@ -13,6 +13,13 @@ Parameters:
     Default: 30
     AllowedValues: [1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096]
     Description: CloudWatch retention for the ingestion Lambda log group.
+  AlarmEmail:
+    Type: String
+    Default: ""
+    Description: Optional operator email address for alarm notifications.
+
+Conditions:
+  HasAlarmEmail: !Not [!Equals [!Ref AlarmEmail, ""]]
 
 Resources:
   HistoricalBucket:
@@ -84,6 +91,55 @@ Resources:
       MessageRetentionPeriod: 1209600
       SqsManagedSseEnabled: true
 
+  WindowDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+
+  WindowQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600
+      VisibilityTimeout: 60
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt WindowDeadLetterQueue.Arn
+        maxReceiveCount: 5
+
+  AlarmTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      KmsMasterKeyId: alias/aws/sns
+
+  AlarmTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref AlarmTopic
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCloudWatchAlarms
+            Effect: Allow
+            Principal:
+              Service: cloudwatch.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref AlarmTopic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnLike:
+                aws:SourceArn: !Sub "arn:${AWS::Partition}:cloudwatch:${AWS::Region}:${AWS::AccountId}:alarm:*"
+
+  AlarmEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlarmEmail
+    Properties:
+      TopicArn: !Ref AlarmTopic
+      Protocol: email
+      Endpoint: !Ref AlarmEmail
+
   IngestionLogGroup:
     Type: AWS::Logs::LogGroup
     Properties:
@@ -109,7 +165,9 @@ Resources:
                 Action:
                   - s3:PutObject
                   - s3:GetObject
-                Resource: !Sub "${HistoricalBucket.Arn}/sensor-history/*"
+                Resource:
+                  - !Sub "${HistoricalBucket.Arn}/sensor-history/*"
+                  - !Sub "${HistoricalBucket.Arn}/reading-id-registry/*"
               - Effect: Allow
                 Action:
                   - dynamodb:PutItem
@@ -126,6 +184,9 @@ Resources:
               - Effect: Allow
                 Action: sqs:SendMessage
                 Resource: !GetAtt LambdaFailureQueue.Arn
+              - Effect: Allow
+                Action: sqs:SendMessage
+                Resource: !GetAtt WindowQueue.Arn
 
   IoTRuleFailureRole:
     Type: AWS::IAM::Role
@@ -161,6 +222,8 @@ Resources:
         Variables:
           S3_BUCKET_NAME: !Ref HistoricalBucket
           DYNAMODB_TABLE_NAME: !Ref OperationalTable
+          WINDOW_QUEUE_URL: !Ref WindowQueue
+          WINDOW_MAX_RECORDS: "119"
       LoggingConfig:
         LogFormat: JSON
         ApplicationLogLevel: INFO
@@ -193,10 +256,10 @@ Resources:
         Statement:
           - Effect: Allow
             Action: iot:Connect
-            Resource: !Sub "arn:${AWS::Partition}:iot:${AWS::Region}:${AWS::AccountId}:client/glucose-simulator-*"
+            Resource: !Sub "arn:${AWS::Partition}:iot:${AWS::Region}:${AWS::AccountId}:client/glucose-simulator-${!iot:Connection.Thing.ThingName}-*"
           - Effect: Allow
             Action: iot:Publish
-            Resource: !Sub "arn:${AWS::Partition}:iot:${AWS::Region}:${AWS::AccountId}:topic/glucose/simulator/*/readings"
+            Resource: !Sub "arn:${AWS::Partition}:iot:${AWS::Region}:${AWS::AccountId}:topic/glucose/simulator/${!iot:Connection.Thing.ThingName}/readings"
 
   IoTRule:
     Type: AWS::IoT::TopicRule
@@ -238,6 +301,26 @@ Resources:
       Threshold: 1
       ComparisonOperator: GreaterThanOrEqualToThreshold
       TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmTopic
+
+  LambdaThrottlesAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Ingestion Lambda is being throttled.
+      Namespace: AWS/Lambda
+      MetricName: Throttles
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref IngestionFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmTopic
 
   LambdaFailureQueueAlarm:
     Type: AWS::CloudWatch::Alarm
@@ -254,6 +337,8 @@ Resources:
       Threshold: 0
       ComparisonOperator: GreaterThanThreshold
       TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmTopic
 
   IoTRuleFailureQueueAlarm:
     Type: AWS::CloudWatch::Alarm
@@ -268,8 +353,64 @@ Resources:
       Period: 300
       EvaluationPeriods: 1
       Threshold: 0
-      ComparisonOperator: GreaterThan
+      ComparisonOperator: GreaterThanThreshold
       TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmTopic
+
+  WindowQueueDepthAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Completed windows are awaiting a downstream consumer.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt WindowQueue.QueueName
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 100
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmTopic
+
+  WindowQueueAgeAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: A completed window has waited too long for consumption.
+      Namespace: AWS/SQS
+      MetricName: ApproximateAgeOfOldestMessage
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt WindowQueue.QueueName
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 900
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmTopic
+
+  WindowDeadLetterQueueAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Window delivery messages reached the dead-letter queue.
+      Namespace: AWS/SQS
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt WindowDeadLetterQueue.QueueName
+      Statistic: Maximum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlarmTopic
 
 Outputs:
   IoTDataEndpoint:
@@ -288,3 +429,9 @@ Outputs:
     Value: !Ref LambdaFailureQueue
   IoTRuleFailureQueueUrl:
     Value: !Ref IoTRuleFailureQueue
+  WindowQueueUrl:
+    Value: !Ref WindowQueue
+  WindowDeadLetterQueueUrl:
+    Value: !Ref WindowDeadLetterQueue
+  AlarmTopicArn:
+    Value: !Ref AlarmTopic

@@ -1,7 +1,8 @@
 import hashlib
 import json
+import os
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -25,7 +26,13 @@ _ML_INPUT_VALIDATOR = Draft202012Validator(
 WINDOW_SIZE = 60
 SAMPLE_INTERVAL_SECONDS = 5
 WINDOW_CONTEXT_SECONDS = (WINDOW_SIZE - 1) * SAMPLE_INTERVAL_SECONDS
+DEFAULT_QUERY_MAX_RECORDS = 119
+MIN_QUERY_MAX_RECORDS = WINDOW_SIZE
+MAX_QUERY_MAX_RECORDS = 1000
 _SENSOR_FIELDS = tuple(_SENSOR_SCHEMA["properties"])
+_ALLOWED_STORED_FIELDS = frozenset(
+    (*_SENSOR_FIELDS, "PK", "SK", "ttl", "ingestion_status")
+)
 _FEATURE_FIELDS = tuple(
     _ML_INPUT_SCHEMA["properties"]["features"]["items"]["required"]
 )
@@ -41,13 +48,45 @@ class ReadingConflictError(WindowOrchestrationError):
 
 def _json_number(value: Any) -> Any:
     if isinstance(value, Decimal):
-        return float(value)
+        try:
+            converted = float(value)
+            round_trip = Decimal(str(converted))
+        except (InvalidOperation, OverflowError, ValueError) as error:
+            raise WindowOrchestrationError(
+                "stored numeric value cannot be represented safely"
+            ) from error
+        if not round_trip.is_finite() or round_trip != value:
+            raise WindowOrchestrationError(
+                "stored numeric value cannot be represented without precision loss"
+            )
+        return converted
     return value
 
 
 def _validate_stored_reading(record: Mapping[str, Any]) -> dict[str, Any]:
     if not isinstance(record, Mapping):
         raise WindowOrchestrationError("DynamoDB reading must be an object")
+    extra_fields = set(record) - _ALLOWED_STORED_FIELDS
+    if extra_fields:
+        raise WindowOrchestrationError(
+            f"unexpected DynamoDB reading attributes: {sorted(extra_fields)}"
+        )
+    ttl = record.get("ttl")
+    if isinstance(ttl, Decimal) and not ttl.is_finite():
+        raise WindowOrchestrationError(
+            "DynamoDB ttl must be Unix epoch seconds"
+        )
+    if (
+        isinstance(ttl, bool)
+        or not isinstance(ttl, (int, Decimal))
+        or ttl < 0
+        or ttl != int(ttl)
+    ):
+        raise WindowOrchestrationError("DynamoDB ttl must be Unix epoch seconds")
+    if record.get("ingestion_status") != "stored":
+        raise WindowOrchestrationError(
+            "DynamoDB ingestion_status must be 'stored'"
+        )
 
     sensor_payload = {
         field: _json_number(record[field])
@@ -214,8 +253,30 @@ def query_readings_for_window(
     dynamodb_table: Any,
     device_id: str,
     center_timestamp: str,
+    *,
+    max_records: int | None = None,
 ) -> list[dict[str, Any]]:
     """Query this device's stored readings in the maximum window time span."""
+    if max_records is None:
+        configured_limit = os.environ.get(
+            "WINDOW_MAX_RECORDS",
+            str(DEFAULT_QUERY_MAX_RECORDS),
+        )
+        try:
+            max_records = int(configured_limit)
+        except (TypeError, ValueError) as error:
+            raise WindowOrchestrationError(
+                "WINDOW_MAX_RECORDS must be an integer"
+            ) from error
+    if (
+        not isinstance(max_records, int)
+        or isinstance(max_records, bool)
+        or not MIN_QUERY_MAX_RECORDS <= max_records <= MAX_QUERY_MAX_RECORDS
+    ):
+        raise WindowOrchestrationError(
+            f"query limit must be between {MIN_QUERY_MAX_RECORDS} "
+            f"and {MAX_QUERY_MAX_RECORDS}"
+        )
     center = _parse_canonical_timestamp(center_timestamp)
     start = _format_canonical_timestamp(
         center - timedelta(seconds=WINDOW_CONTEXT_SECONDS)
@@ -238,8 +299,26 @@ def query_readings_for_window(
     }
     records = []
     while True:
+        query["Limit"] = min(max_records - len(records) + 1, 1000)
         response = dynamodb_table.query(**query)
-        records.extend(response.get("Items", []))
+        if not isinstance(response, Mapping):
+            raise WindowOrchestrationError(
+                "DynamoDB query response must be an object"
+            )
+        if "Items" not in response:
+            raise WindowOrchestrationError(
+                "DynamoDB query response is missing Items"
+            )
+        items = response["Items"]
+        if not isinstance(items, list):
+            raise WindowOrchestrationError(
+                "DynamoDB query Items must be a list"
+            )
+        records.extend(items)
+        if len(records) > max_records:
+            raise WindowOrchestrationError(
+                f"DynamoDB query exceeded the {max_records}-record limit"
+            )
         last_key = response.get("LastEvaluatedKey")
         if not last_key:
             return records

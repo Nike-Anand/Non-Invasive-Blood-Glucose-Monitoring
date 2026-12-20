@@ -1,13 +1,17 @@
 import io
 import json
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
 from cloud.ingestion import IngestionValidationError, validate_iot_event
 from cloud.s3_storage import (
     IngestionConflictError,
+    ReadingIdentityConflictError,
     S3ConfigurationError,
     build_s3_object_key,
+    build_reading_identity_key,
     persist_validated_reading,
 )
 
@@ -46,31 +50,51 @@ class FakeS3Client:
         self.get_requests = []
         self.successful_puts = 0
         self.fail_before_write = None
+        self.fail_before_write_key = None
         self.fail_after_write = False
+        self.fail_after_write_key = None
         self.get_object_failure = None
+        self._lock = threading.Lock()
 
     def put_object(self, **kwargs):
-        self.put_requests.append(kwargs)
-        key = (kwargs["Bucket"], kwargs["Key"])
-        if self.fail_before_write is not None:
-            error = self.fail_before_write
-            self.fail_before_write = None
-            raise error
-        if key in self.objects:
-            raise FakeS3Error()
+        with self._lock:
+            self.put_requests.append(kwargs)
+            key = (kwargs["Bucket"], kwargs["Key"])
+            should_fail_before = self.fail_before_write is not None and (
+                self.fail_before_write_key is None
+                or kwargs["Key"] == self.fail_before_write_key
+            )
+            if should_fail_before:
+                error = self.fail_before_write
+                self.fail_before_write = None
+                raise error
+            if key in self.objects:
+                raise FakeS3Error()
 
-        self.objects[key] = kwargs["Body"]
-        self.successful_puts += 1
-        if self.fail_after_write:
-            self.fail_after_write = False
-            raise TimeoutError("simulated lost S3 response")
+            self.objects[key] = kwargs["Body"]
+            self.successful_puts += 1
+            should_fail_after = self.fail_after_write and (
+                self.fail_after_write_key is None
+                or kwargs["Key"] == self.fail_after_write_key
+            )
+            if should_fail_after:
+                self.fail_after_write = False
+                raise TimeoutError("simulated lost S3 response")
         return {"ETag": '"test-etag"'}
 
     def get_object(self, *, Bucket, Key):
-        self.get_requests.append({"Bucket": Bucket, "Key": Key})
-        if self.get_object_failure is not None:
-            raise self.get_object_failure
-        return {"Body": io.BytesIO(self.objects[(Bucket, Key)])}
+        with self._lock:
+            self.get_requests.append({"Bucket": Bucket, "Key": Key})
+            if self.get_object_failure is not None:
+                raise self.get_object_failure
+            return {"Body": io.BytesIO(self.objects[(Bucket, Key)])}
+
+    def history_objects(self):
+        return {
+            key: body
+            for key, body in self.objects.items()
+            if key[1].startswith("sensor-history/")
+        }
 
 
 def reading(timestamp="2026-12-18T10:30:00Z"):
@@ -104,7 +128,11 @@ def test_writes_original_sensor_payload_as_readable_json():
         bucket_name="test-bucket",
     )
 
-    request = client.put_requests[0]
+    request = next(
+        request
+        for request in client.put_requests
+        if request["Key"].startswith("sensor-history/")
+    )
     body = request["Body"].decode("utf-8")
     assert outcome == "created"
     assert request["Bucket"] == "test-bucket"
@@ -133,7 +161,7 @@ def test_invalid_direct_storage_call_never_invokes_s3():
     assert client.get_requests == []
 
 
-def test_first_write_creates_one_object():
+def test_first_write_creates_identity_and_history_objects():
     client = FakeS3Client()
     sensor_reading = reading()
 
@@ -142,8 +170,13 @@ def test_first_write_creates_one_object():
         s3_client=client,
         bucket_name="test-bucket",
     ) == "created"
-    assert len(client.objects) == 1
-    assert client.successful_puts == 1
+    assert len(client.history_objects()) == 1
+    assert len(client.objects) == 2
+    assert client.successful_puts == 2
+    assert all(
+        request["IfNoneMatch"] == "*"
+        for request in client.put_requests
+    )
 
 
 def test_identical_replay_does_not_create_another_object():
@@ -153,9 +186,10 @@ def test_identical_replay_does_not_create_another_object():
 
     assert persist_validated_reading(sensor_reading, **kwargs) == "created"
     assert persist_validated_reading(sensor_reading, **kwargs) == "replayed"
-    assert len(client.put_requests) == 2
-    assert client.successful_puts == 1
-    assert len(client.objects) == 1
+    assert len(client.put_requests) == 4
+    assert client.successful_puts == 2
+    assert len(client.history_objects()) == 1
+    assert len(client.objects) == 2
 
 
 def test_conflicting_duplicate_raises_without_overwriting():
@@ -167,13 +201,42 @@ def test_conflicting_duplicate_raises_without_overwriting():
     kwargs = {"s3_client": client, "bucket_name": "test-bucket"}
 
     persist_validated_reading(original, **kwargs)
-    original_object = next(iter(client.objects.values()))
+    original_objects = dict(client.objects)
 
-    with pytest.raises(IngestionConflictError, match="different sensor content"):
+    with pytest.raises(ReadingIdentityConflictError, match="already registered"):
         persist_validated_reading(conflict, **kwargs)
 
-    assert client.successful_puts == 1
-    assert next(iter(client.objects.values())) == original_object
+    assert client.successful_puts == 2
+    assert client.objects == original_objects
+
+
+@pytest.mark.parametrize(
+    "conflicting_event",
+    [
+        valid_event("2026-12-18T10:30:05Z"),
+        {
+            **valid_event(),
+            "device_id": "SIM-DEVICE-002",
+            "topic": "glucose/simulator/SIM-DEVICE-002/readings",
+        },
+    ],
+)
+def test_global_reading_id_conflicts_are_detected_before_history_write(
+    conflicting_event,
+):
+    client = FakeS3Client()
+    original = reading()
+    conflict = validate_iot_event(conflicting_event)
+    kwargs = {"s3_client": client, "bucket_name": "test-bucket"}
+    persist_validated_reading(original, **kwargs)
+    history_before = dict(client.history_objects())
+
+    with pytest.raises(ReadingIdentityConflictError) as caught:
+        persist_validated_reading(conflict, **kwargs)
+
+    assert caught.value.code == "READING_ID_CONFLICT"
+    assert caught.value.reading_id == original["reading_id"]
+    assert client.history_objects() == history_before
 
 
 def test_conditional_request_conflict_propagates_without_reading_or_success():
@@ -237,7 +300,7 @@ def test_get_object_permission_and_transient_failures_propagate(failure):
         )
 
     assert caught.value is failure
-    assert client.successful_puts == 1
+    assert client.successful_puts == 2
 
 
 def test_malformed_existing_json_is_an_ingestion_conflict():
@@ -289,18 +352,56 @@ def test_transient_s3_failure_propagates_unchanged():
     assert client.successful_puts == 0
 
 
-def test_retry_after_uncertain_write_verifies_existing_object():
+def test_retry_after_uncertain_history_write_verifies_existing_object():
     client = FakeS3Client()
     client.fail_after_write = True
     sensor_reading = reading()
+    client.fail_after_write_key = build_s3_object_key(sensor_reading)
     kwargs = {"s3_client": client, "bucket_name": "test-bucket"}
 
     with pytest.raises(TimeoutError, match="lost S3 response"):
         persist_validated_reading(sensor_reading, **kwargs)
 
     assert persist_validated_reading(sensor_reading, **kwargs) == "replayed"
-    assert client.successful_puts == 1
-    assert len(client.objects) == 1
+    assert client.successful_puts == 2
+    assert len(client.history_objects()) == 1
+
+
+def test_failure_after_identity_reservation_is_retryable():
+    client = FakeS3Client()
+    sensor_reading = reading()
+    client.fail_after_write = True
+    client.fail_after_write_key = build_reading_identity_key(sensor_reading)
+    kwargs = {"s3_client": client, "bucket_name": "test-bucket"}
+
+    with pytest.raises(TimeoutError, match="lost S3 response"):
+        persist_validated_reading(sensor_reading, **kwargs)
+
+    assert len(client.history_objects()) == 0
+    assert persist_validated_reading(sensor_reading, **kwargs) == "created"
+    assert len(client.history_objects()) == 1
+    assert client.successful_puts == 2
+
+
+def test_concurrent_conflicting_reading_id_claim_has_one_winner():
+    client = FakeS3Client()
+    events = (valid_event(), valid_event("2026-12-18T10:30:05Z"))
+
+    def persist(event):
+        try:
+            return persist_validated_reading(
+                validate_iot_event(event),
+                s3_client=client,
+                bucket_name="test-bucket",
+            )
+        except ReadingIdentityConflictError:
+            return "conflict"
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        results = list(executor.map(persist, events))
+
+    assert sorted(results) == ["conflict", "created"]
+    assert len(client.history_objects()) == 1
 
 
 def test_missing_bucket_configuration_fails_before_s3_call(monkeypatch):

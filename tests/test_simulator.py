@@ -500,13 +500,15 @@ def test_aws_iot_environment_configures_verified_mutual_tls(monkeypatch, tmp_pat
     publisher = mqtt_publisher.MQTTPublisher.from_environment(
         "SIM-DEVICE-001",
         "run-1",
-        client_id="test-client",
+        client_id="glucose-simulator-SIM-DEVICE-001-run-1",
         require_aws_iot=True,
     )
 
     assert publisher.broker == "example-ats.iot.ap-south-1.amazonaws.com"
     assert publisher.port == 8883
-    assert publisher.client.init_kwargs["client_id"] == "test-client"
+    assert publisher.client.init_kwargs["client_id"] == (
+        "glucose-simulator-SIM-DEVICE-001-run-1"
+    )
     assert publisher.client.tls_kwargs["ca_certs"] == str(
         certificate_paths["IOT_ROOT_CA_PATH"]
     )
@@ -518,6 +520,77 @@ def test_aws_iot_environment_configures_verified_mutual_tls(monkeypatch, tmp_pat
     )
     assert publisher.client.tls_kwargs["cert_reqs"] == mqtt_publisher.ssl.CERT_REQUIRED
     assert publisher.client.insecure is False
+
+
+@pytest.mark.parametrize(
+    "client_id",
+    [
+        "other-device-run-1",
+        "glucose-simulator-SIM-DEVICE-002-run-1",
+        "glucose-simulator-SIM-DEVICE-001-",
+        "glucose-simulator-SIM-DEVICE-001-run with space",
+        "glucose-simulator-SIM-DEVICE-001-" + ("x" * 110),
+    ],
+)
+def test_aws_iot_client_id_must_be_scoped_to_its_device(
+    monkeypatch,
+    tmp_path,
+    client_id,
+):
+    import simulator.mqtt_publisher as mqtt_publisher
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            pass
+
+        def tls_set(self, **kwargs):
+            pass
+
+        def tls_insecure_set(self, value):
+            pass
+
+        def reconnect_delay_set(self, **kwargs):
+            pass
+
+    monkeypatch.setattr(mqtt_publisher.mqtt, "Client", FakeClient)
+    paths = {
+        "IOT_ROOT_CA_PATH": tmp_path / "ca.pem",
+        "IOT_CERTIFICATE_PATH": tmp_path / "device.pem",
+        "IOT_PRIVATE_KEY_PATH": tmp_path / "device.key",
+    }
+    for path in paths.values():
+        path.write_text("test-only placeholder", encoding="utf-8")
+    monkeypatch.setenv("IOT_ENDPOINT", "example-ats.iot.amazonaws.com")
+    for name, path in paths.items():
+        monkeypatch.setenv(name, str(path))
+
+    with pytest.raises(mqtt_publisher.MQTTConfigurationError, match="client ID"):
+        mqtt_publisher.MQTTPublisher.from_environment(
+            "SIM-DEVICE-001",
+            "run-1",
+            client_id=client_id,
+            require_aws_iot=True,
+        )
+
+
+@pytest.mark.parametrize("run_id", [None, "", "run with space"])
+def test_aws_iot_rejects_invalid_run_ids(monkeypatch, run_id):
+    from simulator.mqtt_publisher import (
+        MQTTConfigurationError,
+        MQTTPublisher,
+    )
+
+    monkeypatch.setenv("IOT_ENDPOINT", "example-ats.iot.amazonaws.com")
+    monkeypatch.setenv("IOT_ROOT_CA_PATH", "ca.pem")
+    monkeypatch.setenv("IOT_CERTIFICATE_PATH", "device.pem")
+    monkeypatch.setenv("IOT_PRIVATE_KEY_PATH", "device.key")
+
+    with pytest.raises(MQTTConfigurationError, match="run ID"):
+        MQTTPublisher.from_environment(
+            "SIM-DEVICE-001",
+            run_id,
+            require_aws_iot=True,
+        )
 
 
 def test_aws_iot_configuration_rejects_missing_or_invalid_values(monkeypatch):

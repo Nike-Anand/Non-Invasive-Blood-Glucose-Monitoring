@@ -129,6 +129,20 @@ class FakeS3Client:
         return {"Body": io.BytesIO(self.objects[(Bucket, Key)])}
 
 
+class FakeSQSClient:
+    def __init__(self):
+        self.messages = []
+        self.fail_after_send = None
+
+    def send_message(self, **kwargs):
+        self.messages.append(copy.deepcopy(kwargs))
+        if self.fail_after_send is not None:
+            error = self.fail_after_send
+            self.fail_after_send = None
+            raise error
+        return {"MessageId": f"message-{len(self.messages)}"}
+
+
 def test_builds_contract_keys_and_persists_sensor_fields_with_ttl(monkeypatch):
     monkeypatch.setenv("DYNAMODB_TABLE_NAME", "test-table")
     table = FakeDynamoDBTable()
@@ -306,9 +320,9 @@ def test_handler_retries_after_s3_success_and_dynamodb_failure():
             table_name="test-table",
         )
 
-    assert s3_client.successful_puts == 1
+    assert s3_client.successful_puts == 2
     assert dynamodb_table.successful_puts == 0
-    assert calls == ["s3.put", "dynamodb.put"]
+    assert calls == ["s3.put", "s3.put", "dynamodb.put"]
 
     result = handler(
         valid_event(),
@@ -327,13 +341,16 @@ def test_handler_retries_after_s3_success_and_dynamodb_failure():
     }
     assert calls == [
         "s3.put",
+        "s3.put",
         "dynamodb.put",
+        "s3.put",
+        "s3.get",
         "s3.put",
         "s3.get",
         "dynamodb.put",
         "dynamodb.query",
     ]
-    assert s3_client.successful_puts == 1
+    assert s3_client.successful_puts == 2
     assert dynamodb_table.successful_puts == 1
 
 
@@ -368,14 +385,17 @@ def test_handler_replays_dynamodb_after_write_commits_but_response_fails():
     assert result["ready_windows"] == []
     assert calls == [
         "s3.put",
+        "s3.put",
         "dynamodb.put",
+        "s3.put",
+        "s3.get",
         "s3.put",
         "s3.get",
         "dynamodb.put",
         "dynamodb.get",
         "dynamodb.query",
     ]
-    assert s3_client.successful_puts == 1
+    assert s3_client.successful_puts == 2
     assert dynamodb_table.successful_puts == 1
 
 
@@ -408,8 +428,12 @@ def test_equivalent_timestamp_forms_share_s3_body_and_dynamodb_sort_key():
     assert second_result["dynamodb_outcome"] == "replayed"
     assert first_result["ready_windows"] == []
     assert second_result["ready_windows"] == []
-    assert len(s3_client.objects) == 1
-    object_key, body = next(iter(s3_client.objects.items()))
+    history_object = next(
+        (key, body)
+        for key, body in s3_client.objects.items()
+        if key[1].startswith("sensor-history/")
+    )
+    object_key, body = history_object
     assert "/2026-12-18T10:30:00.000000Z/" in object_key[1]
     assert json.loads(body)["timestamp"] == "2026-12-18T10:30:00.000000Z"
     stored_item = next(iter(dynamodb_table.items.values()))
@@ -425,6 +449,7 @@ def test_handler_returns_window_after_the_sixtieth_persisted_reading():
     calls = []
     s3_client = FakeS3Client(calls)
     dynamodb_table = FakeDynamoDBTable(calls)
+    sqs_client = FakeSQSClient()
     first_timestamp = datetime(2026, 12, 18, 10, 30, tzinfo=timezone.utc)
     events = []
 
@@ -450,6 +475,8 @@ def test_handler_returns_window_after_the_sixtieth_persisted_reading():
         bucket_name="test-bucket",
         dynamodb_table=dynamodb_table,
         table_name="test-table",
+        sqs_client=sqs_client,
+        window_queue_url="https://sqs.example/window-queue",
     )
 
     assert len(result["ready_windows"]) == 1
@@ -460,3 +487,56 @@ def test_handler_returns_window_after_the_sixtieth_persisted_reading():
     assert ready_window["window_start"] == "2026-12-18T10:30:00.000000Z"
     assert ready_window["window_end"] == "2026-12-18T10:34:55.000000Z"
     assert dynamodb_table.successful_puts == 60
+    assert len(sqs_client.messages) == 1
+    assert sqs_client.messages[0]["QueueUrl"] == (
+        "https://sqs.example/window-queue"
+    )
+    assert json.loads(sqs_client.messages[0]["MessageBody"]) == ready_window
+
+
+def test_window_delivery_failure_propagates_and_retry_resends_same_logical_window():
+    calls = []
+    s3_client = FakeS3Client(calls)
+    dynamodb_table = FakeDynamoDBTable(calls)
+    sqs_client = FakeSQSClient()
+    first_timestamp = datetime(2026, 12, 18, 10, 30, tzinfo=timezone.utc)
+    events = []
+
+    for index in range(60):
+        event = valid_event()
+        event["reading_id"] = (
+            f"READING-SIM-DEVICE-001-20261218T103000Z-{index + 1:06d}"
+        )
+        event["timestamp"] = (
+            first_timestamp + timedelta(seconds=index * 5)
+        ).strftime("%Y-%m-%dT%H:%M:%SZ")
+        events.append(event)
+        if index < 59:
+            persist_validated_reading(
+                validate_iot_event(event),
+                dynamodb_table=dynamodb_table,
+                now_epoch=100,
+            )
+
+    sqs_client.fail_after_send = TimeoutError("SQS acknowledgement lost")
+    handler_kwargs = {
+        "s3_client": s3_client,
+        "bucket_name": "test-bucket",
+        "dynamodb_table": dynamodb_table,
+        "table_name": "test-table",
+        "sqs_client": sqs_client,
+        "window_queue_url": "https://sqs.example/window-queue",
+    }
+
+    with pytest.raises(TimeoutError, match="acknowledgement lost"):
+        handler(events[-1], **handler_kwargs)
+
+    result = handler(events[-1], **handler_kwargs)
+
+    assert result["status"] == "persisted"
+    assert result["dynamodb_outcome"] == "replayed"
+    assert len(sqs_client.messages) == 2
+    first_message = json.loads(sqs_client.messages[0]["MessageBody"])
+    second_message = json.loads(sqs_client.messages[1]["MessageBody"])
+    assert first_message["window_id"] == second_message["window_id"]
+    assert first_message == second_message
