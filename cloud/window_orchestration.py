@@ -146,12 +146,7 @@ def _make_window(
     readings: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any]:
     reading_ids = [reading["reading_id"] for reading in readings]
-    identity = json.dumps(
-        [device_id, reading_ids],
-        separators=(",", ":"),
-        ensure_ascii=True,
-    ).encode("utf-8")
-    window_id = f"WINDOW-{device_id}-{hashlib.sha256(identity).hexdigest()}"
+    window_id = window_id_for_readings(device_id, reading_ids)
     window = {
         "window_id": window_id,
         "device_id": device_id,
@@ -177,13 +172,46 @@ def _make_window(
     return window
 
 
+def window_id_for_readings(
+    device_id: str,
+    reading_ids: Sequence[str],
+) -> str:
+    if not isinstance(device_id, str) or not device_id:
+        raise WindowOrchestrationError("window device ID is invalid")
+    if (
+        not isinstance(reading_ids, Sequence)
+        or isinstance(reading_ids, (str, bytes))
+        or len(reading_ids) != WINDOW_SIZE
+        or len(set(reading_ids)) != WINDOW_SIZE
+    ):
+        raise WindowOrchestrationError(
+            "window must contain exactly 60 unique reading IDs"
+        )
+    identity = json.dumps(
+        [device_id, reading_ids],
+        separators=(",", ":"),
+        ensure_ascii=True,
+    ).encode("utf-8")
+    return f"WINDOW-{device_id}-{hashlib.sha256(identity).hexdigest()}"
+
+
 def build_windows(
     records: Sequence[Mapping[str, Any]],
     *,
     device_id: str | None = None,
     containing_reading_id: str | None = None,
+    trigger_timestamp: str | None = None,
 ) -> list[dict[str, Any]]:
     """Build every complete rolling window present in stored reading records."""
+    trigger_time = None
+    if trigger_timestamp is not None:
+        try:
+            trigger_time = _parse_canonical_timestamp(trigger_timestamp)
+        except (TypeError, ValueError) as error:
+            raise WindowOrchestrationError(
+                "trigger timestamp must use canonical UTC microsecond format"
+            ) from error
+
     unique_readings: dict[str, dict[str, Any]] = {}
     for record in records:
         reading = _validate_stored_reading(record)
@@ -237,6 +265,11 @@ def build_windows(
         ):
             continue
         candidate_timestamps = timestamps[start:end]
+        if (
+            trigger_time is not None
+            and candidate_timestamps[-1] > trigger_time
+        ):
+            continue
         if any(
             current - previous != timedelta(seconds=SAMPLE_INTERVAL_SECONDS)
             for previous, current in zip(
@@ -348,4 +381,5 @@ def orchestrate_windows_for_reading(
         records,
         device_id=trigger["device_id"],
         containing_reading_id=trigger["reading_id"],
+        trigger_timestamp=trigger["timestamp"],
     )

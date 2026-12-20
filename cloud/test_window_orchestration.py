@@ -147,6 +147,74 @@ def test_uses_one_reading_stride_for_rolling_windows():
     assert windows[0]["window_id"] != windows[1]["window_id"]
 
 
+def test_trigger_cannot_emit_window_ending_after_trigger_timestamp():
+    readings = [make_reading(index) for index in range(61)]
+    records = [stored_record(reading) for reading in readings]
+    trigger = readings[30]
+
+    windows = build_windows(
+        records,
+        device_id=trigger["device_id"],
+        containing_reading_id=trigger["reading_id"],
+        trigger_timestamp=trigger["timestamp"],
+    )
+
+    assert windows == []
+
+
+def test_trigger_accepts_window_ending_exactly_at_trigger_timestamp():
+    readings = [make_reading(index) for index in range(61)]
+    records = [stored_record(reading) for reading in readings]
+    trigger = readings[60]
+
+    windows = build_windows(
+        records,
+        device_id=trigger["device_id"],
+        containing_reading_id=trigger["reading_id"],
+        trigger_timestamp=trigger["timestamp"],
+    )
+
+    assert len(windows) == 1
+    assert windows[0]["window_end"] == trigger["timestamp"]
+
+
+def test_delayed_event_emits_only_windows_ending_at_or_before_trigger():
+    readings = [make_reading(index) for index in range(62)]
+    records = [stored_record(reading) for reading in readings]
+    trigger = readings[59]
+
+    windows = build_windows(
+        records,
+        device_id=trigger["device_id"],
+        containing_reading_id=trigger["reading_id"],
+        trigger_timestamp=trigger["timestamp"],
+    )
+
+    assert len(windows) == 1
+    assert windows[0]["window_end"] == trigger["timestamp"]
+    assert all(
+        datetime.fromisoformat(window["window_end"].replace("Z", "+00:00"))
+        <= datetime.fromisoformat(trigger["timestamp"].replace("Z", "+00:00"))
+        for window in windows
+    )
+
+
+def test_triggered_window_retries_are_deterministic():
+    readings = [make_reading(index) for index in range(61)]
+    records = [stored_record(reading) for reading in readings]
+    trigger = readings[60]
+    kwargs = {
+        "device_id": trigger["device_id"],
+        "containing_reading_id": trigger["reading_id"],
+        "trigger_timestamp": trigger["timestamp"],
+    }
+
+    first = build_windows(records, **kwargs)
+    retried = build_windows(copy.deepcopy(records), **kwargs)
+
+    assert first == retried
+
+
 def test_incomplete_or_gapped_readings_do_not_produce_padded_windows():
     incomplete = [
         stored_record(make_reading(index))

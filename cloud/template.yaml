@@ -191,6 +191,53 @@ Resources:
                 Action: sqs:SendMessage
                 Resource: !GetAtt WindowQueue.Arn
 
+  InferenceWorkerPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Read persisted windows and idempotently store their predictions.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - sqs:ReceiveMessage
+              - sqs:DeleteMessage
+            Resource: !GetAtt WindowQueue.Arn
+          - Effect: Allow
+            Action:
+              - dynamodb:GetItem
+              - dynamodb:Query
+              - dynamodb:PutItem
+              - dynamodb:UpdateItem
+            Resource: !GetAtt OperationalTable.Arn
+            Condition:
+              ForAllValues:StringLike:
+                dynamodb:LeadingKeys:
+                  - "DEVICE#SIM-*"
+
+  BackendReadPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Read operational data and published model evaluation artifacts.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - dynamodb:GetItem
+              - dynamodb:Query
+            Resource: !GetAtt OperationalTable.Arn
+            Condition:
+              ForAllValues:StringLike:
+                dynamodb:LeadingKeys:
+                  - "DEVICE#SIM-*"
+                  - "HEALTH#CHECK"
+          - Effect: Allow
+            Action: s3:GetObject
+            Resource:
+              - !Sub "${HistoricalBucket.Arn}/evaluation/*"
+              - !Sub "${HistoricalBucket.Arn}/models/*"
+
   IoTRuleFailureRole:
     Type: AWS::IAM::Role
     Properties:
@@ -493,5 +540,11 @@ Outputs:
     Value: !Ref WindowQueue
   WindowDeadLetterQueueUrl:
     Value: !Ref WindowDeadLetterQueue
+  InferenceWorkerPolicyArn:
+    Description: Attach to the external inference worker's execution role.
+    Value: !Ref InferenceWorkerPolicy
+  BackendReadPolicyArn:
+    Description: Attach to the cloud-backed API's execution role.
+    Value: !Ref BackendReadPolicy
   AlarmTopicArn:
     Value: !Ref AlarmTopic

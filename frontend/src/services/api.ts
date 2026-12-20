@@ -214,18 +214,23 @@ export function parsePrediction(value: unknown): Prediction {
   if (!/^v\d+\.\d+\.\d+$/.test(modelVersion)) {
     throw new Error('model_version does not match the expected version format')
   }
+  const estimate = value.estimated_glucose_mg_dl
+  let parsedEstimate: number | null
+  if (value.prediction_status === 'error') {
+    if (estimate !== null) {
+      throw new Error('Error predictions must not include a glucose estimate')
+    }
+    parsedEstimate = null
+  } else {
+    parsedEstimate = requireNumber(estimate, 'estimated_glucose_mg_dl', 40, 400)
+  }
 
   return {
     prediction_id: requireString(value.prediction_id, 'prediction_id'),
     timestamp: requireUtcTimestamp(value.timestamp, 'timestamp'),
     window_id: requireString(value.window_id, 'window_id'),
     reading_ids: readingIds,
-    estimated_glucose_mg_dl: requireNumber(
-      value.estimated_glucose_mg_dl,
-      'estimated_glucose_mg_dl',
-      40,
-      400,
-    ),
+    estimated_glucose_mg_dl: parsedEstimate,
     model_version: modelVersion,
     input_quality: requireInteger(value.input_quality, 'input_quality', 0, 100),
     prediction_status: value.prediction_status,
@@ -284,14 +289,14 @@ function parseHealth(value: unknown): HealthResponse {
       'ml_inference_connected',
       'synthetic_data_indicator',
     ]) ||
-    value.status !== 'ok' ||
+    (value.status !== 'ok' && value.status !== 'degraded') ||
     typeof value.aws_connected !== 'boolean' ||
     typeof value.ml_inference_connected !== 'boolean'
   ) {
     throw new Error('Health response does not match the API contract')
   }
   return {
-    status: 'ok',
+    status: value.status,
     aws_connected: value.aws_connected,
     ml_inference_connected: value.ml_inference_connected,
     synthetic_data_indicator: requireIndicator(

@@ -17,15 +17,16 @@ Member 3 ingestion
   -> validated sensor record to S3
   -> operational reading to DynamoDB
   -> completed ML input window to durable SQS queue
-  -> downstream Member 2 inference consumer
+  -> Member 3 inference worker revalidates the stored window
 
 Member 2
   -> ML input window without reference_glucose_mg_dl
   -> 60-reading time-series window
   -> hybrid estimate per ml_output.schema.json
-  -> prediction result to Member 3 storage/API
+  -> prediction result conditionally persisted by Member 3
 
 Member 3 backend/dashboard
+  -> explicitly selected mock or cloud repository
   -> API payload per api_contract.md
   -> explicit synthetic data indicators
 ```
@@ -53,7 +54,7 @@ Member 3 backend/dashboard
 
 ```json
 {
-  "prediction_id": "pred-20261218-103000",
+  "prediction_id": "pred-v0.1.0-WINDOW-SIM-DEVICE-001-20261218T103000Z",
   "timestamp": "2026-12-18T10:34:55Z",
   "window_id": "WINDOW-SIM-DEVICE-001-20261218T103000Z",
   "reading_ids": [
@@ -147,9 +148,10 @@ MQTT sensor reading
   -> DynamoDB READING entity
   -> bounded per-device DynamoDB query and 60-reading window validation
   -> durable SQS window delivery
-  -> downstream ML window validation and inference
+  -> inference worker revalidates stored readings
   -> synthetic glucose prediction
-  -> DynamoDB PREDICTION entity
+  -> conditional DynamoDB PREDICTION entity write
+  -> SQS acknowledgement after persistence
   -> backend/API
   -> React dashboard
 ```
@@ -159,8 +161,10 @@ MQTT sensor reading
 - A window is incomplete until all 60 ordered records exist. It is withheld until complete; a model must not infer from a padded, silently truncated window.
 - Out-of-order readings are ordered by UTC `timestamp` after de-duplication. Duplicate `reading_id` values are replayed without a second write. Conflicting payloads for the same ID are logged and rejected.
 - Inference is triggered when a complete window first becomes available and at each subsequent configured 5-second step. Initial implementation may predict on every complete 5-second step; later scheduling remains cost-driven.
-- Member 2 owns an inference interface that accepts `ml_input.schema.json`, loads a versioned model, and returns `ml_output.schema.json`. Member 3 decides whether that interface is invoked locally, through Lambda, or through SageMaker.
-- Student-project recommendation: start with local/backend inference for simple deployment and use a packaged Lambda inference only if a small model and dependency footprint fit limits. SageMaker is deferred until local/Lambda experience demonstrates that it is needed.
+- `ml.inference.GlucosePredictor` accepts the validated 60-reading input, loads a versioned local artifact set, and emits `ml_output.schema.json`. The separate `cloud.inference_worker` polls SQS, re-queries bounded DynamoDB history, and requires an exact match to the queued window before inference.
+- The worker conditionally stores a deterministic prediction ID derived from model version and `window_id`. It deletes a queue message only after an identical/successful prediction is durable. Delivery remains at least once; consumers must deduplicate by `window_id`. An error prediction has a null estimate and remains retryable; a later successful retry may conditionally upgrade that record.
+- The inference worker is a separately operated process, not a Lambda or ECS service provisioned by the SAM stack. Its runtime must include the selected ML artifacts and ML dependencies, and its execution role must use the stack's least-privilege inference-worker policy. Compute hosting, scaling, and worker health monitoring remain deployment decisions.
+- Cloud API mode is selected explicitly. It reads operational rows from DynamoDB and evaluation metadata from S3; AWS failures are surfaced and never fall back to mock data. Mock mode remains the local default.
 
 ## Cloud window delivery boundary
 
@@ -177,20 +181,21 @@ complete window is sent to the encrypted standard `WindowQueue`. The queue is
 the durable handoff; an asynchronous IoT Rule invocation does not deliver or
 forward a Lambda return value. Delivery is at least once: a send that succeeds
 at SQS but whose response is lost can be sent again when Lambda retries.
-Consumers must deduplicate by the deterministic `window_id` and make inference
-and subsequent writes idempotent. No inference worker or prediction
-persister is included in this phase.
-
-The queue has a dead-letter queue for consumer redrive failures. Until a
-consumer is deployed, the success queue accumulates windows and must be
-monitored and drained only by an authorized consumer. A durable queue prevents
-loss after Lambda completion, but it does not provide exactly-once processing
-or a window ledger.
+The standalone inference worker revalidates all 60 source readings, invokes
+the selected model artifact, conditionally persists a prediction using a
+deterministic ID, and acknowledges the message only after storage succeeds.
+If the prediction write succeeds but its response is lost, a redelivery finds
+and verifies the existing record before acknowledging. If the worker fails
+after a prediction is stored but before SQS deletion, the same idempotent path
+handles redelivery. A transient persisted error prediction can be
+conditionally upgraded on a later successful inference. Exhausted messages
+move to `WindowDeadLetterQueue`; this is at-least-once delivery, not exactly
+once.
 
 ## Independence rules
 
 - Member 1 supplies sample CSV/JSON and a mock MQTT publisher.
 - Member 2 builds from sample files and never reads `reference_glucose_mg_dl` into features.
-- Member 3 serves local mock APIs before AWS and ML are connected.
-- Integration begins with contract validation, then payload replay, then service integration.
+- Member 3 serves local mock APIs by default; cloud API access requires explicit repository selection and configured AWS permissions.
+- Integration begins with contract validation, then payload replay, then worker/API service verification.
 

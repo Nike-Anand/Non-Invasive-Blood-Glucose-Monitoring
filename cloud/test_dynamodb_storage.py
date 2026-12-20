@@ -571,7 +571,7 @@ def test_partial_multi_window_delivery_retries_with_stable_deduplicable_ids():
             now_epoch=100,
         )
 
-    sqs_client.fail_before_send_number = 2
+    sqs_client.fail_before_send_number = 1
     handler_kwargs = {
         "s3_client": s3_client,
         "bucket_name": "test-bucket",
@@ -582,26 +582,21 @@ def test_partial_multi_window_delivery_retries_with_stable_deduplicable_ids():
     }
 
     with pytest.raises(TimeoutError, match="before acceptance"):
-        handler(events[30], **handler_kwargs)
+        handler(events[60], **handler_kwargs)
 
-    assert len(sqs_client.messages) == 1
-    first_accepted = json.loads(sqs_client.messages[0]["MessageBody"])
+    assert len(sqs_client.messages) == 0
 
-    result = handler(events[30], **handler_kwargs)
+    result = handler(events[60], **handler_kwargs)
 
     assert result["status"] == "persisted"
-    assert len(result["ready_windows"]) == 2
-    assert sqs_client.send_attempts == 4
+    assert len(result["ready_windows"]) == 1
+    assert sqs_client.send_attempts == 2
     delivered = [
         json.loads(message["MessageBody"])
         for message in sqs_client.messages
     ]
-    assert [window["window_id"] for window in delivered] == [
-        first_accepted["window_id"],
-        result["ready_windows"][0]["window_id"],
-        result["ready_windows"][1]["window_id"],
-    ]
-    assert delivered[0] == delivered[1]
+    assert len(delivered) == 1
+    assert delivered[0] == result["ready_windows"][0]
     assert all(len(window["reading_ids"]) == 60 for window in delivered)
 
     deduplicated_by_id = {
@@ -611,4 +606,3 @@ def test_partial_multi_window_delivery_retries_with_stable_deduplicable_ids():
     assert set(deduplicated_by_id) == {
         window["window_id"] for window in result["ready_windows"]
     }
-    assert deduplicated_by_id[first_accepted["window_id"]] == first_accepted

@@ -344,8 +344,9 @@ revalidates each stored reading and key, rejects invalid/conflicting records,
 deduplicates identical reading IDs, sorts by canonical UTC timestamp, and
 builds only exact 60-reading windows with consecutive five-second intervals.
 It rejects unexpected stored attributes and invalid TTL/status metadata. It
-does not pad, skip invalid readings, cross device boundaries, invoke the ML
-model, or persist predictions.
+does not pad, skip invalid readings, or cross device boundaries. The ingestion
+Lambda only queues windows; inference runs in the separate worker described
+below.
 
 Windows use a deterministic ID derived from device ID and ordered reading IDs.
 Retries therefore reproduce the same logical ID. Each complete window is
@@ -353,13 +354,78 @@ serialized and sent to the encrypted standard `WindowQueue` after both stores
 and window validation succeed; the Lambda return value itself is not a
 service-to-service delivery mechanism. Delivery is at least once: an SQS send
 may commit while its response is lost, and Lambda retries can send the same
-window again. A future consumer must deduplicate by `window_id` and make
-inference/prediction writes idempotent. There is no separate window ledger.
+window again. The inference worker deduplicates by `window_id` through
+deterministic prediction IDs and conditional writes. There is no separate
+window ledger.
 Late/out-of-order readings are reconsidered from DynamoDB and can make
 previously incomplete windows available. The `WindowDeadLetterQueue` applies
-to failures after a consumer receives and rejects a window; no consumer is
-created in this phase, so operators must monitor queue age/depth. Inference
-and prediction persistence remain out of scope.
+to messages repeatedly rejected by the inference worker. The queue is
+monitored by age/depth alarms. No window ledger or exactly-once guarantee is
+provided.
+
+### Inference worker and cloud API
+
+The SAM stack creates the durable `WindowQueue`, its DLQ, and two detached
+least-privilege managed policies. It does not provision worker compute or
+backend API hosting. Deploy and operate the worker as a separate long-running
+process in an approved compute environment. Install both the cloud and model
+dependencies from the repository root:
+
+```powershell
+python -m pip install -r cloud/lambda-requirements.txt -r ml/requirements.txt
+```
+
+Provide the versioned model artifacts in the configured local artifact
+directory (the default is `ml/artifacts/`), including `manifest.json`,
+`preprocessing.json`, `hybrid_encoder.pt`, and
+`hybrid_random_forest.joblib`. Start the worker with the deployed queue URL and
+table name:
+
+```powershell
+$env:WINDOW_QUEUE_URL = '<WindowQueueUrl output>'
+$env:DYNAMODB_TABLE_NAME = '<OperationalTableName output>'
+$env:MODEL_VERSION = 'v0.1.0'
+$env:ML_ARTIFACTS_DIR = '<path to ml/artifacts>'
+python -m cloud.inference_worker
+```
+
+The checked-in random-forest artifact was serialized with scikit-learn
+`1.4.1.post1`. Worker installation is pinned to `scikit-learn==1.4.1.post1`
+by `ml/requirements.txt`, and the runtime fails explicitly instead of loading
+the artifact under another scikit-learn version. Do not suppress the
+`InconsistentVersionWarning`; rebuild and version the artifact if an upgraded
+runtime is intentionally adopted. Successful loading under the pinned version
+must still be paired with prediction-equivalence verification against known
+reference inputs and outputs.
+
+Use the stack's `InferenceWorkerPolicyArn` on the worker execution role. It
+allows only receive/delete on `WindowQueue` and `GetItem`, `Query`, `PutItem`,
+and `UpdateItem` on `GlucoseOperational`. The policy is detached; attach it to
+the chosen worker role explicitly. The worker does not need S3 access because
+its selected model artifacts are installed locally. It revalidates the
+message against a bounded, strongly consistent DynamoDB query, performs
+conditional prediction persistence, and only then deletes the SQS message.
+An error prediction stores a null estimate and leaves the message retryable;
+a later successful attempt can conditionally upgrade that record. Duplicate
+deliveries are expected and safe when keyed by deterministic `window_id`.
+
+The cloud-backed API is separately selected by setting
+`BACKEND_REPOSITORY=cloud`, `S3_BUCKET_NAME`, and `MODEL_VERSION`; it uses
+`DYNAMODB_TABLE_NAME` (default `GlucoseOperational`) and the standard AWS
+credential chain. Upload the evaluation metrics to
+`evaluation/<version>/metrics.json` and the model manifest to
+`models/<version>/manifest.json` in the historical bucket. Attach the
+stack's `BackendReadPolicyArn` to the API execution role. The API policy
+allows DynamoDB `GetItem`/`Query` and S3 `GetObject` only for those artifact
+prefixes. The API has no mock fallback in cloud mode. Its health response can
+verify AWS data/artifact access but reports `ml_inference_connected: false`
+because the worker has no health RPC; monitor the worker and queue alarms
+separately. Set the frontend's `VITE_API_BASE_URL` to this API's base URL.
+
+The SAM template does not upload model artifacts, run the worker, or host the
+API. Worker compute, artifact distribution, role attachment, health
+monitoring, and scaling are deployment responsibilities and require AWS
+integration validation.
 
 ### Operational recovery runbook
 
@@ -446,11 +512,12 @@ window construction, and SQS delivery. Confirm the original reading in both
 S3 and DynamoDB using its canonical key and compare all stored sensor fields
 with the original event before removing the failure message. SQS does not
 support searching a queue by `window_id`; assume some windows may already
-have been accepted. A downstream consumer must deduplicate by `window_id`.
-If no safe deduplicating consumer is available, escalate before replaying an
-event that may re-send windows. If the event conflicts with existing content,
-do not edit the payload or registry to force success; retain the message and
-resolve the conflict through the data owner.
+have been accepted. The inference worker conditionally persists predictions
+under deterministic IDs, so duplicate window deliveries are expected and
+safe; verify that the worker is healthy and the success queue has adequate
+retention before replay. If the event conflicts with existing content, do not
+edit the payload or registry to force success; retain the message and resolve
+the conflict through the data owner.
 
 After confirming persistence and any expected window handoff, delete only
 the inspected message using its current receipt handle:
@@ -473,16 +540,16 @@ original topic and payload; if those cannot be established, do not fabricate
 or replay a replacement reading. Delete the queue message only after the
 failed action is understood and recovery is verified.
 
-#### Window consumer dead-letter queue
+#### Inference worker dead-letter queue
 
-`WindowDeadLetterQueue` is for a future downstream window consumer that has
-exhausted its receive attempts. Its message body is the original completed
-window, not an ingestion event. Phase 1 does not deploy that consumer. When a
-consumer exists, inspect the `window_id`, preserve the window and consumer
-failure logs, fix the consumer failure, and ensure the consumer deduplicates
-by `window_id` before redriving. Pause or otherwise control the consumer
-during redrive so corrected messages are not immediately sent back to the
-DLQ.
+`WindowDeadLetterQueue` contains windows that exhausted the inference worker's
+receive attempts. Its message body is the original completed
+window, not an ingestion event. Inspect the `window_id`, preserve the window
+and worker logs, correct the inference or storage failure, and verify any
+existing prediction record before redriving. The worker's deterministic
+prediction ID and conditional write make duplicate delivery safe; they do not
+make it exactly once. Pause or otherwise control the worker during redrive so
+corrected messages are not immediately returned to the DLQ.
 
 ```powershell
 $WindowDeadLetterQueueArn = aws sqs get-queue-attributes --queue-url $WindowDeadLetterQueueUrl --attribute-names QueueArn --query 'Attributes.QueueArn' --output text
@@ -493,7 +560,7 @@ aws sqs list-message-move-tasks --source-arn $WindowDeadLetterQueueArn --max-res
 ```
 
 SQS redrive does not repair a bad window or make delivery exactly once.
-Confirm the consumer is healthy and can safely handle duplicate IDs before
+Confirm the worker is healthy and can safely handle duplicate IDs before
 starting the move task. Lambda failure-queue replay and window DLQ redrive
 are different recovery paths; a failure in the Lambda after a partial SQS
 send may cause already accepted windows to be sent again on replay.
@@ -596,9 +663,10 @@ required for these deployment steps; none is run by the local test suite.
   an operator.
 - The DynamoDB table is retained on stack deletion, as is the S3 bucket.
   Confirm retention and manual data-removal requirements before cleanup.
-- Window delivery is at least once through the standard SQS queue; downstream
-  consumer provisioning, `window_id` deduplication, and prediction persistence
-  remain future work. The queue retains messages until a consumer is deployed.
+- Window delivery is at least once through the standard SQS queue. The
+  inference worker and prediction persistence are separate from this SAM
+  stack; deploy and monitor that process before enabling ingestion. Verify
+  `window_id` deduplication and recovery in AWS integration tests.
 
 ### Cleanup
 

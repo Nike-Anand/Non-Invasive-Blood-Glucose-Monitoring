@@ -231,3 +231,11 @@ class MockRepository:
 
     def get_evaluation(self):
         return self.evaluation
+
+    def get_health(self):
+        return {
+            "status": "ok",
+            "aws_connected": False,
+            "ml_inference_connected": False,
+            "synthetic_data_indicator": "SIMULATED_ESTIMATE",
+        }

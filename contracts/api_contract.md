@@ -8,7 +8,11 @@ All reading and prediction response timestamps are serialized in UTC with a `Z` 
 
 ### `GET /health`
 
-Returns HTTP 200 with the local mock service status:
+Returns HTTP 200 with backend dependency status. Mock mode returns
+`aws_connected: false` and `ml_inference_connected: false`. Cloud mode reports
+AWS storage/artifact connectivity, but `ml_inference_connected` remains false
+until an inference-worker health check is available; artifact presence alone
+does not prove the SQS worker is running. `status` may be `ok` or `degraded`.
 
 ```json
 {
@@ -18,6 +22,13 @@ Returns HTTP 200 with the local mock service status:
   "synthetic_data_indicator": "SIMULATED_ESTIMATE"
 }
 ```
+
+Select the repository explicitly with `BACKEND_REPOSITORY=mock` (default) or
+`BACKEND_REPOSITORY=cloud`. Cloud mode requires `S3_BUCKET_NAME`, uses
+`DYNAMODB_TABLE_NAME` (default `GlucoseOperational`) and `MODEL_VERSION`
+(default `v0.1.0`), and never falls back to mock data if AWS is unavailable.
+Cloud dependency failures use the standard `error.code`,
+`error.message`, and `error.request_id` envelope with HTTP 503.
 
 ### `GET /readings/latest`
 
@@ -41,6 +52,8 @@ Returns paginated historical readings. `limit` must be between 1 and 1000.
 ### `GET /predictions/latest?device_id=SIM-DEVICE-001`
 
 Returns the latest object matching `contracts/ml_output.schema.json`.
+When `prediction_status` is `error`, `estimated_glucose_mg_dl` is `null`;
+failed inference must not be represented with a fabricated numeric estimate.
 
 ### `GET /predictions/history?device_id=SIM-DEVICE-001&start=...&end=...&limit=100`
 

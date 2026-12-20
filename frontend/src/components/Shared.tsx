@@ -112,7 +112,7 @@ export function ResourceState<T>({
       <div className="state-box" role="status">
         <LoaderCircle className="spin" size={20} aria-hidden="true" />
         <strong>Loading data</strong>
-        <span>Connecting to the local backend…</span>
+        <span>Connecting to the configured backend…</span>
       </div>
     )
   }

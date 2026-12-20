@@ -205,6 +205,42 @@ def test_lambda_package_configuration_and_permissions_match_storage_modules():
     }
 
 
+def test_external_worker_and_backend_policies_are_least_privilege():
+    resources = load_template()["Resources"]
+    worker = resources["InferenceWorkerPolicy"]["Properties"]["PolicyDocument"][
+        "Statement"
+    ]
+    backend = resources["BackendReadPolicy"]["Properties"]["PolicyDocument"][
+        "Statement"
+    ]
+
+    assert worker[0]["Action"] == ["sqs:ReceiveMessage", "sqs:DeleteMessage"]
+    assert worker[0]["Resource"] == {"Fn::GetAtt": ["WindowQueue", "Arn"]}
+    assert worker[1]["Action"] == [
+        "dynamodb:GetItem",
+        "dynamodb:Query",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+    ]
+    assert worker[1]["Resource"] == {"Fn::GetAtt": ["OperationalTable", "Arn"]}
+    assert worker[1]["Condition"]["ForAllValues:StringLike"][
+        "dynamodb:LeadingKeys"
+    ] == ["DEVICE#SIM-*"]
+    assert "dynamodb:Scan" not in worker[1]["Action"]
+    assert backend[0]["Action"] == ["dynamodb:GetItem", "dynamodb:Query"]
+    assert backend[0]["Resource"] == {"Fn::GetAtt": ["OperationalTable", "Arn"]}
+    assert backend[0]["Condition"]["ForAllValues:StringLike"][
+        "dynamodb:LeadingKeys"
+    ] == ["DEVICE#SIM-*", "HEALTH#CHECK"]
+    assert backend[1]["Action"] == "s3:GetObject"
+    assert all(
+        "evaluation/*" in str(resource) or "models/*" in str(resource)
+        for resource in backend[1]["Resource"]
+    )
+    assert resources["InferenceWorkerPolicy"]["Type"] == "AWS::IAM::ManagedPolicy"
+    assert resources["BackendReadPolicy"]["Type"] == "AWS::IAM::ManagedPolicy"
+
+
 def test_iot_rule_mapping_security_policy_and_retry_destinations_are_scoped():
     resources = load_template()["Resources"]
     rule_payload = resources["IoTRule"]["Properties"]["TopicRulePayload"]

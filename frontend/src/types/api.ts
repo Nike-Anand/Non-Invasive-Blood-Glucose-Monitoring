@@ -20,7 +20,7 @@ export interface Prediction {
   timestamp: string
   window_id: string
   reading_ids: string[]
-  estimated_glucose_mg_dl: number
+  estimated_glucose_mg_dl: number | null
   model_version: string
   input_quality: number
   prediction_status: PredictionStatus
@@ -37,7 +37,7 @@ export interface LatestReading {
 }
 
 export interface HealthResponse {
-  status: 'ok'
+  status: 'ok' | 'degraded'
   aws_connected: boolean
   ml_inference_connected: boolean
   synthetic_data_indicator: 'SIMULATED_ESTIMATE'

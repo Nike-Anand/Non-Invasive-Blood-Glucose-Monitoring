@@ -1,4 +1,5 @@
 import logging
+import os
 import uuid
 
 from fastapi import FastAPI, HTTPException, Request
@@ -14,14 +15,29 @@ from app.api.routes import (
     readings_router,
 )
 from app.config import FRONTEND_ORIGIN
+from app.repositories.cloud_repository import (
+    CloudRepository,
+    CloudRepositoryUnavailableError,
+)
 from app.repositories.mock_repository import MockRepository
+from app.repositories.interface import RepositoryInterface
 from fastapi.middleware.cors import CORSMiddleware
 
 
 LOGGER = logging.getLogger("backend")
+REPOSITORY_MODE_ENV_VAR = "BACKEND_REPOSITORY"
 
 
-def error_response(status_code: int, code: str, message: str):
+def _configured_repository() -> RepositoryInterface:
+    mode = os.environ.get(REPOSITORY_MODE_ENV_VAR, "mock").strip().lower()
+    if mode == "mock":
+        return MockRepository()
+    if mode == "cloud":
+        return CloudRepository.from_environment()
+    raise ValueError(f"{REPOSITORY_MODE_ENV_VAR} must be 'mock' or 'cloud'")
+
+
+def error_response(status_code: int, code: str, message: str) -> JSONResponse:
     return JSONResponse(
         status_code=status_code,
         content={
@@ -35,7 +51,7 @@ def error_response(status_code: int, code: str, message: str):
 
 
 def create_app(
-    repository: MockRepository | None = None,
+    repository: RepositoryInterface | None = None,
     frontend_origin: str = FRONTEND_ORIGIN,
 ) -> FastAPI:
     if not frontend_origin or frontend_origin == "*":
@@ -43,11 +59,13 @@ def create_app(
     allowed_origin = frontend_origin.rstrip("/")
 
     app = FastAPI(
-        title="Non-Invasive Blood Glucose Monitoring Mock API",
+        title="Non-Invasive Blood Glucose Monitoring API",
         version="0.1.0",
         description="Synthetic glucose prototype API. No real patient or clinical data.",
     )
-    app.state.repository = repository or MockRepository()
+    app.state.repository = (
+        repository if repository is not None else _configured_repository()
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[allowed_origin],
@@ -104,6 +122,18 @@ def create_app(
             response.headers["Access-Control-Allow-Origin"] = allowed_origin
             response.headers["Vary"] = "Origin"
         return response
+
+    @app.exception_handler(CloudRepositoryUnavailableError)
+    async def cloud_unavailable_handler(
+        request: Request,
+        exc: CloudRepositoryUnavailableError,
+    ):
+        LOGGER.warning("Cloud repository is unavailable: %s", exc)
+        return error_response(
+            503,
+            "SERVICE_UNAVAILABLE",
+            "Cloud data service is temporarily unavailable",
+        )
 
     return app
 

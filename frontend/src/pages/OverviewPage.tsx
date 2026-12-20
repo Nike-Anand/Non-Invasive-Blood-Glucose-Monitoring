@@ -58,14 +58,18 @@ export function OverviewPage({
       : 'The prediction device cannot be matched to the latest reading, so the estimate was omitted.'
     : 'No prediction is available for the latest reading.'
   const predictionSummaryValue = prediction
-    ? `${formatNumber(prediction.estimated_glucose_mg_dl, 1)} mg/dL`
+    ? prediction.estimated_glucose_mg_dl === null
+      ? 'No estimate'
+      : `${formatNumber(prediction.estimated_glucose_mg_dl, 1)} mg/dL`
     : predictionLoading
       ? 'Loading…'
       : unmatchedStandalonePrediction
         ? 'Unverified'
         : 'Unavailable'
   const predictionSummaryDetail = prediction
-    ? 'Model output · synthetic estimate'
+    ? prediction.prediction_status === 'error'
+      ? 'Inference failed · no numeric estimate was stored'
+      : 'Model output · synthetic estimate'
     : predictionLoading
       ? 'Loading latest prediction…'
       : unmatchedStandalonePrediction
@@ -93,9 +97,9 @@ export function OverviewPage({
   return (
     <div className="page-stack">
       <PageHeader
-        eyebrow="Live mock telemetry"
+        eyebrow="Sensor telemetry"
         title="Monitoring overview"
-        description="A snapshot of the latest simulated sensor input and model-generated estimates from the local service."
+        description="A snapshot of the latest simulated sensor input and model-generated estimates from the configured backend."
         actions={refreshAction}
       />
 
@@ -136,7 +140,7 @@ export function OverviewPage({
         />
       </div>
 
-      <Panel title="Service health" subtitle="Connection flags reported by the local backend">
+      <Panel title="Service health" subtitle="Connection flags reported by the configured backend">
         <ResourceState
           resource={data.health}
           emptyTitle="Health status unavailable"
@@ -145,7 +149,7 @@ export function OverviewPage({
         >
           {(health) => (
             <div className="service-health-grid">
-              <div><span className="health-mark healthy" /><span>Local API</span><strong>{health.status === 'ok' ? 'Available' : health.status}</strong></div>
+              <div><span className="health-mark healthy" /><span>Backend API</span><strong>{health.status === 'ok' ? 'Available' : health.status}</strong></div>
               <div><span className={`health-mark ${health.aws_connected ? 'healthy' : 'inactive'}`} /><span>AWS connection</span><strong>{health.aws_connected ? 'Connected' : 'Not connected'}</strong></div>
               <div><span className={`health-mark ${health.ml_inference_connected ? 'healthy' : 'inactive'}`} /><span>ML inference service</span><strong>{health.ml_inference_connected ? 'Connected' : 'Not connected'}</strong></div>
             </div>
@@ -198,8 +202,16 @@ export function OverviewPage({
           {prediction ? (
             <>
               <div className="prediction-value-block">
-                <strong>{formatNumber(prediction.estimated_glucose_mg_dl, 1)}</strong>
-                <span>mg/dL estimated glucose</span>
+                <strong>
+                  {prediction.estimated_glucose_mg_dl === null
+                    ? 'Unavailable'
+                    : formatNumber(prediction.estimated_glucose_mg_dl, 1)}
+                </strong>
+                <span>
+                  {prediction.estimated_glucose_mg_dl === null
+                    ? 'No estimate was produced'
+                    : 'mg/dL estimated glucose'}
+                </span>
               </div>
               <div className="prediction-summary-row">
                 <span>Status</span><StatusBadge status={prediction.prediction_status} />
@@ -316,7 +328,7 @@ export function OverviewPage({
                 {predictions.slice(0, 5).map((item) => (
                   <div className="recent-row" key={item.prediction_id}>
                     <span className="recent-icon estimate"><Activity size={15} /></span>
-                    <span className="recent-main"><strong>{formatNumber(item.estimated_glucose_mg_dl, 1)} mg/dL est.</strong><small><Timestamp value={item.timestamp} /> UTC</small></span>
+                    <span className="recent-main"><strong>{item.estimated_glucose_mg_dl === null ? 'No estimate' : `${formatNumber(item.estimated_glucose_mg_dl, 1)} mg/dL est.`}</strong><small><Timestamp value={item.timestamp} /> UTC</small></span>
                     <StatusBadge status={item.prediction_status} />
                   </div>
                 ))}

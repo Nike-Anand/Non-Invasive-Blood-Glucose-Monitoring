@@ -72,6 +72,26 @@ describe('backend API client', () => {
     expect(new URL(String(fetchMock.mock.calls[0][0])).pathname).toBe('/api/v1/health')
   })
 
+  it('accepts a degraded cloud health response without claiming worker connectivity', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({
+        status: 'degraded',
+        aws_connected: true,
+        ml_inference_connected: false,
+        synthetic_data_indicator: 'SIMULATED_ESTIMATE',
+      }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    ))
+
+    await expect(api.getHealth()).resolves.toMatchObject({
+      status: 'degraded',
+      aws_connected: true,
+      ml_inference_connected: false,
+    })
+  })
+
   it('keeps evaluation 404 responses as structured ApiErrors', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
       new Response(JSON.stringify({
@@ -302,6 +322,62 @@ describe('backend API client', () => {
 
     await expect(api.getPredictionHistory({ deviceId: 'SIM-DEVICE-001', limit: 10 }))
       .rejects.toMatchObject({ code: 'INVALID_RESPONSE', status: null })
+  })
+
+  it('accepts error predictions only with a null estimate', async () => {
+    const prediction = {
+      prediction_id: 'pred-v0.1.0-WINDOW-001',
+      timestamp: '2026-12-18T10:04:55.000000Z',
+      window_id: 'WINDOW-001',
+      reading_ids: Array.from(
+        { length: 60 },
+        (_, index) => `READING-SIM-DEVICE-001-${String(index + 1).padStart(6, '0')}`,
+      ),
+      estimated_glucose_mg_dl: null,
+      model_version: 'v0.1.0',
+      input_quality: 92,
+      prediction_status: 'error',
+      synthetic_data_indicator: 'SIMULATED_ESTIMATE',
+    }
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+      new Response(JSON.stringify(prediction), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    ))
+
+    await expect(api.getLatestPrediction()).resolves.toMatchObject({
+      prediction_status: 'error',
+      estimated_glucose_mg_dl: null,
+    })
+  })
+
+  it('rejects error predictions that contain a fabricated numeric estimate', async () => {
+    const prediction = {
+      prediction_id: 'pred-v0.1.0-WINDOW-001',
+      timestamp: '2026-12-18T10:04:55.000000Z',
+      window_id: 'WINDOW-001',
+      reading_ids: Array.from(
+        { length: 60 },
+        (_, index) => `READING-SIM-DEVICE-001-${String(index + 1).padStart(6, '0')}`,
+      ),
+      estimated_glucose_mg_dl: 110,
+      model_version: 'v0.1.0',
+      input_quality: 92,
+      prediction_status: 'error',
+      synthetic_data_indicator: 'SIMULATED_ESTIMATE',
+    }
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(
+      new Response(JSON.stringify(prediction), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    ))
+
+    await expect(api.getLatestPrediction()).rejects.toMatchObject({
+      code: 'INVALID_RESPONSE',
+      status: null,
+    })
   })
 
   it('accepts schema-compliant evaluation metrics and preserves artifact metadata', async () => {
