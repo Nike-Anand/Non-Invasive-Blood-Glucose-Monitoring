@@ -28,16 +28,16 @@ def test_prediction_history_accepts_equivalent_offset_instants(client):
         "/api/v1/predictions/history",
         params={
             "device_id": "SIM-DEVICE-001",
-            "start": "2026-12-18T12:34:00+02:00",
-            "end": "2026-12-18T12:34:00+02:00",
+            "start": "2026-12-18T12:35:00+02:00",
+            "end": "2026-12-18T12:35:00+02:00",
         },
     )
     utc = client.get(
         "/api/v1/predictions/history",
         params={
             "device_id": "SIM-DEVICE-001",
-            "start": "2026-12-18T10:34:00Z",
-            "end": "2026-12-18T10:34:00Z",
+            "start": "2026-12-18T10:35:00Z",
+            "end": "2026-12-18T10:35:00Z",
         },
     )
     assert positive.status_code == 200
