@@ -5,6 +5,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
 from app.api.routes import (
     evaluation_router,
     health_router,
@@ -66,6 +68,20 @@ def create_app(
             code = "INTERNAL_ERROR"
         message = exc.detail if isinstance(exc.detail, str) else "Request failed"
         return error_response(exc.status_code, code, message)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def routing_exception_handler(request: Request, exc: StarletteHTTPException):
+        if exc.status_code == 404:
+            code = "NOT_FOUND"
+        elif exc.status_code == 405:
+            code = "METHOD_NOT_ALLOWED"
+        else:
+            code = "HTTP_ERROR"
+        message = exc.detail if isinstance(exc.detail, str) else "Request failed"
+        response = error_response(exc.status_code, code, message)
+        if exc.headers:
+            response.headers.update(exc.headers)
+        return response
 
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(request: Request, exc: RequestValidationError):
